@@ -2,11 +2,13 @@
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r218
+## Download r220
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r218)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r220)
 
 Run the Windows-x64-Setup.exe for a normal per-user Windows installation. Existing signed-updater users can use Help > Check for updates. Settings and logs are retained. The installer does not search for or move existing portable folders.
+
+New in r220: FT2 has the same five offline maps, layers, zoom, grayline and separate map window as FT4/FT8. Callsigns are restored on both 2D and 3D waterfalls in FT8/FT4/FT2. Addressed callers have bounded queue priority without interrupting active QSOs.
 
 Modes: FT8/FT4/FT2, RTTY, CW, JTTY and manual JS8. New message command `<logQso>` stores the contact when playback reaches it and transmission ends; the command is never transmitted. CW/RTTY default reports are 599. The remote Call turns yellow for a previous QSO on the same band and in the same mode; historical Name/QTH/Locator are recalled from that mode across bands.
 
