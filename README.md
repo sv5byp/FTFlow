@@ -2,13 +2,13 @@
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r234
+## Download r236
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r234)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r236)
 
 Run Windows-x64-Setup.exe for a normal per-user Windows installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
-New in r234: fixed manual station selection from received messages, map and Alerts. A locator is optional; the newest known matching reception is preferred. Portable callsigns such as SV5/IK1TH are recognized as complete calls. A selection made during an outgoing CQ is retained until that waveform ends, then the correct TX period is selected. Stop cancels pending requests and active QSOs remain protected. Manual priority and at least five actual calling attempts (or a higher configured limit) remain available.
+New in r236: read-only installation and update diagnostics from Setup, Features and the Start menu; clearer helper/network/clock errors and Windows prerequisite information. No automatic security exclusions or clock authorization is added. Recognized Windows targets include 7 SP1, 8/8.1, 10 and 11, but legacy OS and bundled-mode compatibility is not certified. Trusted Authenticode signing remains pending a certificate. Includes r235 Now above Queue and fixed ten-minute repeated-Alert suppression per callsign/band/mode.
 
 Alerts compare the complete native logbook together with ADIF history, fixing false New/New-on-band notices from incomplete exports. Callsign, DXCC, continent, grid and CQ/ITU criteria retain current-mode and band scope. Includes startup/control fixes, mode selection during reception, saved resizable operating panes and combined Queue/Now. Hover help waits three stationary seconds, stays up to ten seconds, and hides on any pointer movement. Recorded voices Dimitris/Dikaia use a selected PC output separate from radio audio.
 
