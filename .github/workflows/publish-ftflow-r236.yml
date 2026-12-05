@@ -48,7 +48,7 @@ jobs:
 
           assert os.environ['GITHUB_REPOSITORY']==repo
 
-          commit=os.environ['GITHUB_SHA'];assert len(commit)==40 and all(c in '0123656789abcdef' for c in commit)
+          commit=os.environ['GITHUB_SHA'];assert len(commit)==40 and all(c in '0123456789abcdef' for c in commit)
 
           base='https://raw.githubusercontent.com/'+repo+'/'+commit+'/.release/r236/'
 
@@ -74,7 +74,7 @@ jobs:
 
                       time.sleep(2**attempt)
 
-          data=download('manifest.json',200000);assert digest(data)=='9ff4ce4fca99e8ba9b7bb4e24c46066f5fc733852cbd2fe7cf30794d5ad6bc8a';m=json.loads(data)
+          data=download('manifest.json',200000);assert digest(data)=='b46b0bb867a35716bc79a26f1dc1e337d13acffb0846104ddbb7b4a7082db8db';m=json.loads(data)
 
           assert m['repository']==repo and m['tag']==tag
 
