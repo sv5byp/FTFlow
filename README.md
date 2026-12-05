@@ -2,13 +2,13 @@
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r233
+## Download r234
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r233)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r234)
 
 Run Windows-x64-Setup.exe for a normal per-user Windows installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
-New in r233: shared manual station selection from the map, Alerts and left receive list. Double-click selects the correct TX period while idle and enables PTT ON, even if previously OFF. FTFlow uses the current valid start window when possible. A selected station has manual priority and at least five actual calling attempts, or the higher configured limit. Active QSOs remain protected. When Now is empty, selecting an opposite-period station clears the old Queue; a full same-period Queue can replace a lower-priority queued station. PTT OFF/Stop cancels manual targets.
+New in r234: fixed manual station selection from received messages, map and Alerts. A locator is optional; the newest known matching reception is preferred. Portable callsigns such as SV5/IK1TH are recognized as complete calls. A selection made during an outgoing CQ is retained until that waveform ends, then the correct TX period is selected. Stop cancels pending requests and active QSOs remain protected. Manual priority and at least five actual calling attempts (or a higher configured limit) remain available.
 
 Alerts compare the complete native logbook together with ADIF history, fixing false New/New-on-band notices from incomplete exports. Callsign, DXCC, continent, grid and CQ/ITU criteria retain current-mode and band scope. Includes startup/control fixes, mode selection during reception, saved resizable operating panes and combined Queue/Now. Hover help waits three stationary seconds, stays up to ten seconds, and hides on any pointer movement. Recorded voices Dimitris/Dikaia use a selected PC output separate from radio audio.
 
