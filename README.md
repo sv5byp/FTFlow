@@ -1,14 +1,14 @@
-# FTFlow — SV5BYP Edition
+# FTFlow - SV5BYP Edition
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r239
+## Download r240
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r239)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r240)
 
 Run Windows-x64-Setup.exe for a normal per-user Windows installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
-New in r239: CW_GR reference-list management with CW-only ADIF import, persistent removals and localized confirmation; original DeepCW v2 with a five-second receive-line separator; WSPR with band presets, maps, optional WSPRnet and one-shot PTT or duty-percentage Lock TX. Personal list changes, saved preferences and QSO logs are retained.
+New in r240: explicit playback commands `<qso+>`, `<qso->`, `<erase>` and `<erase-rx>`; alphanumeric exchanges with leading zeroes and no automatic increment on QSO save; same-live-band presets when opening added modes; memory editors with only Close X and no title-bar question marks. Original decoder/model/worker/helper binaries remain unchanged. Includes r239 CW_GR reference-list management and WSPR. See release notes for exact command timing and validation.
 
 Alerts compare the complete native logbook together with ADIF history, fixing false New/New-on-band notices from incomplete exports. Callsign, DXCC, continent, grid and CQ/ITU criteria retain current-mode and band scope. Includes startup/control fixes, mode selection during reception, saved resizable operating panes and combined Queue/Now. Hover help waits three stationary seconds, stays up to ten seconds, and hides on any pointer movement. Recorded voices Dimitris/Dikaia use a selected PC output separate from radio audio.
 
