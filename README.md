@@ -2,13 +2,13 @@
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r247
+## Download r249
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r247)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r249)
 
 Run Windows-x64-Setup.exe for a normal per-user Windows installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
-New in r247: shared PSK31/PSK63 window; live TX cursor/F-memory editing and hidden playback commands; canonical `<erase-tx>` with legacy aliases; optional PSK RSID transmit and clickable receive notices; improved PSK AFC tracking; automatic receive without Monitor; CW/PSK Time span up to 4 seconds, default 3; shared TX Level, QSO fields and release notes. CW is normal/manual only. Existing profiles/logs are retained. See release notes for exact behaviour and validation.
+New in r249: combined spectrum/waterfall in all added modes; six saved, shared palettes; optional smoothing; thicker outlined red/green markers without RX/TX label boxes. Existing decoder and radio-control paths are retained. Includes all r247 features. See release notes for validation and details.
 
 Alerts compare the complete native logbook together with ADIF history, fixing false New/New-on-band notices from incomplete exports. Callsign, DXCC, continent, grid and CQ/ITU criteria retain current-mode and band scope. Includes startup/control fixes, mode selection during reception, saved resizable operating panes and combined Now / Queue. Hover help waits three stationary seconds, stays up to ten seconds, and hides on any pointer movement. Recorded voices Dimitris/Dikaia use a selected PC output separate from radio audio.
 
