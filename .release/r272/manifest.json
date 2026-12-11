@@ -1,0 +1,1518 @@
+{
+  "repository": "sv5byp/FTFlow",
+  "tag": "r272",
+  "title": "FTflow r272 - CW Scope and clearer receive text",
+  "body": "FTFlow r272 — CW Scope and clearer receive text\n\nInstall the Windows x64 Setup for the complete feature set. Close FTFlow and install into its existing folder; personal settings, message memories and logs are retained.\n\n- DeepCW v2 is the standard CW decoder.\n- New optional CW Scope displays the selected tone envelope with a time scale following WPM. It is an independent visual aid and does not change decoder signal processing.\n- CW receive backgrounds identify callsigns, reports and common Morse keywords with DeepCW v2.\n- RTTY and PSK31/63 include relative confidence colouring and tuning/phase indicators, with clearer compact QSO fields.\n- Updated personalized welcome: `Good news, <callsign>! / New CW Scope / & clearer RX text!` It appears once while idle after upgrading; subsequent appearances keep the existing schedule.\n- Retains the receive-following and compact waterfall controls of r264, and existing maps, message memories and personal settings.\n\nUpgrade note: the signed automatic update updates the program and restores the existing embedded companion set. The external PACTOR-I decoder is supplied by Setup, not by the legacy two-file automatic-update format. Use Setup to obtain PACTOR-I RX. Its bundled Python 3.13 runtime does not support Windows 7; use Windows 10/11 for this experimental mode. The full operating-system matrix has not been tested.\n\nValidation: 658 fresh software checks and 1100 private Setup checks; corresponding full ZIP/startup/repair and JS8/WSPR/PACTOR checks. Physical radio/audio/CAT/PTT were not used. Original decoder cores, waterfall geometry, radio handling, clock helper and updater binaries are retained.\n\nWindows x64 Setup, corresponding complete source, signed program update and SHA-256 checksums are included. Original licences and attribution are retained.\n",
+  "assets": [
+    {
+      "name": "FTflow-SV5BYP-r272-source.zip",
+      "size": 270052591,
+      "sha256": "865ccc79c723624b27c0a82265673d509994a4beddcb17f122b5aa0102e54f56",
+      "chunks": [
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block000",
+          "size": 2304000,
+          "sha256": "dc87344f56c4e590535b32ebbd14a6e655a837bf5e7ab684c0c30f62b2d1e444"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block001",
+          "size": 2304000,
+          "sha256": "ddb5e469757fa5f48719906c74c06f2ddb1d316c74427a3f3cf07aca7b27daf1"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block002",
+          "size": 2275344,
+          "sha256": "47f70a4f307bbbf7a5813e6706ca43aa3ffda3ae225e5383fe2ce1efed4067d9"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block003",
+          "size": 2304000,
+          "sha256": "317fe49e6af0d1ac85d63daa607a8e193f6147ad64bb057942a5930534989372"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block004",
+          "size": 2304000,
+          "sha256": "a9fb4fd0dc8826f7d61e4a4c7d42d1e0c1c7602f90b65500c4dec0673e2b18a4"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block005",
+          "size": 2304000,
+          "sha256": "a116d7684f2b86d66b5e86fa1fe070bacf3be14c184f879b69025b6236d7348b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block006",
+          "size": 2304000,
+          "sha256": "566547021c0ae26b6cf25e7177574a05c7a23de49f10955b3291199b092ec819"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block007",
+          "size": 2304000,
+          "sha256": "7f11d04a7233ea0a785e266c479c79e5ee087330f278d8e64dbf2ba9b36f4df6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block008",
+          "size": 2304000,
+          "sha256": "9824fea143f92dc23e181b852d67e0767758b98b62f669f3cbb989f33a1d3bde"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block009",
+          "size": 2304000,
+          "sha256": "8719dcfb7798d87a85d7a2cc6b3ee2de3c5b459b1c5bbe57f9b4078c53908b19"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block010",
+          "size": 2304000,
+          "sha256": "ca4e28d4ae6cec4047ebb1b084b2f1be3b7f56691844f47aec094baec8233310"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block011",
+          "size": 2304000,
+          "sha256": "e32e4f94bea278517145f3a73965d2fb355d377aa290d904ac637552b435821d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block012",
+          "size": 2304000,
+          "sha256": "6eec34410e0c5033e17a2dddc0be787d47afa39fc80259da778e265c499d5cc3"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block013",
+          "size": 2304000,
+          "sha256": "bfe38a63930c9d9cb83d1d56e4d6cefd88e02edf5f401e1ac5d333363b179f29"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block014",
+          "size": 2304000,
+          "sha256": "b13bc86b618fd4ee2762d4692a924e52068831ffe7b1a3f46fbb7aea31697f75"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block015",
+          "size": 2304000,
+          "sha256": "079f2bc82f1974b88931bba7f1ef430459c3312c3bf02f7aadcfac394150e5dd"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block016",
+          "size": 2304000,
+          "sha256": "d3dd6528fca292f1483b17584a4c6106d5acc4aca06e4bbcd778328398f26bb7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block017",
+          "size": 1448797,
+          "sha256": "bab601058c8971673e5638dfd63fe72f77760b732d6255232139470181cfb551"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block018",
+          "size": 2304000,
+          "sha256": "21a23c934e4c9d50ca4f4f54feb703147a06cfc1d6dddaaa0e85e4776e93dc18"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block019",
+          "size": 2304000,
+          "sha256": "b84f246618dd319da722452c2cd8af5e235448d88675c1f2b99d025acdfa7d0a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block020",
+          "size": 2304000,
+          "sha256": "20b59e749f08a6c558b6500f7e8df46c98443e70da4de5f8ce0657aa7bb67468"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block021",
+          "size": 2304000,
+          "sha256": "4e35b3aa0cf248f06a32cf69273ca7ff84daa39319281b5f4158a92240c3c0f9"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block022",
+          "size": 2304000,
+          "sha256": "8f79fd6f0debafc674d67d2e385063cecb7207068f852033de092b97b8255c57"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block023",
+          "size": 2304000,
+          "sha256": "8950ded0e1a4f5fdfb034cdf2fd8b968c3ad7675e3d91f055d1527b72e6ee5a6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block024",
+          "size": 2304000,
+          "sha256": "832a827678e3046805fe936189fdacf7d7a4f67894760f8efabc734f01c9d0c7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block025",
+          "size": 2304000,
+          "sha256": "7bb729c3b0b6e792aa13e6df68320f95938fcf215d2ad37dffaa633c9f82fc92"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block026",
+          "size": 2304000,
+          "sha256": "37e0939a6ad1ab4ec146e0277ec74bd1a2b21c674c33a01f9087a155a6309e93"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block027",
+          "size": 2304000,
+          "sha256": "6a2a3965571ca22db788ab7c764396cf1a9c8e98ad86d8a18670a5a5132ba3d0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block028",
+          "size": 2304000,
+          "sha256": "e221fa2dec593d96f6e23d9b4b6bd50fc95fb0efb214fe3ead106e53935b535c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block029",
+          "size": 2304000,
+          "sha256": "bceb936a4afed113162baf3499d4b0a99f755ee88ad8217f4a5afaace62a2d99"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block030",
+          "size": 2304000,
+          "sha256": "81070c10520dbc750c4fe90ae75dd10e76bf6715a8826888ef00fbd4f05f28c2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block031",
+          "size": 2304000,
+          "sha256": "66e0e572579b77ddb30c8bf67d8f91415b13cbb39acedad7c2a666d35cc8a546"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block032",
+          "size": 922772,
+          "sha256": "dd64a6d4650ec5f4f7e3cdce0ff53b58b2444d12365b60b3f20d1c910e37c776"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block033",
+          "size": 2304000,
+          "sha256": "509a306a56f62faedfc57467c811fec05de70e9d71f99c839a0e1b88cf5408c7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block034",
+          "size": 2304000,
+          "sha256": "1f40b278ffd73125312982c5ba5b51689b3832187c09c9add18cdac9ebd1f8f8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block035",
+          "size": 2304000,
+          "sha256": "0a8dbfe3206e1ed225dc72d37822ecc781de154053fd94c0c4c52c91ccc7049c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block036",
+          "size": 2304000,
+          "sha256": "857872e66936bf6e9cde381046cbb97e65a42146bba03225a11b0f6ae8233dca"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block037",
+          "size": 2304000,
+          "sha256": "8dd216036c58895d7327f9d284f98987728fe12e2b0cb5346c7cf417c4fc73a0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block038",
+          "size": 2303908,
+          "sha256": "06eced72477e0617985885b62508d092310dc36f368270f158ce0ab620eb8a3d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block039",
+          "size": 2304000,
+          "sha256": "a6981e5baedff064a9e972d42c1e1e1add394d90c767133b4a062019f65a76c8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block040",
+          "size": 2304000,
+          "sha256": "825351560b742ecb60844a059e4aaf138ed07e1eebb93f0bfa679e2bf2fd73ac"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block041",
+          "size": 2304000,
+          "sha256": "42d52f527c5a638b471a2fe18456f2a51523724f0604f50431912f34d1e9d46f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block042",
+          "size": 2304000,
+          "sha256": "db820746410b55eccdaf2ce516220b685c3f13e1c739aa0b8857b5d0506bd55d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block043",
+          "size": 2304000,
+          "sha256": "d14de19c981177ebf3a8b6f55d0bc526744f0f84d918a6dc2a4a61a7b679396a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block044",
+          "size": 2304000,
+          "sha256": "bed323edd6e89a82bba11170b97d6ff76c92b351c3887f2006722beefcebb191"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block045",
+          "size": 807664,
+          "sha256": "aeea4b2834525275c9ce45e5e11a4e066db4e792e6f19cfbaeb07b6d0dc582da"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block046",
+          "size": 2304000,
+          "sha256": "a81908a064f81b32af6a8cb96b83623c096ebebf609777421fd2be9df0cf5ab6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block047",
+          "size": 2304000,
+          "sha256": "5e1958f36a916bfa7dfac8f9ba8a0924424a393a4389d7c3c79e15ed4d9e9bc8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block048",
+          "size": 2304000,
+          "sha256": "50e1388d64b5da29c92c5a0eb5bcf9d040a13b1729ab39ae04d6bfc4b36e38e7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block049",
+          "size": 2304000,
+          "sha256": "da66ccfa7388f4f8a9a328986292ebc4f1cc617638ce4cdbdc0022a9014511fd"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block050",
+          "size": 2304000,
+          "sha256": "36f17b264fcb17913e54d40385715ff2f5eda6e596c075c727e6dfa122a32bf0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block051",
+          "size": 2304000,
+          "sha256": "8c942d96b5c9ecc3115913df52e65872ada53ea390995e4c0a5da9529b22f445"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block052",
+          "size": 2304000,
+          "sha256": "8e61fe65051cf02fc703743a424742f95e99f043549fb5918f3bd74f26ea7113"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block053",
+          "size": 2304000,
+          "sha256": "0c37454cd9879282adae7d7eb583cdfc34c3eed2fbc31295fc2e618488e563af"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block054",
+          "size": 2304000,
+          "sha256": "22fec3c2d2a92b69cb162d707e993de254a0aa3136692ce8302d4f151c1835a2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block055",
+          "size": 2304000,
+          "sha256": "0f4c4c643a92cb9826e3531f2bf5b9e712ffaac3a555f263f68e83569d11361d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block056",
+          "size": 2304000,
+          "sha256": "90b8e941e489988051e97686765c3a8d02e7310c4a3461c0a884099c75301933"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block057",
+          "size": 2304000,
+          "sha256": "d7dd33e2ddeb5df30388ad4f8a6661d4be6b1a8bce3390e2ad1d3cb6e9e5ef6d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block058",
+          "size": 2304000,
+          "sha256": "5fa8717063281a0478d51f221a50c90ebc33e7c5b53dce3c9032832671131d77"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block059",
+          "size": 2304000,
+          "sha256": "5631956c40b78adb91d3ffd4a54c539b2d14e8c7b8f6583572c893904fd00b36"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block060",
+          "size": 2304000,
+          "sha256": "d388c0f18a9dcc7f1fec225d0d3d8383d903ffeb649c19d9a76a6bd18264e381"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block061",
+          "size": 2304000,
+          "sha256": "b65e471f86d075a86c87db7e576c3a2a3c9ecc4cc5766e2b95723697db75bea8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block062",
+          "size": 2304000,
+          "sha256": "79f587155ae5776064fababaa408fc958c8c77806ce4bc98e67bf2e716d14b00"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block063",
+          "size": 2304000,
+          "sha256": "232f47f0f254fd586cbea2e75de98f79cfb34c41b8ecda5e79c2ef5c99edcad5"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block064",
+          "size": 2304000,
+          "sha256": "6585e251033f7e88fdc18353e1cff44fec73ea8b2f43b0acfe232035758017fa"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block065",
+          "size": 2304000,
+          "sha256": "4e40c6b4bbf6b566bc9a2c2919ac1eabe4c350b51ea45f3e9ee3e4cf24a16712"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block066",
+          "size": 2304000,
+          "sha256": "d3cf97a9a6b69316a6c492a0b5e8dc927630a784dd0aac88baff55f968041a4e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block067",
+          "size": 2304000,
+          "sha256": "5d32951d178f17cdae5c83078424436d89ea20ba138d4124e5f6c27cd3652e70"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block068",
+          "size": 919342,
+          "sha256": "9491cd4085db517d648063d353c83f005748382b4a5cd099b9341f707d00d5d2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block069",
+          "size": 2304000,
+          "sha256": "908226e608c913228192525b1fba16e4ae4d5dcf07c995b51f3200ccdada6c29"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block070",
+          "size": 2304000,
+          "sha256": "e848fad09b340b30e87ee3ce8d6dfa0599acc68d162e7e902daf3b994393486a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block071",
+          "size": 2304000,
+          "sha256": "b12988a6762aa508c3eddf5fcb27cfc91bfe2eff519b2d59cc46cda36a9e0d30"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block072",
+          "size": 2304000,
+          "sha256": "9d6ae01060ae7bd35d77d02e2bbf0e82d861c78188cdfce16eeb428ab9324e6f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block073",
+          "size": 2304000,
+          "sha256": "2753581789ec243c73d28899121cc829055919efdabfae18c65b0a63af424e8a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block074",
+          "size": 2304000,
+          "sha256": "ef928925724e411af26c7ea31613a78a1807b757b11df2599f94d46a07e1d60c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block075",
+          "size": 2304000,
+          "sha256": "7719ec4064db2f1f2612ac506ed78e68c8792dda7a941206e25ca65ec59bd347"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block076",
+          "size": 2304000,
+          "sha256": "e555cd230668ac8ef7171d8c0e5ee907fa0eb4dbdf3bb36203d6509ffe816697"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block077",
+          "size": 2304000,
+          "sha256": "c98e710d970e02dbcb949615579b4bc749ef8237576bb50e7ffa5926d7f61167"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block078",
+          "size": 2304000,
+          "sha256": "509a306a56f62faedfc57467c811fec05de70e9d71f99c839a0e1b88cf5408c7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block079",
+          "size": 2304000,
+          "sha256": "1f40b278ffd73125312982c5ba5b51689b3832187c09c9add18cdac9ebd1f8f8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block080",
+          "size": 2304000,
+          "sha256": "0a8dbfe3206e1ed225dc72d37822ecc781de154053fd94c0c4c52c91ccc7049c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block081",
+          "size": 2304000,
+          "sha256": "857872e66936bf6e9cde381046cbb97e65a42146bba03225a11b0f6ae8233dca"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block082",
+          "size": 2304000,
+          "sha256": "8dd216036c58895d7327f9d284f98987728fe12e2b0cb5346c7cf417c4fc73a0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block083",
+          "size": 2304000,
+          "sha256": "082492f9234da13a5a0a4a9063cf956f20841626ed093ffd481a1de65702d85c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block084",
+          "size": 2304000,
+          "sha256": "a6981e5baedff064a9e972d42c1e1e1add394d90c767133b4a062019f65a76c8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block085",
+          "size": 2304000,
+          "sha256": "825351560b742ecb60844a059e4aaf138ed07e1eebb93f0bfa679e2bf2fd73ac"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block086",
+          "size": 2304000,
+          "sha256": "cbfc682ca813ac72ca5a0a8474eb3f3d8d50f1fadf8c39170c52acbfadfd45ea"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block087",
+          "size": 2304000,
+          "sha256": "64a4ff3b3393f38dfde882275d863167e529ffaa22e9950ee1f985ea42c53168"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block088",
+          "size": 2304000,
+          "sha256": "bd9558c90b24ccae85197fe151743d82b397f15d6e70d66293505471cf2d859b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block089",
+          "size": 385198,
+          "sha256": "6923e5545e286b244980d8e0b547ff64768b38e5fb4c36e709b75b72745d4437"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block090",
+          "size": 2304000,
+          "sha256": "d57fed500cfa33ae67ef90ad6fc34f82138a478d26c161cba951a413a55df211"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block091",
+          "size": 2304000,
+          "sha256": "3a7056bd4a8af1a9167eae2e4c2dd08828607f55cfa7cf4f52bb3a63eb59e6c0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block092",
+          "size": 2304000,
+          "sha256": "4d05fec8fbf336681d69e193fdcd213e0076b6bc75127d1c45f9d5aad0fa499e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block093",
+          "size": 2304000,
+          "sha256": "673a86b3d305c92864d35e684462f44d22ee34f4b51773de818940aa54350407"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block094",
+          "size": 2304000,
+          "sha256": "33be7c1a4aa849b7acaf9b58bce90d893334f4dd7bcb49a7fad85427633f89b6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block095",
+          "size": 2304000,
+          "sha256": "1ddbea09dc2f2d8ecc9a5d2fcaca363c2d6a7a69f3f7f8baedbb3605a6e9e5ca"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block096",
+          "size": 2304000,
+          "sha256": "999434d4f418b72de5198cd6d8d76ac564290ee4f051e8956d2829d3903d7e28"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block097",
+          "size": 46,
+          "sha256": "a90827bd75eef38451c21df602708db0e0392ba2809119d03657e1d569c45fb4"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block098",
+          "size": 2304000,
+          "sha256": "882c63f1e3e9b4f8bdc1d02378bd9ba3ce92d9a380a3b2b7b0d261f9c9b28071"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block099",
+          "size": 2304000,
+          "sha256": "0fcd074aa7739996af79be1abb8d6160b11cf45a686b420b1680cf653ca71309"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block100",
+          "size": 645750,
+          "sha256": "bfadaf9497efcfe57bfe150c728507a00ec0e997c800d88809664819f63f614e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block101",
+          "size": 2304000,
+          "sha256": "d5a09de96ad58a922f7f9a7881f5a5ba3a751d6e81543a546ebf2c60b67b7baa"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block102",
+          "size": 2304000,
+          "sha256": "f606002c5a8581d87d255a456e1ba1bfe8533e999d65628da7976fe00e0f64a9"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block103",
+          "size": 2304000,
+          "sha256": "2bbf917dac9aa0deefb21204a708d55af873664a4c34ba9a2e36ae1f3857f1be"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block104",
+          "size": 2304000,
+          "sha256": "893ff947a4bdd8bdc18d9e54f525582778903d165afd689ed8c2ccdcede0e2ac"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block105",
+          "size": 2304000,
+          "sha256": "305195c8569319fcd19b141459dfcc0a8aff432574adb18398b294fccb98e4ff"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block106",
+          "size": 2304000,
+          "sha256": "8fbb4936089320658b8bd27ba8cdc126edcff5857c066fb4dc648bbbecb8f589"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block107",
+          "size": 2304000,
+          "sha256": "7f8b4e583b353b862dbad15d073ee13c58a53b604944121e110e7e8f601fb3c2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block108",
+          "size": 2304000,
+          "sha256": "c253ff451f148366b8255979ad38a2e13dc0ea6a632c384e1f89e099fa58ec9f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block109",
+          "size": 2304000,
+          "sha256": "ec0491a46ec292535861ed0ef660eac735fdd9543281f7f463c196013cdd9cb0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block110",
+          "size": 2304000,
+          "sha256": "5e8b87589038b317aa0f15b102242ff097f90b2e2ca67f712540e7b77d9ca2fd"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block111",
+          "size": 2304000,
+          "sha256": "cbb98ec3fcc0f0d4434667dee28b22af3c5eecf4e64bcbf06a6246fdd737f624"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block112",
+          "size": 2304000,
+          "sha256": "2db664429c7b112d40ef98d68bd2858c82271058335a34eee8a42bb1032608d7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block113",
+          "size": 2304000,
+          "sha256": "87100a8b7b1dd378ffd1b09aa6a3b4913091ffc0e4c95d5a0c1dee4da21771c1"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block114",
+          "size": 2304000,
+          "sha256": "222dd9e96205cafb1790b25b4731ac05b69e4abcd998a962b98396c8cf288dbc"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block115",
+          "size": 2304000,
+          "sha256": "c5d3cea7aaa70a20756a209d6ae68a945419965429d9bc6c49480fd2d4cab580"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block116",
+          "size": 2304000,
+          "sha256": "c135fe5c335b87594ffb0dde86dc93725156e2e605c1e3db154fdf68238e10bf"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block117",
+          "size": 115,
+          "sha256": "c4552840278d8f018f89362a47edf8c943628a57213276e28adddd943e0b0cb0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block118",
+          "size": 2304000,
+          "sha256": "be8cb7844ea9911222e475deb6b64bd5a550e74c506595f379de1ab70b2a7671"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block119",
+          "size": 2304000,
+          "sha256": "8ea51258a8392ea12774449d446c78449a0ba763a57de4e3190154f98116878b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block120",
+          "size": 2304000,
+          "sha256": "d399664c25dac7b137f3224a0da8a9d2ea9706d1c27f999a9bcaee44b2ad74b6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block121",
+          "size": 2304000,
+          "sha256": "8a1ca66356970d1c6017d8227cedc3aceab56e1bc05384bee99d70974d03a736"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-source.zip.transport2.block122",
+          "size": 2295655,
+          "sha256": "4323ac0b6c38873f90084cb39f7bdd48bc94ceb98acc8cb5049958ad18f3c525"
+        }
+      ]
+    },
+    {
+      "name": "FTflow-SV5BYP-r272-Windows-x64-Setup.exe",
+      "size": 252260450,
+      "sha256": "49b3ca632b07957330f0853b00b2d4a4ec906c9c91d0a699942e3b9d13dfc68b",
+      "chunks": [
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block000",
+          "size": 2304000,
+          "sha256": "95725380abfa4e678f9c223736fc66df068a30fac706aebade1cdad833a801df"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block001",
+          "size": 2304000,
+          "sha256": "fb15aeb41ffeb4c3c84cf6ccb8a9786a74ecd52ae2a4246b9b435f08ac35b7b2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block002",
+          "size": 2304000,
+          "sha256": "51151424c2b8ff844d3e3ab820c5b0b7df1ac0e65ff7e04686be4e004249c55d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block003",
+          "size": 2304000,
+          "sha256": "861c910facd6bd786332b6e79e0f691c8dca9eaca59521cd150671410f3a6044"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block004",
+          "size": 2304000,
+          "sha256": "c0acc6af48455aa17c449b00716d03249e7e2d2a18ba54045237ea7bfac4deee"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block005",
+          "size": 2304000,
+          "sha256": "37f572ed466554a8acce81a308d0b621713584dad5f02100c5ceee9ae191aee4"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block006",
+          "size": 2304000,
+          "sha256": "a6ab45d5d021847da1290169e241c494a45db5b5f78b59257cc710732009f741"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block007",
+          "size": 2304000,
+          "sha256": "dcf060b2400fda902adedbbe1f6cede90d13090a65f691a25d1d1c10cee05a0f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block008",
+          "size": 2304000,
+          "sha256": "4ea7c17b9b4510ab3d9d7fa8eb6b7de034b316e62c242ecaec686b9f994af6ec"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block009",
+          "size": 2304000,
+          "sha256": "60fe7b760ba1f5749293d211afae86d6c7e7ac72c4b76e783245291d41a466c5"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block010",
+          "size": 2304000,
+          "sha256": "cd9aa526cbe2656bf4358df4e40c6934347ee0b37c17574e9ab168ca9599b231"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block011",
+          "size": 2304000,
+          "sha256": "cdd813467d191fbb7376b872e839a6b09338c439f292740aa05ae3b0de7aa9bc"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block012",
+          "size": 2304000,
+          "sha256": "59ee8a0329890e0c2fbc9f475c462035b7966fda9e3ac2abdc39b8b6ae786f1a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block013",
+          "size": 2304000,
+          "sha256": "049161731c3ec87f2c92d7a92aec8026796ca3d695a5c630d4d0c60b992deb09"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block014",
+          "size": 2304000,
+          "sha256": "2807e034c205520801f5064a1e410e9d814733f96b3fa09ca75cf4b9706d344f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block015",
+          "size": 2304000,
+          "sha256": "6788d48c80e74a1886449e381b316ddcfb8203f3e4a541a4b6b56e939ce5fbf6"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block016",
+          "size": 2304000,
+          "sha256": "2ec13dfe2d503d76b8f291ed57e1b4cceec7a26631b6cfa220978a134d14f62f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block017",
+          "size": 2304000,
+          "sha256": "4358c8e3fffb4e03baec0d4cf8f40b17dbcb22cdd3fe92c3588afb88bbfbebcb"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block018",
+          "size": 2304000,
+          "sha256": "b874bd490ea1901819a16cbe2d02ab4cfdaae5c84cdde238a2b8ad56c505e5f8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block019",
+          "size": 2304000,
+          "sha256": "0b136e3d3352483fe3de8f950753937c5a66a08813e5268cfcd29efcac4607d2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block020",
+          "size": 2304000,
+          "sha256": "bcd61c89cfb478a4d80069c14715bdc8be7b135de07bb2602f6dc4349d1f7a06"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block021",
+          "size": 2304000,
+          "sha256": "83bbb74a1446e9dc5c1515385e752f3d87e009cce94d64cb96a956debecca258"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block022",
+          "size": 2304000,
+          "sha256": "0217cef51bfd992257d93bcb15f59de6312621b4660b22282183f91c6b594335"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block023",
+          "size": 2304000,
+          "sha256": "400958fa2b40a12c23310e93451c635b656d134c27adae1939a5e2532d35ee8d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block024",
+          "size": 2304000,
+          "sha256": "091587f6327e6f5386d2a35187141df771587487e837b8727e110733e9cbf7fb"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block025",
+          "size": 2304000,
+          "sha256": "5f6d83e24a03a42d44babda63e699e2bf801903bfa6dca15035e2dd17cdf3fce"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block026",
+          "size": 2304000,
+          "sha256": "67631beb01bc125d3b01d2677ed80ca938adfc101e4ac5ca244505f08230d5f3"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block027",
+          "size": 2304000,
+          "sha256": "8528500214ec01ddc9df84e037d0f2dfa756e3679325e7917672bf24d9819787"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block028",
+          "size": 2304000,
+          "sha256": "f9e71927c04cf75550c150e3cf207560b7e566ff8f0303794195a141c76bba78"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block029",
+          "size": 2304000,
+          "sha256": "3fd31a9e556b761da170e6757187399c1be112708f71c9223ba27e3f8db69480"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block030",
+          "size": 2304000,
+          "sha256": "65f4f175f24e320f9e525f645a729805e0844d2a89cbc59d4a60e466dba0e84e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block031",
+          "size": 2304000,
+          "sha256": "39f3170dcb450c1ca2284412025809eabf3782c4ebaab70fe7c86644a841b36d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block032",
+          "size": 2304000,
+          "sha256": "ea2927e62db3598619cfe865b403872eb6bcebaf10bf6d2e7186a0c2a5391506"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block033",
+          "size": 2304000,
+          "sha256": "151e156ffd5c77894c7955ec4262b07342b5c8a6c23f139cc8cd4d91a0ec9487"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block034",
+          "size": 2304000,
+          "sha256": "50fdf9581a3938bef97168f05f89942eea1f57e15d70b127e809aef75d511c5d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block035",
+          "size": 2304000,
+          "sha256": "710271d75a7c7cd2ecf268ba48fca20aadb34175b957c07ca42135f4776b052c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block036",
+          "size": 2304000,
+          "sha256": "ade96737700daf62f0b0492738ea73b06fed91894761abce39b0ea4f5058552b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block037",
+          "size": 2304000,
+          "sha256": "c1edcb3723978511d52890f8761b11e551e2f1d52a332fbc0aa9911149158aaf"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block038",
+          "size": 2304000,
+          "sha256": "f91f64ec35bc3f356676c9dc0317df1f7c581fe5d85d99d2a951f6ea9250f30b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block039",
+          "size": 2304000,
+          "sha256": "499c54d96da533dacfc19f1c5203fe74c771876ffb8f9c6c1b66fdeb09950269"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block040",
+          "size": 2304000,
+          "sha256": "e1a77d71509a7e2d892bcfdcdd8862ebfb3c2833506a12c9f534956dc0c9dd5c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block041",
+          "size": 2304000,
+          "sha256": "417d8f509da25ba4ab95c3e3256aa09af0cae734584e440d5c1be8af9d04d29d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block042",
+          "size": 2304000,
+          "sha256": "f630297515637fad28a595b562c878fcb653ff10352ea3accc5831f9b1971fe2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block043",
+          "size": 2304000,
+          "sha256": "e4c03d72be00210a1d172a7fbab6f48d52f2d11c37a3d51d6feb6d425664aedb"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block044",
+          "size": 2304000,
+          "sha256": "a552c76234a386b0a8bcc1078376867a6b6e370a0ab0815f9284f36fb8155e61"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block045",
+          "size": 2304000,
+          "sha256": "5129c94f0aec1058eef9c6699704b9ad01f09566787b1ec57af78f47cd5c59eb"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block046",
+          "size": 2304000,
+          "sha256": "eaca71a5006f863acb7c13d8765fd5a4b0a50785f3e78c1473985a17ae99ad98"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block047",
+          "size": 2304000,
+          "sha256": "e4f676765832bde853cafd192df86edd77607fe8a3438bb6dee57a4573e0b4ce"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block048",
+          "size": 2304000,
+          "sha256": "057ce5cbcad2aa4610626a0853d18b67fa723f2415ecb34e0b68aa19b71d0aed"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block049",
+          "size": 2304000,
+          "sha256": "1e20208224190c5e6f1e56eb41993dda627dc676dcc0252909299dc4e662493f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block050",
+          "size": 2304000,
+          "sha256": "8e96e8d6b2dbaae87a468023018ea6a69c5da89c2b810bce531da53d0892cde7"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block051",
+          "size": 2304000,
+          "sha256": "640666fce6bfd5df49eb2d9735005971efa81a3bfd659e1f10ad5a04f8d9733f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block052",
+          "size": 2304000,
+          "sha256": "a65655214cda8d3babcef727b7046f5317c915e878147e198a92673dcebb838e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block053",
+          "size": 2304000,
+          "sha256": "7adac20339496a3306a020f59e923fca327f6d1174a6514e4126f3658d89a8a3"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block054",
+          "size": 2304000,
+          "sha256": "753fbbb7c8df3a369dda6ad9ba8495297b4f30e24377ff31d76fac50cfdf1231"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block055",
+          "size": 2304000,
+          "sha256": "a6b8eddc714e9d29a95d0d721ba2bd58b179edc3369836716747dda94d81b1ba"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block056",
+          "size": 2304000,
+          "sha256": "bce377745980f663e8420fd7ec40b808476075f4c34f1a2dd1632acbeb07638a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block057",
+          "size": 2304000,
+          "sha256": "4a134469f478e1bb9cf802cfbf1d409daf06d5eee9aaaf1810a1813a5e906bcf"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block058",
+          "size": 2304000,
+          "sha256": "361d1cf498498b83fffe849c7c4d0843875f0ad67f491bfe2d9a26f0b53d99ba"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block059",
+          "size": 2304000,
+          "sha256": "40aa7548017edf9b7d4bf5537c92fe6eaf131631e0e30236adb5c51a3ba7289d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block060",
+          "size": 2304000,
+          "sha256": "0a3d528748ce3a7b5259f5a1f5f7a106d4375b9f493f2e39884a380d5840977a"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block061",
+          "size": 2304000,
+          "sha256": "0068a79cbeb6685ef5ae65274ed93fd28b6910c482d3371d9df8bdd5dd8dd426"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block062",
+          "size": 2304000,
+          "sha256": "87505293dcb36d84cb6aeb8dc65f5a566efb8078bd71a51bc8022f61104c42bc"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block063",
+          "size": 2304000,
+          "sha256": "9578bcfb26ef05ce9731ae3429d87c2c6298df798a5451c6f16a3038534604d0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block064",
+          "size": 2304000,
+          "sha256": "cbb5bada23b8b2763178005e700ede06483110ad22b981119231d7eda8a13d11"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block065",
+          "size": 2304000,
+          "sha256": "945654cf61bed79a0bad517d8697df3fc441c6c870bb2327849f8339d1106ccf"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block066",
+          "size": 2304000,
+          "sha256": "92dc598ec55c056476cb2804aeaea7082135b698902ae2bc760f88fb6642af60"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block067",
+          "size": 2304000,
+          "sha256": "3d59b03d71e6f103dea0204464f1d25ad64f49ac2d2c3002b6aa2cea22e97ee1"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block068",
+          "size": 2304000,
+          "sha256": "70e49c66fdc97c818cf890ac71f49441209bc24b879cba00c598e5d3c035dad8"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block069",
+          "size": 2304000,
+          "sha256": "9641f13f641d6c339a3adef5d5deb4043574781bf052a63054e0930b4dad1501"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block070",
+          "size": 2304000,
+          "sha256": "0df1ea11998c45d0510d88fff9a7a836526b040ba4f150d4925087db9f15547b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block071",
+          "size": 2304000,
+          "sha256": "4588f94b25fc7cff73610456296a17f35fb77181c42b937b5455f2ff6ab4845b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block072",
+          "size": 2304000,
+          "sha256": "57964858ddc94f0313628e3de797bf143ee641835c183d8f1540ef6ec7a0ba6e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block073",
+          "size": 2304000,
+          "sha256": "21de1d4c95b925f1e826e6975d7b91db0470e9a0723b43a31071447b7924434e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block074",
+          "size": 2304000,
+          "sha256": "74a5e789cd8fbea0ecee8410c20289e3ce43a32fdcbe43ddc1dcb726fff38470"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block075",
+          "size": 2304000,
+          "sha256": "f65b5d9737b7d2228eb347c5d556b18caac3b1c2fadaba75ace26352f3ffb313"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block076",
+          "size": 2304000,
+          "sha256": "81e64222cc6d0e17124d89ead990d2934fa232240666d04807b50c2e25245763"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block077",
+          "size": 2304000,
+          "sha256": "701ea8c39a38aee4ed3275ea62ea6951973379913bc0980ef02868ff5f1c8251"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block078",
+          "size": 2304000,
+          "sha256": "a972ad09b6c0422401f99f108c5be7657153d6da520687a89e91a8236e594746"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block079",
+          "size": 2304000,
+          "sha256": "d6a4b5b3bdcff42f691f15c9c81d601f12031074e9eae6ddc402773eae8452aa"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block080",
+          "size": 2304000,
+          "sha256": "2f86f5b9d73be2a6184f11d7a1cfa4e4a1120fd3627edec7c8aa5a9f3e4c414e"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block081",
+          "size": 2304000,
+          "sha256": "1e6f697c18fff0d37ebfcf88418a2b5f23863f6d63090207fe3f772496e4f983"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block082",
+          "size": 2304000,
+          "sha256": "2f931b6a0754fa8546c26583ac86dbbe9a3e72d7bf40bdf980807786ea0c530f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block083",
+          "size": 2304000,
+          "sha256": "347f1fe18466f3787096fa0bfd25d28c3016a5f4e011c0d721dcc6f39aba2b1c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block084",
+          "size": 2304000,
+          "sha256": "73c5f12d9ffa5e7dcf425e28121e263854fab58f88cb41f813b03fc8816a6159"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block085",
+          "size": 2304000,
+          "sha256": "c4ee77714603013a4d194dbaa7d97c285c04b242e963d9faf04b68d0bd654cc1"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block086",
+          "size": 2304000,
+          "sha256": "0c76a909a89b7d31653f3c22b3b0eddf0b4f4aab36dc1ab3ee7b2d80381cb423"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block087",
+          "size": 2304000,
+          "sha256": "c504cc4e2188966ad10b87871455f8ce0e2140cba9e096d8fc8265ae7dc14bf0"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block088",
+          "size": 2304000,
+          "sha256": "b577c6c7d4d31912e312009a83ee08b62852378593b2b78bf14f6fa71512dd83"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block089",
+          "size": 2304000,
+          "sha256": "6d3959be5d0d9f079125c364edbeb7b3d49b5da77a0b1d7a038ff699a0d9a792"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block090",
+          "size": 2304000,
+          "sha256": "691637b4f7885a0a696e210964176223ab362d27e95733e37590bb4c882cebc2"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block091",
+          "size": 2304000,
+          "sha256": "2a21ff244829231c473f7696cb7d3ffc49fd0ac0410b982373b2f178e0639882"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block092",
+          "size": 2304000,
+          "sha256": "e0856865c96efecfc5275a42cf84839c509f554e0a5dd47bf6ae8968a0ae1e68"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block093",
+          "size": 2304000,
+          "sha256": "04ca3cd0cf9f89679748c37c6533c89c7bdc232a6a4ecfeeb412f20c717e8fee"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block094",
+          "size": 2304000,
+          "sha256": "bf0b3ff32fe8a7c7fef63ffc21dbcea67db23b49dad3b496eba1a116247d238f"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block095",
+          "size": 2304000,
+          "sha256": "52c6edec96e4de96158b7253ed2d3176fb4cef62c5f588ada22c9da5c04d20a9"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block096",
+          "size": 2304000,
+          "sha256": "329c63d6402c9736a5b27d81db5042e6094268493c9d272d0a0f3a530ea05958"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block097",
+          "size": 2304000,
+          "sha256": "6c0edb8c85bf07bb0bee709f7259f561a353abb6a59d8571b96b73cf6539ee48"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block098",
+          "size": 2304000,
+          "sha256": "1cde655a632bb9cf8a556b794703864120824682551efeb230130a01184ec412"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block099",
+          "size": 2304000,
+          "sha256": "155ec9ffa78744f74349939e6b636bba20b06a654483f4397a09db2ebd6ee461"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block100",
+          "size": 2304000,
+          "sha256": "146255c9f59d2895ac89852c1b9cc0e0970a48fde5586cc21a3fbf4033ca1808"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block101",
+          "size": 2304000,
+          "sha256": "67841d6b2b5459ca447baab1ca2595f1a84b711d23746bbbbf6e4412a86b91de"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block102",
+          "size": 2304000,
+          "sha256": "1d83f15da9147d148df938a6ec500426bc342f2f051fb9c8b72ef408c4b9de97"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block103",
+          "size": 2304000,
+          "sha256": "828d799082fdc52ac32e3072cfdcef512741d26205012eeb935cbcb8e775098b"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block104",
+          "size": 2304000,
+          "sha256": "aa7373a9bdb69f40c84824c4593c7db09762e7352338de22ec5997adf997d1bf"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block105",
+          "size": 2304000,
+          "sha256": "53a5f9fb43e545156d726281d80391f53b0decda9aecd0f5736208681119ffca"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block106",
+          "size": 2304000,
+          "sha256": "8ac2868a644a7684a070405824715867afa4a4f2006bb7d67955f1767a577dbc"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block107",
+          "size": 2304000,
+          "sha256": "dea2a3d5f331f5314667f2551d26abdb948f34252a7bff81d1bb3006b420bc6c"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block108",
+          "size": 2304000,
+          "sha256": "fbf7c10260244d0432be16a90905ca255c59562e793e1b61b0e0d0e93d92ca4d"
+        },
+        {
+          "path": "chunks/FTflow-SV5BYP-r272-Windows-x64-Setup.exe.transport2.block109",
+          "size": 1124450,
+          "sha256": "1b0679d44c17d73e18407f2ddd76ea72832af3576120fd859192dba162c5bca4"
+        }
+      ]
+    },
+    {
+      "name": "FTFlow-update.bin",
+      "size": 133891147,
+      "sha256": "0a96f286fcff5e1069cd8c56d5b1efe61b8c03f418998dd7e6a7787fda90896f",
+      "chunks": [
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block000",
+          "size": 2304000,
+          "sha256": "cc0015450017a98229056a03317f38a4a10e1bd2b6b209d72bfb813a2c071da0"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block001",
+          "size": 2304000,
+          "sha256": "13f9ee71af86e55c796e7015b9d2d0adf2c132bd0ab367300c79bd9ad6d12d4b"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block002",
+          "size": 2304000,
+          "sha256": "f07813aa5bbdefbd85efe67137a2c7eafb33aac2a61896d8b4328e7e4322ad45"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block003",
+          "size": 985024,
+          "sha256": "cee8aa6d1eee004c4c8e45fd1514b7cc892b6c4a1ccd9277f8c6336b30670f99"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block004",
+          "size": 2304000,
+          "sha256": "9b65ba4cae381b440fd27ef31e5f5e016981cac28cb7934d07f73fa355a660fe"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block005",
+          "size": 2304000,
+          "sha256": "572a01ad4ba38a19a6d13247722c1d0611ab219c7f1e1f0060600b98837ec3b3"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block006",
+          "size": 2304000,
+          "sha256": "17b054c940c531a3e985f5659fb69dc05e69f49d76c4bacafd3e5ad869134a15"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block007",
+          "size": 2304000,
+          "sha256": "096632984a93c1a99d8ec69d418dae0881641cbf032aa5d5d4c7ab0e37ef639d"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block008",
+          "size": 2304000,
+          "sha256": "59d67166a7a2f57944ab87cfe5432c5a8e3197adfac095296a83630760763267"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block009",
+          "size": 2304000,
+          "sha256": "237f5791d3dab7e11cb298defa7a5eaf25dadfe56a6186a3502869038ae61d43"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block010",
+          "size": 2304000,
+          "sha256": "c2c3537a89fb1209f10e3dac6f30cb33f577bd1fd504aaa923a357dfa31f4672"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block011",
+          "size": 2304000,
+          "sha256": "3f4a3686e9c970bf44ab44e6eb856e11d492711b5c9d4e0accd5a3232439e73b"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block012",
+          "size": 2304000,
+          "sha256": "c511ab7dc946cb2091ae345339f2b4ccaccf819ce0cb4d963737fc3ab55aba1f"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block013",
+          "size": 2304000,
+          "sha256": "458d21e2c66a37119209cda6173327e68e75d85e5323bed840161a10b0ca0473"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block014",
+          "size": 2304000,
+          "sha256": "e58a17fd6f6f2f5ab9650ef48384de582e11cb7afa2892eb7b19f82107aa4ddc"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block015",
+          "size": 2304000,
+          "sha256": "ccff8a46979ef0655146f32db907d051e322424d9b29aaada07946131b371ebb"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block016",
+          "size": 2304000,
+          "sha256": "ecd8636bd2be2ca92f522341bd113c7fe3aa71605a04bf6f70a58db0c1dffbfc"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block017",
+          "size": 2304000,
+          "sha256": "df9eefb2e56d1ea394bb8f387fd0772631e936b1573eeed9a5b6ed2d280b0c20"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block018",
+          "size": 2304000,
+          "sha256": "035495b1486a957359004476888348c6ecd0e1cf865a57616999f4eb2231692a"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block019",
+          "size": 2304000,
+          "sha256": "85c82d166695488e6561cd7981d6ba1a73514d4cb048482cdffeb211b13747ba"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block020",
+          "size": 2304000,
+          "sha256": "3201673cc23ecd31c3ad950f6a3a0fc461ede7b18c36bc54dc510eb4a9e5b70b"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block021",
+          "size": 2304000,
+          "sha256": "118b437b52b42f2eb243309a90996959b45fe3d55a6069a9007cea84b4f056ae"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block022",
+          "size": 2304000,
+          "sha256": "dd1c4b0e143e1b5142d3bf6fb151b5b9d3a31b1d73225e91853add1817357258"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block023",
+          "size": 2304000,
+          "sha256": "b3ddf6dff5b34afa0cc34d39d65ad9dbb2d84799cde308e365945fbd8ca42f79"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block024",
+          "size": 2304000,
+          "sha256": "054bd51a06fbe5715413de4b4d816cbaa6564a481fdc38ee74ee85df74c6da8f"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block025",
+          "size": 2304000,
+          "sha256": "f13c162438a9dcf8270c6d8d8fab222e3c25f473ffe5e2ee2e48145ca91e9ce4"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block026",
+          "size": 640,
+          "sha256": "29fff2fa34ab943dd54c0e8ccd0b2a262aa72e2c21368c42faea72d8ecfde24e"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block027",
+          "size": 2304000,
+          "sha256": "761cda0f0c6a7cbb38a92c61ca562cffa9e0faae0c256132594a46a10f2cfb65"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block028",
+          "size": 2304000,
+          "sha256": "ae62101e4c04e59c43fe45c32a2eb8a0821ad80f50457288a7c4c5ed63e1ea47"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block029",
+          "size": 2304000,
+          "sha256": "8af77f26dd9dab4d4c4220873af44fe65a1c108da16501af68ac231cf7143a45"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block030",
+          "size": 2304000,
+          "sha256": "cf016aaa013d0c81e025ea2b57cdf7828d39a435bb4a7057beece8f0be6f6840"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block031",
+          "size": 2304000,
+          "sha256": "96bdf01af43dcb3b17ffebe22d23b6fa3e4c4c994f3a26c6257dc98d7586c464"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block032",
+          "size": 2304000,
+          "sha256": "6b2bf69e67da0efcdd9713d0d2e5e013a40cd977f28e972dbf73dd5a38924dda"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block033",
+          "size": 2304000,
+          "sha256": "cc5b8a220576bfeff4c5aa9ac0aa8f04c321076eda45e99a848ed03545fa7808"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block034",
+          "size": 2304000,
+          "sha256": "cd011aaea2ad5dc4973c879aaf05aa4846c03d30bdc33d5dfad67cf617d0772e"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block035",
+          "size": 2304000,
+          "sha256": "b6f1fe5ffdef16c2c29c50967d62084fcece350b27a4ad98d0b20320d5579790"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block036",
+          "size": 2304000,
+          "sha256": "af5164a761801ad6efe1adf9c68c28e3fb02cdab7972d737318d24d8839cd06f"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block037",
+          "size": 2304000,
+          "sha256": "ae9ba11b952c66f2a600200f4fc930c7f2b47b46d6b8fe3c3fa48cd223b298ed"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block038",
+          "size": 2304000,
+          "sha256": "211e2fd9e9426434e241b3db557b73a3632400f69a85b9d13527d3e05099c237"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block039",
+          "size": 2304000,
+          "sha256": "3368250d13f05d74cbf3798cfd4325aa4b704e27099bb6e66fd12a68627c9c2e"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block040",
+          "size": 2304000,
+          "sha256": "6cda504825ccbe8e565205bca135a7def2424910b39544575c4854bf89fdf8d1"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block041",
+          "size": 2304000,
+          "sha256": "608fe6476001f6cc9c601723d323320abc5abc0a22ba1cd4770654749b2f40e7"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block042",
+          "size": 2304000,
+          "sha256": "c938e35e68be7c9548d7a0754974e7305094bf4d4a5e68280b910f747df0abda"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block043",
+          "size": 2304000,
+          "sha256": "54aedbb3bfcd93291997775b5c77a03a6215cf5270431d2610e5b1b92865ca07"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block044",
+          "size": 2304000,
+          "sha256": "ab2b4480929dbbf036bd15e187296dfafb916e5d03595f4b0f38b35c012d4988"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block045",
+          "size": 2304000,
+          "sha256": "bd8ab3ca7969191eabec916ad81558e78c2427a9d853c9011c298dc723429f56"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block046",
+          "size": 2304000,
+          "sha256": "cce2a23503cc69b660962855908b8d26ea0aa387762494efe5e1bcfff3d614e3"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block047",
+          "size": 2304000,
+          "sha256": "4f52c31beb9e902ef3e04e953ca10125c1c63bfe24984e7e005ce43316ae8ffd"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block048",
+          "size": 2304000,
+          "sha256": "29343109fbf6b95179e98f809b9bbe03ffec1adc0e273036db6425b4fabd9e39"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block049",
+          "size": 2304000,
+          "sha256": "ff779eaa988468e44e21dfdd29be669f2dffadc9adfe6e1a19576f7f232484bf"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block050",
+          "size": 2304000,
+          "sha256": "fdda28dab9f62f3e9f84c09d3fd8ec3d64eb8c1c6dac9dbcf61e5f0e966770a6"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block051",
+          "size": 2304000,
+          "sha256": "20c9f0ae15510ca2300b13e8169b206d990aef6f37d9eb748a3454d9e057cc02"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block052",
+          "size": 2304000,
+          "sha256": "7418012915c8122152501f70565f73d5bd4321059f64b49e95633c54e181e1ed"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block053",
+          "size": 2304000,
+          "sha256": "56c69e9821797ffb4745747ad95324ec67f4415e7e0cac6d803e9e8f6beb7e3a"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block054",
+          "size": 2304000,
+          "sha256": "78c3af9f1ff4b63efe923e5997690752672cf4f02295df802e45d81bc6d5048a"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block055",
+          "size": 2304000,
+          "sha256": "8f0c21eb5967b2321533e396dc399ca2b2f44d7288c13d59859d14b9a7e6f3f1"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block056",
+          "size": 2304000,
+          "sha256": "a3e05778373a07b52b00d68c26ba481dbde82449cf943964ed5b8932dd3684b1"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block057",
+          "size": 2304000,
+          "sha256": "aa239ed230e2b1554277ae6f98dabb1eee0254bf0f49f35bdf9136b3330f8354"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block058",
+          "size": 2304000,
+          "sha256": "186c0277a6289ce98c849597b88662bc22ec7b2887d6acb359718b2e28bfbe20"
+        },
+        {
+          "path": "chunks/FTFlow-update.bin.transport2.block059",
+          "size": 1577483,
+          "sha256": "56147c2c5b5998a6a1172492b4cbaf775195fd9b3ecab4789f86790053092923"
+        }
+      ]
+    },
+    {
+      "name": "FTFlow-update.sig",
+      "size": 384,
+      "sha256": "ffd956c850a593556f058bfa511b292d3120d4fb2abe60b1be8fd892d688d7cd",
+      "chunks": [
+        {
+          "path": "chunks/FTFlow-update.sig.transport2.block000",
+          "size": 384,
+          "sha256": "ffd956c850a593556f058bfa511b292d3120d4fb2abe60b1be8fd892d688d7cd"
+        }
+      ]
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 375,
+      "sha256": "d959a5814990d13734d015f1332e0ac04ae6212ff4bee30944a1e7d563722dda",
+      "chunks": [
+        {
+          "path": "chunks/SHA256SUMS.txt.transport2.block000",
+          "size": 375,
+          "sha256": "d959a5814990d13734d015f1332e0ac04ae6212ff4bee30944a1e7d563722dda"
+        }
+      ]
+    }
+  ]
+}
