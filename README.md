@@ -1,20 +1,18 @@
 # FTFlow - SV5BYP Edition
 
+## Latest: r281
 
-## Latest: r276
-
-Classical BPSK/QPSK modes, readable receive text, PSK Autostop and date/time/SNR/IMD message fields. Existing user memories and settings are preserved. The experimental third CW decoder and model are not included. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r276) for supported variants and details.
-
+Seasonal greetings and reception fixes. The initial new-mode announcement has been removed. Santa appears 21 December–5 January inclusive; the radio amateur appears on other dates. Existing personal settings and message memories are preserved. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r281).
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r276
+## Download r281
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r276)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r281)
 
-Run Windows-x64-Setup.exe for a normal per-user Windows installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
+Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
-New in r276: classical BPSK/QPSK variants, PSK Autostop, readable uncertain receive characters, local/UTC date/time and valid BPSK31 SNR/idle IMD message fields, neutral factory PSK templates and a New PSK modes welcome. Existing saved memories and options are not replaced. DeepCW v2 is the standard CW decoder. Install Setup for the complete feature set; the legacy automatic program update does not include the new PACTOR companion. PACTOR runtime does not support Windows 7. See release notes for details.
+This version refines RTTY AFC and exchange recognition, and permits idle FT Auto Call sequence changes when Now and Queue are empty. DeepCW v2 remains the default; GR_SV1AZL is also available without an activation code. Install Setup for the complete feature set; the legacy automatic program update does not include the new PACTOR companion. Its runtime does not support Windows 7. The full operating-system matrix has not been tested.
 
 Includes the previous Olivia / Contestia and PSK improvements, standard RSID, direct Modes switching, live message editing, saved window layouts and the three-column My / His / General memory editor. Existing personal message banks are retained; optional CW r256 / PSK r256 example profiles keep their original names.
 
@@ -22,7 +20,7 @@ Alerts compare the complete native logbook together with ADIF history, fixing fa
 
 Modes: FT8/FT4/FT2, RTTY, CW, JTTY, classical BPSK/QPSK, Olivia/Contestia, manual JS8, WSPR and experimental PACTOR-I RX. Message command `<logQso>` stores the contact when playback reaches it and transmission ends; the command is never transmitted. CW/RTTY default reports are 599. The remote Call turns yellow for a previous QSO on the same band and in the same mode; historical Name/QTH/Locator are recalled from that mode across bands.
 
-CW uses original DeepCW v2 as its standard decoder. The supplied independent CW_GR engine retains its original CWDXCall/SV1AZL source attribution. Original archives, attribution and compatibility notes are included. Publication permission for the supplied CWDXCall code was confirmed by the operator. JS8 has five selectable speeds, one active receive speed, without automatic heartbeat, relay or inbox. PACTOR-I is receive-only; its external runtime is supplied by Setup.
+CW uses original DeepCW v2 as its standard decoder. The supplied independent GR_SV1AZL engine retains its original CWDXCall/SV1AZL source attribution. Original archives, attribution and compatibility notes are included. Publication permission for the supplied CWDXCall code was confirmed by the operator. JS8 has five selectable speeds, one active receive speed, without automatic heartbeat, relay or inbox. PACTOR-I is receive-only; its external runtime is supplied by Setup.
 
 Optional saved clock correction defaults OFF. Validation uses synthetic/file input and fake audio/PTT; no physical-radio decoding superiority is claimed. Original MSHV/GPL credits, decoder/runtime licences and corresponding source are included.
 
