@@ -1,14 +1,16 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r281
+## Latest: r284
 
-Seasonal greetings and reception fixes. The initial new-mode announcement has been removed. Santa appears 21 December–5 January inclusive; the radio amateur appears on other dates. Existing personal settings and message memories are preserved. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r281).
+PSK Reporter Spotting is enabled by default when no preference is saved; existing ON/OFF choices are retained. Active QSO paths repeat inward throughout reception after the first addressed reply and disappear when the QSO ends. New callers leave no stale static lines. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r284).
+
+Seasonal greetings and all previous reception fixes are retained. Santa appears 21 December–5 January inclusive; the radio amateur appears on other dates. Personal settings and message memories are preserved.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r281
+## Download r284
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r281)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r284)
 
 Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
