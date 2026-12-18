@@ -1,16 +1,16 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r284
+## Latest: r285
 
-PSK Reporter Spotting is enabled by default when no preference is saved; existing ON/OFF choices are retained. Active QSO paths repeat inward throughout reception after the first addressed reply and disappear when the QSO ends. New callers leave no stale static lines. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r284).
+Auto Call now has independent, saved DXCC and callsign exclusions. Open Filter2 → Auto Call exclusions… to configure them. A base callsign exclusion covers portable forms; country identification uses the installed CTY database. Excluded stations are checked before admission and transmission. Normal and Auto CQ behavior are retained. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r285).
 
-Seasonal greetings and all previous reception fixes are retained. Santa appears 21 December–5 January inclusive; the radio amateur appears on other dates. Personal settings and message memories are preserved.
+PSK Reporter defaults, verified map indicators, seasonal greetings, personal settings and message memories are preserved.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r284
+## Download r285
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r284)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r285)
 
 Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
