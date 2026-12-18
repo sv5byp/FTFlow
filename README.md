@@ -1,16 +1,16 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r285
+## Latest: r286
 
-Auto Call now has independent, saved DXCC and callsign exclusions. Open Filter2 → Auto Call exclusions… to configure them. A base callsign exclusion covers portable forms; country identification uses the installed CTY database. Excluded stations are checked before admission and transmission. Normal and Auto CQ behavior are retained. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r285).
+Automatic update downloads now tolerate slower connections without the former 60-second total timeout. Separate response/inactivity limits, cancellation, HTTPS certificate validation and signed-package checks remain in place. If an older installation cannot complete its update, install the new Setup manually once. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r286).
 
-PSK Reporter defaults, verified map indicators, seasonal greetings, personal settings and message memories are preserved.
+Existing Auto Call exclusions, PSK Reporter defaults, map indicators, seasonal greetings, personal settings and message memories are preserved.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r285
+## Download r286
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r285)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r286)
 
 Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing signed-updater users can use Help > Check for updates. The installer does not search for or move existing portable folders.
 
