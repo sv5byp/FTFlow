@@ -1,18 +1,18 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r292
+## Latest: r294
 
-Radio CW provides optional USB DTR/RTS keying. Direct serial CAT on FTDX10, FT-710 and IC-7300 automatically selects the remembered CW/CW-R mode when entering Radio CW, and restores digital USB when leaving for an audio mode or selecting Audio CW. Transmission waits for CAT confirmation. Configure the radio USB keying line and break-in manually. Audio CW remains the default; receive decoders, other modes, settings and contacts are retained. Physical-radio validation is pending; native CW and automatic CW transitions are optional trial features. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r292).
+Radio CW supports direct serial CAT and Ham Radio Deluxe for FT-DX10, FT-710 and IC-7300. HRD mode choices are discovered from the connected radio. CW remains selected while changing frequency, and leaving CW restores digital USB. Transmission waits for fresh CAT confirmation. USB keying and break-in must be configured manually. The operator reports successful use on his own FT-DX10; IC-7300 and FT-710 physical-radio operation remain unverified here. Existing decoders, audio, settings and logs are retained. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r294).
 
-Use Help > Check for updates for the signed automatic update, or download Setup. The existing updater format and security protections are unchanged.
+Use Help > Check for updates for the signed automatic update, or download Setup. The existing update format and security protections are unchanged.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r292
+## Download r294
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r292)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r294)
 
-Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r292. The installer does not search for or move existing portable folders.
+Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r294. The installer does not search for or move existing portable folders.
 
 This version refines RTTY AFC and exchange recognition, and permits idle FT Auto Call sequence changes when Now and Queue are empty. DeepCW v2 remains the default; GR_SV1AZL is also available without an activation code. The full operating-system matrix has not been tested.
 

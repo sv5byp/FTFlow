@@ -1,0 +1,152 @@
+name: Publish reviewed FTflow r294 full package
+
+on:
+
+  push:
+
+    branches: [main]
+
+    paths: ['.release/r294/manifest.json']
+
+permissions:
+
+  contents: write
+
+concurrency:
+
+  group: ftflow-release-r294
+
+  cancel-in-progress: false
+
+jobs:
+
+  publish:
+
+    if: github.repository == 'sv5byp/FTFlow'
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 12
+
+    steps:
+
+      - name: Verify reviewed full package and publish r294
+
+        env:
+
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+        run: |
+
+          python3 <<'PY'
+
+          import hashlib,json,os,time,urllib.request,urllib.error,urllib.parse
+
+          from concurrent.futures import ThreadPoolExecutor
+
+          repo='sv5byp/FTFlow';tag='r294';expected=[{'name': 'FTflow-SV5BYP-r294-source.zip', 'sha256': '27ac51955f55bc56f9a26aeecd23a1e8bcf4204f73b3639c4960a3d50c5d014d', 'size': 204185873}, {'name': 'FTflow-SV5BYP-r294-Windows-x64-Setup.exe', 'sha256': '332db082f0e9badf1d01cde32b331dd9fa5187b93f0190ae19ac736893361ad8', 'size': 199318839}, {'name': 'FTFlow-update.bin', 'sha256': '56e4a8855c8cbf63676943c417e4ff37d9552d3e124550c3604fb16d89a72ffb', 'size': 127999563}, {'name': 'FTFlow-update.sig', 'sha256': '389ca491b02e5ab5eb72ab7dd420a6ffd4727a42ff44e74c5d82735e1f89f591', 'size': 384}, {'name': 'SHA256SUMS.txt', 'sha256': '80600b04e8099336363ce9815d1ae6c73a56261e34c3daa38d57bb71bdab64c2', 'size': 375}]
+
+          assert os.environ['GITHUB_REPOSITORY']==repo
+
+          commit=os.environ['GITHUB_SHA'];assert len(commit)==40 and all(c in '0123456789abcdef' for c in commit)
+
+          base='https://raw.githubusercontent.com/'+repo+'/'+commit+'/.release/r294/'
+
+          digest=lambda data:hashlib.sha256(data).hexdigest()
+
+          def download(path,limit):
+
+              for attempt in range(5):
+
+                  try:
+
+                      req=urllib.request.Request(base+urllib.parse.quote(path),headers={'User-Agent':'FTflow-r294-publication'})
+
+                      with urllib.request.urlopen(req,timeout=45) as response:data=response.read(limit+1)
+
+                      assert len(data)<=limit
+
+                      return data
+
+                  except urllib.error.HTTPError as e:
+
+                      if e.code not in (404,429,500,502,503,504) or attempt==4:raise
+
+                      time.sleep(2**attempt)
+
+          data=download('manifest.json',200000);assert digest(data)=='73494e99d4f3c56bd3aa2d1649d266f327e752f5d3a512e09323456903273fe3';m=json.loads(data)
+
+          assert m['repository']==repo and m['tag']==tag
+
+          assert [{k:a[k] for k in ('name','sha256','size')} for a in m['assets']]==expected
+
+          def part(p):
+
+              assert p['path'].startswith('chunks/') and '..' not in p['path']
+
+              data=download(p['path'],p['size']);assert len(data)==p['size'] and digest(data)==p['sha256'];return data
+
+          files={}
+
+          with ThreadPoolExecutor(max_workers=8) as pool:
+
+              for a in m['assets']:
+
+                  raw=b''.join(pool.map(part,a['chunks']));assert len(raw)==a['size'] and digest(raw)==a['sha256'];files[a['name']]=raw
+
+          print('Verified every byte of all reviewed public assets.')
+
+          def api(method,path,payload=None,raw=False):
+
+              url=path if path.startswith('https://uploads.github.com/') else 'https://api.github.com/repos/'+repo+path
+
+              body=payload if raw else None if payload is None else json.dumps(payload).encode()
+
+              headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'FTflow-r294-publication','X-GitHub-Api-Version':'2022-11-28'}
+
+              headers['Content-Type']='application/octet-stream' if raw else 'application/json'
+
+              with urllib.request.urlopen(urllib.request.Request(url,data=body,method=method,headers=headers),timeout=90) as response:return json.load(response)
+
+          try:release=api('GET','/releases/tags/'+tag)
+
+          except urllib.error.HTTPError as e:
+
+              if e.code!=404:raise
+
+              release=api('POST','/releases',{'tag_name':tag,'target_commitish':commit,'name':m['title'],'body':m['body'],'draft':True,'prerelease':False,'make_latest':'false'})
+
+          assert release['tag_name']==tag and not release['prerelease']
+
+          existing={a['name']:a for a in release['assets']};assert set(existing).issubset(files)
+
+          for a in expected:
+
+              if a['name'] not in existing:
+
+                  assert release['draft'],'Refusing to alter an already-published partial release'
+
+                  url='https://uploads.github.com/repos/'+repo+'/releases/'+str(release['id'])+'/assets?name='+urllib.parse.quote(a['name'])
+
+                  existing[a['name']]=api('POST',url,files[a['name']],True)
+
+              remote=existing[a['name']]
+
+              for attempt in range(10):
+
+                  if remote.get('digest')=='sha256:'+a['sha256']:break
+
+                  time.sleep(1);remote=api('GET','/releases/assets/'+str(remote['id']))
+
+              assert remote['size']==a['size'] and remote['digest']=='sha256:'+a['sha256']
+
+          # Enable the verified full-bundle automatic upgrade for legacy clients.
+
+          if release['draft']:release=api('PATCH','/releases/'+str(release['id']),{'draft':False,'prerelease':False,'make_latest':'true'})
+
+          assert not release['draft'] and not release['prerelease']
+
+          print('Published '+release['html_url'])
+
+          PY
+
