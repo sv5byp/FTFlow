@@ -1,18 +1,18 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r290
+## Latest: r292
 
-Automatic updates are restored: existing users can use Help > Check for updates to install r290. Identical embedded companion data is stored once, making the signed update small enough for the existing 128 MiB limit while retaining all 235 original companion files. No updater format or security guard was changed. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r290).
+Radio CW provides optional USB DTR/RTS keying. Direct serial CAT on FTDX10, FT-710 and IC-7300 automatically selects the remembered CW/CW-R mode when entering Radio CW, and restores digital USB when leaving for an audio mode or selecting Audio CW. Transmission waits for CAT confirmation. Configure the radio USB keying line and break-in manually. Audio CW remains the default; receive decoders, other modes, settings and contacts are retained. Physical-radio validation is pending; native CW and automatic CW transitions are optional trial features. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r292).
 
-Country flags, all remaining modes, PACTOR removal, personal settings, message memories, contacts and existing radio operation are retained.
+Use Help > Check for updates for the signed automatic update, or download Setup. The existing updater format and security protections are unchanged.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r290
+## Download r292
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r290)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r292)
 
-Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r290. The installer does not search for or move existing portable folders.
+Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r292. The installer does not search for or move existing portable folders.
 
 This version refines RTTY AFC and exchange recognition, and permits idle FT Auto Call sequence changes when Now and Queue are empty. DeepCW v2 remains the default; GR_SV1AZL is also available without an activation code. The full operating-system matrix has not been tested.
 
