@@ -19,10 +19,12 @@
 #include "../src/Rtty148/cw_keying291.h"
 #include "../src/Rtty148/audio_linux.h"
 #define private public
+#define protected public
 #include "../src/HvRigControl/hvrigcontrol.h"
 #undef private
-static int checks=0;
-static void ck(bool yes,const char*name){++checks;printf("%s %s\n",yes?"PASS":"FAIL",name);fflush(stdout);if(!yes)std::exit(1);}
+#undef protected
+static int checks=0,failures=0;
+static void ck(bool yes,const char*name){++checks;if(!yes)++failures;printf("%s %s\n",yes?"PASS":"FAIL",name);fflush(stdout);}
 static void waitMs(int ms){QElapsedTimer t;t.start();while(t.elapsed()<ms){QCoreApplication::processEvents(QEventLoop::AllEvents,5);QThread::msleep(1);}}
 static QByteArray collect(int fd,int ms=100){QByteArray out;QElapsedTimer t;t.start();while(t.elapsed()<ms){char b[4096];int n=int(::read(fd,b,sizeof(b)));if(n>0)out.append(b,n);waitMs(1);}return out;}
 struct Pty {int master=-1,slave=-1;char name[256]{};Pty(){ck(openpty(&master,&slave,name,nullptr,nullptr)==0,"private PTY created");fcntl(master,F_SETFL,O_NONBLOCK);}~Pty(){if(slave>=0)::close(slave);if(master>=0)::close(master);}};
@@ -66,4 +68,4 @@ static void audioTests(){
  error.clear();played=0;ck(sink->open("pulse: ftflow_ci",error),"PulseAudio reopens after failure");std::vector<std::int16_t>longTone(48000*5,1000);std::thread cancel([&]{QThread::msleep(30);stop.store(true);});QElapsedTimer elapsed;elapsed.start();ck(!sink->write(longTone.data(),longTone.size(),stop,error),"cancel interrupts a queued write");sink->close();cancel.join();ck(elapsed.elapsed()<1000,"cancel/close remains bounded");stop=false;
  for(int mode=0;mode<3;++mode){FtRtty148::Options o;o.sampleRate=48000;o.center=1000;o.cw=mode==2;if(mode==1){o.psk243=31;o.baud=31.25;}FtRtty148::TxPlan plan;std::string why;ck(FtRtty148::encode("TEST",o,plan,why),"actual modem message prepared");FtRtty148::Audio audio(o,plan,"pulse: ftflow_ci",.3);QEventLoop loop;bool finished=false,good=false;QObject::connect(&audio,&FtRtty148::Audio::prepared,&loop,[&]{ck(audio.reserve()&&audio.authorize(),"existing explicit TX handshake authorizes native Linux audio");});QObject::connect(&audio,&FtRtty148::Audio::completed,&loop,[&](QString e,bool stopped){if(!e.isEmpty())std::cerr<<e.toStdString()<<std::endl;finished=true;good=e.isEmpty()&&!stopped;loop.quit();});QTimer::singleShot(20000,&loop,[&]{audio.cancel();loop.quit();});audio.start();loop.exec();audio.wait(4000);ck(finished&&good,"complete modem message reaches Linux audio output");}
 }
-int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();printf("PASS %d Linux CAT/PTT/audio integration checks; virtual devices only\n",checks);return 0;}
+int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();printf("Linux CAT/PTT/audio integration checks: %d; failures: %d; virtual devices only\n",checks,failures);return failures?1:0;}
