@@ -276,3 +276,9 @@ RESOURCES += src/HvTxW/maps85/maps85.qrc \
  src/Seasonal183/santa183.qrc \
  src/HvTxW/alerts221/sounds221.qrc \
  src/CountryFlags288/flags288.qrc
+
+# Reuse the production objects: exercise actual Linux transports/controllers.
+linux_io.target = linux-io-check
+linux_io.depends = $(DESTDIR_TARGET)
+linux_io.commands = $(CXX) $(CXXFLAGS) $(INCPATH) -c $$PWD/test_support/linux_io_main.cpp -o build/linux_io_main.o && $(LINK) $(LFLAGS) -o bin/FTFlowLinuxIoCheck build/linux_io_main.o $(filter-out build/main.o,$(OBJECTS)) $(OBJCOMP) $(LIBS) -lutil && bin/FTFlowLinuxIoCheck
+QMAKE_EXTRA_TARGETS += linux_io

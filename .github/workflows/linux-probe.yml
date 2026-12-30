@@ -24,7 +24,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick
       - name: Obtain exact published r301 source
         shell: bash
         run: |
@@ -73,6 +73,36 @@ jobs:
           cd linux-build
           qmake ../source/r301-source/MSHV_x86_64.pro TARGET=FTFlowLinuxProbe 2>&1 | tee ../probe-logs/qmake.log
           make -j2 2>&1 | tee ../probe-logs/build.log
+      - name: Test native Linux CAT PTT and audio with virtual devices
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ftflow_ci rate=48000 channels=1
+          pactl set-default-sink ftflow_ci
+          pactl set-default-source ftflow_ci.monitor
+          cd linux-build
+          make linux-io-check 2>&1 | tee ../probe-logs/linux-io-test.log
+      - name: Package separate local-test Linux preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output package-linux.py "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/linux-port/package-linux.py"
+          python3 package-linux.py
+          ldd linux-preview/FTFlow-Linux-preview-01/FTFlow > probe-logs/linux-runtime-dependencies.txt
+          if grep -q 'not found' probe-logs/linux-runtime-dependencies.txt; then exit 1; fi
+      - name: Preserve Linux preview for operator testing
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-linux-x64-preview-01
+          path: |
+            FTFlow-r301-linux-x86_64-preview-01.tar.gz
+            FTFlow-r301-linux-x86_64-preview-01.tar.gz.sha256
+          retention-days: 14
+          if-no-files-found: error
       - name: Preserve diagnostic logs
         if: always()
         uses: actions/upload-artifact@v7
