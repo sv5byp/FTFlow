@@ -24,7 +24,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0
       - name: Obtain exact published r301 source
         shell: bash
         run: |
@@ -94,6 +94,22 @@ jobs:
           python3 package-linux.py
           ldd linux-preview/FTFlow-Linux-preview-01/FTFlow > probe-logs/linux-runtime-dependencies.txt
           if grep -q 'not found' probe-logs/linux-runtime-dependencies.txt; then exit 1; fi
+      - name: Start the packaged Linux GUI with virtual sound only
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
+          export FTFLOW_LINUX_PREVIEW_AUTOCLOSE_MS=10000
+          export FTFLOW_PREVIEW_LOGS="${PWD}/probe-logs"
+          cd linux-preview/FTFlow-Linux-preview-01
+          timeout --kill-after=3s 30s xvfb-run -a bash -c '
+            export QT_QPA_PLATFORM=xcb
+            ./start-FTFlow.sh > "$FTFLOW_PREVIEW_LOGS/linux-gui.log" 2>&1 &
+            app_pid=$!
+            sleep 6
+            import -window root "$FTFLOW_PREVIEW_LOGS/linux-preview-startup.png"
+            wait "$app_pid"
+          '
       - name: Preserve Linux preview for operator testing
         uses: actions/upload-artifact@v7
         with:

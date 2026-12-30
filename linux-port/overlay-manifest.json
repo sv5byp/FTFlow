@@ -49,7 +49,7 @@
     {
       "path": "src/Rtty148/audio_linux.h",
       "base_sha256": null,
-      "sha256": "a27bb925ee891fd38445fad21ff904651daf4f4beded17820dfb2034cb91bea4"
+      "sha256": "0d507f68fe413b4427ccd54a2ae68ed341f41ee28424a28513910af0b660ae8a"
     },
     {
       "path": "src/Rtty148/cw_serial_linux.h",
@@ -74,7 +74,7 @@
     {
       "path": "src/HvRigControl/qexsp_1_2rc/qextserialport_unix.cpp",
       "base_sha256": "f6b7e69f3f2fb935d63922f39d4591a94f2606bf107c0d9188b6496afd47b2a3",
-      "sha256": "41ef881325faf1737757a332ad541ea7ba6ac2d8db9aa3c9f4d8e3c4d8127206"
+      "sha256": "ee346f96fbcbd1f4734e55623f2d8bc218d90fde3b8446253a1aa92e48391a00"
     },
     {
       "path": "src/HvRigControl/hvrigcontrol.cpp",
@@ -89,7 +89,7 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "77053a4107db0bf2c49d1df9412d2b9215fcad1587126a5fc28b1c5e931fcb2d"
+      "sha256": "eca89827be85ac7cfdc46f480280b36d95d0cd276318b71739668d1275d2bda7"
     },
     {
       "path": "src/Upgrade172/embedded213.pri",
@@ -99,7 +99,7 @@
     {
       "path": "test_support/linux_io_main.cpp",
       "base_sha256": null,
-      "sha256": "9643c2589d7c071ec09d7814ae3e07246953997ee6b771e01c926a5bf5168cd1"
+      "sha256": "36fd612def8a36b8968009e93ff9979a41d69338f3d611fdd07418eaa108a157"
     },
     {
       "path": "src/HvRigControl/qexsp_1_2rc/qextserialport.h",
@@ -110,6 +110,16 @@
       "path": "src/Rtty148/rtty_window.cpp",
       "base_sha256": "c55e9c7790de4e95fd575994f86ee1ca2d5b1107c43f77e5114405fcbe881060",
       "sha256": "c1a3f8480f3d0902b48155ea27e21ba7b5931036b5de40d24c7da02c23f89b4c"
+    },
+    {
+      "path": "src/Rtty148/serial_open295.h",
+      "base_sha256": "514e13102b7ee9230aa0ccc666161955fec689d02fae026595b2f53773c64bff",
+      "sha256": "cb919284a5c29032f27f2b92f10c9f08b893ea0e9a4395e54cbf4629ba68c30a"
+    },
+    {
+      "path": "src/config.h",
+      "base_sha256": "1ae97139416715f6231e224300c632994c78bbdd483376c3e28d20f00c63ecc4",
+      "sha256": "11d53925d228229b29a612e07fb71a62269db10fe2c742c89a7c2cc13baa02f0"
     }
   ]
 }

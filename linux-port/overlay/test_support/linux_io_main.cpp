@@ -17,6 +17,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include "../src/Rtty148/cw_keying291.h"
+#include "../src/Rtty148/audio_linux.h"
 #define private public
 #include "../src/HvRigControl/hvrigcontrol.h"
 #undef private
@@ -35,7 +36,8 @@ static void catTests(){
   rig.rb_cat->setChecked(true);rig.rb_dtr2->setAutoExclusive(false);rig.rb_dtr2->setChecked(false);rig.rb_rts2->setAutoExclusive(false);rig.rb_rts2->setChecked(false);
   rig.port->setPortName(QString::fromLocal8Bit(tty.name));rig.port->setBaudRate(BAUD38400);rig.port->setFlowControl(FLOW_OFF);ck(rig.port->open(QIODevice::ReadWrite),"production serial transport opens PTY");
   ck(rig.port->nativeHandle291()>=0,"native Linux descriptor exposed");collect(tty.master,20);
-  rig.SetMode(11);rig.SetPtt(true,0);auto on=collect(tty.master);rig.SetPtt(false,0);auto off=collect(tty.master);
+  rig.THvRigCat->StartStopPollingTimer(true);rig.THvRigCat->polling_timer->stop();
+  rig.SetMode(11);rig.SetPtt(true,0);auto on=collect(tty.master);rig.SetPtt(false,0);auto off=collect(tty.master);printf("CAT %s ON=%s OFF=%s\n",model.toUtf8().constData(),on.toHex().constData(),off.toHex().constData());
   if(model.startsWith("FT-")){ck(on.contains("TX1;")||on.contains("TX2;"),"Yaesu CAT PTT ON emitted over serial");ck(off.contains("TX0;"),"Yaesu CAT PTT OFF emitted over serial");}
   else{ck(on.contains(QByteArray::fromHex("1c0001")),"Icom CI-V PTT ON emitted over serial");ck(off.contains(QByteArray::fromHex("1c0000")),"Icom CI-V PTT OFF emitted over serial");}
   rig.THvRigCat->get_freq();collect(tty.master);QByteArray reply=model.startsWith("FT-")?QByteArray("FA014070000;"):QByteArray::fromHex("fefee094030000071400fd");ck(::write(tty.master,reply.data(),reply.size())==reply.size(),"virtual radio returns frequency");waitMs(100);ck(rig.curr_rig_tx_frq==14070000,"production CAT parser follows received frequency");
@@ -49,8 +51,11 @@ static void catTests(){
  int bits=TIOCM_RTS,releases=0;auto ioctlFake=[&](int,unsigned long op,int*v){if(op==TIOCMGET)*v=bits;else if(op==TIOCMBIC)bits&=~*v;else if(op==TIOCMBIS)bits|=*v;else return -1;return 0;};
  NativeCw291::SerialLease lease([&]{++releases;},ioctlFake);ck(lease.attach(tty.slave,0,error),"CW lease duplicates real configured descriptor");ck(lease.key(true,error)&&(bits&TIOCM_DTR),"DTR key assertion");ck(bits&TIOCM_RTS,"DTR operation preserves unrelated RTS bit");lease.cancel();ck(!(bits&TIOCM_DTR)&&!lease.key(true,error),"cancel clears key and prevents later assertion");lease.close();lease.close();ck(releases==1,"lease release callback runs exactly once");
  termios attr{};tcgetattr(tty.slave,&attr);attr.c_cflag|=CRTSCTS;tcsetattr(tty.slave,TCSANOW,&attr);NativeCw291::SerialLease busy([]{},ioctlFake);ck(!busy.attach(tty.slave,1,error),"CW rejects RTS reserved for hardware flow control");
+ qint64 now=0;bool keyed=false;int released=0;NativeCw291::Sink timing([&](bool on,QString&){keyed=on;return true;},[&]{++released;},[&]{return now;},[&](unsigned long us){now+=qint64(us)*1000;});
+ std::atomic_bool stop{false};std::vector<std::int16_t>key(4800,32767);ck(timing.open(QString(),error)&&!keyed,"CW timing starts with key released");ck(timing.write(key.data(),key.size(),stop,error)&&now>=100000000,"CW timing preserves sample duration");ck(timing.drain(stop,error)&&!keyed,"CW drain releases the key");stop=true;ck(!timing.write(key.data(),key.size(),stop,error),"CW cancellation prevents further keying");timing.close();timing.close();ck(!keyed&&released==1,"CW close is idempotent and releases key ownership");
 }
 static void audioTests(){
+ ck(FtRtty148::alsaDeviceLinux("card 2: USB Audio, device 0: Codec")=="plughw:2,0","ALSA selector label resolves to the same USB card");
  std::atomic_bool stop{false};QString error;std::vector<std::int16_t>tone(12000);for(std::size_t i=0;i<tone.size();++i)tone[i]=std::int16_t(12000*std::sin(2*3.14159265358979323846*1000*i/48000));
  auto sink=FtRtty148::soundcardSink();ck(sink->open("null",error),"native ALSA null PCM opens");qint64 played=0;sink->onPlayed([&](qint64 n){ck(n>=played,"played frames are monotonic");played=n;});ck(sink->write(tone.data(),tone.size(),stop,error)&&sink->drain(stop,error),"ALSA write/drain completes");ck(played==qint64(tone.size()),"ALSA confirms complete submitted message");sink->close();
  error.clear();ck(!sink->open("ftflow_nonexistent_pcm",error)&&!error.isEmpty(),"missing ALSA device fails without fallback");sink->close();

@@ -6,8 +6,14 @@
 #include <pulse/pulseaudio.h>
 #include <QElapsedTimer>
 #include <QThread>
+#include <QRegularExpression>
 #include <cerrno>
 namespace FtRtty148 {
+inline QString alsaDeviceLinux(QString name){
+ const auto match=QRegularExpression("card\\s+(\\d+).*device\\s+(\\d+)",QRegularExpression::CaseInsensitiveOption).match(name);
+ if(match.hasMatch())return "plughw:"+match.captured(1)+","+match.captured(2);
+ if(name.startsWith("hw:"))name="plug"+name;return name;
+}
 class AlsaSinkLinux final:public AudioSink {
  snd_pcm_t*pcm=nullptr;qint64 submitted=0,played=0;
  bool fail(int code,QString&e){e=QStringLiteral("Linux audio: ")+QString::fromLocal8Bit(snd_strerror(code));return false;}
@@ -19,7 +25,7 @@ public:
   if(name.isEmpty()||name.startsWith("pulse:")||name.contains("TCI")||name.contains("Flex")){e=QStringLiteral("Choose a Linux ALSA or PulseAudio output in Sound Settings.");return false;}
   // ALSA plug converts the fixed 48k mono S16 stream to the selected USB card.
   // It never falls back to another card if the requested card is unavailable.
-  if(name.startsWith("hw:"))name="plug"+name;
+  name=alsaDeviceLinux(name);
   int r=snd_pcm_open(&pcm,name.toUtf8().constData(),SND_PCM_STREAM_PLAYBACK,SND_PCM_NONBLOCK);
   if(r<0)return fail(r,e);
   r=snd_pcm_set_params(pcm,SND_PCM_FORMAT_S16_LE,SND_PCM_ACCESS_RW_INTERLEAVED,1,OutputSampleRate206,1,80000);

@@ -70,15 +70,15 @@ bool QextSerialPortPrivate::open_sys(QIODevice::OpenMode mode)
     if ((fd = ::open(fullPortName(port).toLatin1() ,O_RDWR | O_NOCTTY | O_NDELAY)) != -1) {
 
 #ifdef Q_OS_LINUX
-        q->setProperty("serialOpenErrorLinux",0);
+        q->setProperty("serialOpenErrorLinux",0);q->setProperty("serialOpenError295",0);
         termios verified{};
         if (::tcgetattr(fd,&verified)<0 || ::ioctl(fd,TIOCEXCL)<0) {
-            int saved=errno;::close(fd);fd=-1;translateError(saved);q->setProperty("serialOpenErrorLinux",saved);return false;
+            int saved=errno;::close(fd);fd=-1;translateError(saved);q->setProperty("serialOpenErrorLinux",saved);q->setProperty("serialOpenError295",saved);return false;
         }
 #endif
 #ifdef Q_OS_LINUX
         if(q->initialCwLineLinux()>=0){int bit=q->initialCwLineLinux()==0?TIOCM_DTR:TIOCM_RTS;
-            if(::ioctl(fd,TIOCMBIC,&bit)<0){int saved=errno;::ioctl(fd,TIOCNXCL);::close(fd);fd=-1;translateError(saved);q->setProperty("serialOpenErrorLinux",saved);return false;}}
+            if(::ioctl(fd,TIOCMBIC,&bit)<0){int saved=errno;::ioctl(fd,TIOCNXCL);::close(fd);fd=-1;translateError(saved);q->setProperty("serialOpenErrorLinux",saved);q->setProperty("serialOpenError295",saved);return false;}}
 #endif
         /*In the Private class, We can not call QIODevice::open()*/
         q->setOpenMode(mode);             // Flag the port as opened
@@ -112,7 +112,7 @@ bool QextSerialPortPrivate::open_sys(QIODevice::OpenMode mode)
         return true;
     } else {
 #ifdef Q_OS_LINUX
-        q->setProperty("serialOpenErrorLinux",errno);
+        q->setProperty("serialOpenErrorLinux",errno);q->setProperty("serialOpenError295",errno);
 #endif
         translateError(errno);
         return false;

@@ -10,7 +10,7 @@ whole extracted folder together, including decoders/e04. Run:
   ./start-FTFlow.sh
 
 System runtime dependencies on Ubuntu 22.04 (install manually if absent):
-  sudo apt install libqt5widgets5 libqt5network5 libqt5websockets5 libqt5multimedia5 libasound2 libpulse0 libfftw3-double3 libqt5gui5
+  sudo apt install libqt5widgets5 libqt5network5 libqt5websockets5 libqt5multimedia5 libasound2 libpulse0 libfftw3-double3 libqt5gui5 libxkbcommon-x11-0 libxcb-xinerama0
 The package uses system Qt libraries. It is not a self-contained AppImage.
 Do not run FTFlow as root. Settings and logs are stored only inside this separate
 preview folder; keep that folder if you want to retain Linux settings.

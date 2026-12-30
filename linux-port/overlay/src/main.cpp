@@ -61,6 +61,10 @@ int main(int argc, char ** argv)
     //QApplication::setDesktopSettingsAware(false); remove desktop settings
     QCoreApplication::setAttribute(Qt::AA_DisableWindowContextHelpButton);
     QApplication app(argc,argv);
+#ifdef Q_OS_LINUX
+    const int previewClose=qEnvironmentVariableIntValue("FTFLOW_LINUX_PREVIEW_AUTOCLOSE_MS");
+    if(previewClose>=1000&&previewClose<=30000)QTimer::singleShot(previewClose,&app,&QCoreApplication::quit);
+#endif
     // Diagnostics must run BEFORE recovery, instance locks, companion repair or radio construction.
     if(app.arguments().contains("--installation-check")){FtChecks236::Dialog checks(QCoreApplication::applicationDirPath());checks.show();return app.exec();}
     const int recovery=FtFlowUpdates138::recoverBeforeRadio();
