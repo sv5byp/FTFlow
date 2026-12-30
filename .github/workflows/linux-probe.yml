@@ -1,0 +1,66 @@
+name: FTFlow Linux compile probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux-port-r301]
+    paths: [.github/workflows/linux-probe.yml, linux-port/**]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compile-probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates
+      - name: Obtain exact published r301 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p probe-logs source linux-build
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 900 --output r301-source.zip 'https://github.com/sv5byp/FTFlow/releases/download/r301/FTflow-SV5BYP-r301-source.zip'
+          printf '%s  %s\n' 'd2c51400d28adbc83cf5bb9851c003a6c4e28e944285143731fe2ba115870ea5' 'r301-source.zip' | sha256sum --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('source').resolve()
+          with zipfile.ZipFile('r301-source.zip') as archive:
+              for entry in archive.infolist():
+                  target=(root/entry.filename).resolve()
+                  assert target.is_relative_to(root)
+              archive.extractall(root)
+          PY
+          qmake --version > probe-logs/toolchain.txt
+          g++ --version >> probe-logs/toolchain.txt
+          uname -a >> probe-logs/toolchain.txt
+      - name: Compile baseline and collect actual Linux errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd linux-build
+          qmake ../source/r301-source/MSHV_x86_64.pro TARGET=FTFlowLinuxProbe 2>&1 | tee ../probe-logs/qmake.log
+          make -j2 2>&1 | tee ../probe-logs/build.log
+      - name: Preserve diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-linux-probe-logs
+          path: probe-logs/
+          retention-days: 7
+          if-no-files-found: warn
+
+# Diagnostic branch only. No release, installer, automatic-update manifest,
+# signing material, radio devices, or publication job is used by this workflow.
+# Windows-only integrations in the baseline are known to require porting.
