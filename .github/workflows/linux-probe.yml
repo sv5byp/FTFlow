@@ -45,7 +45,28 @@ jobs:
           qmake --version > probe-logs/toolchain.txt
           g++ --version >> probe-logs/toolchain.txt
           uname -a >> probe-logs/toolchain.txt
-      - name: Compile baseline and collect actual Linux errors
+      - name: Apply exact-commit Linux overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output apply-overlay.py "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/linux-port/apply-overlay.py"
+          python3 apply-overlay.py
+      - name: Install pinned Linux ONNX Runtime for offline tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output ort.tgz 'https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-x64-1.20.1.tgz'
+          printf '%s  %s\n' '67db4dc1561f1e3fd42e619575c82c601ef89849afc7ea85a003abbac1a1a105' 'ort.tgz' | sha256sum --check
+          tar -xzf ort.tgz
+          cp onnxruntime-linux-x64-1.20.1/lib/libonnxruntime.so.1.20.1 source/r301-source/decoders/e04/runtime/
+          printf '%s  %s\n' 'a5faaf78a37590d3fe640f887620e74f6022d34550172b91ad2131bf0ad77d64' 'source/r301-source/decoders/e04/runtime/libonnxruntime.so.1.20.1' | sha256sum --check
+          cp onnxruntime-linux-x64-1.20.1/LICENSE source/r301-source/decoders/e04/runtime/ONNXRUNTIME-LINUX-LICENSE
+          mkdir smoke-build
+          cd smoke-build
+          qmake ../source/r301-source/test_support/linux_port_smoke.pro
+          make -j2 2>&1 | tee ../probe-logs/smoke-build.log
+          ./linux_port_smoke ../source/r301-source/decoders/e04 2>&1 | tee ../probe-logs/smoke-test.log
+      - name: Compile adapted Linux source and collect actual errors
         shell: bash
         run: |
           set -euo pipefail
@@ -63,4 +84,5 @@ jobs:
 
 # Diagnostic branch only. No release, installer, automatic-update manifest,
 # signing material, radio devices, or publication job is used by this workflow.
-# Windows-only integrations in the baseline are known to require porting.
+# Additional Windows-only integrations may still require porting.
+# Clock status is read-only. No clock correction is requested or tested.

@@ -1,0 +1,40 @@
+{
+  "baseline": "r301",
+  "changes": [
+    {
+      "path": "src/Rtty148/E04/core198.h",
+      "base_sha256": "b0026006d20e274e06b7769e0621a0eb85227f6e223191f8bae361275b5eb7f9",
+      "sha256": "45e83b1022b382f890d29745d1eb5ffc153b9cb7c674126063a01cbf0913443b"
+    },
+    {
+      "path": "src/Clock161/controller.h",
+      "base_sha256": "1f54c20d72f973bf9df42fb897b368311675dd5c31386ba9c2738a1f3d6aa7c5",
+      "sha256": "f84d81a9fadde469799963f1bdf231ed8e35234883e725cb6ab612d59acd967f"
+    },
+    {
+      "path": "src/Clock161/controller_linux.h",
+      "base_sha256": null,
+      "sha256": "d9d8e9cf5d5e51656f7ff5c9a7d8c3d14dae47bf2461dfb16490547026042a47"
+    },
+    {
+      "path": "src/Install236/diagnostics236.h",
+      "base_sha256": "a3b2bcc6df7f0fd53ea71b0827743d73abde2e4d1e2df9d4d3f5ac879e62dcc1",
+      "sha256": "d14c26fe55312405e30f4aadece90633319bffe6219d054c652e5b61a621ec16"
+    },
+    {
+      "path": "src/Install236/diagnostics_linux.h",
+      "base_sha256": null,
+      "sha256": "89a71b53f5b04660d0017683b049fb3c2054490316ef350926aca91444cafc86"
+    },
+    {
+      "path": "test_support/linux_port_smoke.cpp",
+      "base_sha256": null,
+      "sha256": "d3ae3a6f15d2b227487a7abb6f3f9bb0daa573f78b4d8470c7310104a6e1b902"
+    },
+    {
+      "path": "test_support/linux_port_smoke.pro",
+      "base_sha256": null,
+      "sha256": "f927d12ac416ca98f570c32018a3bb8b69819222b9a028fddd0b4e4ac4d62d50"
+    }
+  ]
+}
