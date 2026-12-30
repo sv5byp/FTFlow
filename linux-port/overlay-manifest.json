@@ -35,6 +35,11 @@
       "path": "test_support/linux_port_smoke.pro",
       "base_sha256": null,
       "sha256": "f927d12ac416ca98f570c32018a3bb8b69819222b9a028fddd0b4e4ac4d62d50"
+    },
+    {
+      "path": "MSHV_x86_64.pro",
+      "base_sha256": "414e17a1a265142ab8df654596d7e5563e8b29d22536f865d9c2e6cd7ec46f93",
+      "sha256": "8f4a88b4c86bf8356676ce77aff2ee0da87e52fb60d53e1b0d613b10036f3723"
     }
   ]
 }
