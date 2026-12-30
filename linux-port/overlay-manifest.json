@@ -49,7 +49,7 @@
     {
       "path": "src/Rtty148/audio_linux.h",
       "base_sha256": null,
-      "sha256": "0d507f68fe413b4427ccd54a2ae68ed341f41ee28424a28513910af0b660ae8a"
+      "sha256": "d9c9f368b7a5748a999090c1fcfb99064c741ede5f323dca62c94227117f6bb2"
     },
     {
       "path": "src/Rtty148/cw_serial_linux.h",
@@ -99,7 +99,7 @@
     {
       "path": "test_support/linux_io_main.cpp",
       "base_sha256": null,
-      "sha256": "e68b11e0f9558a63318fe4204c7fd4537d90d64412764fd2b85db0848fd15fde"
+      "sha256": "3e2563cbda50378babb17c594522afde0af3fff299ed1a1176e78bbcb134cdea"
     },
     {
       "path": "src/HvRigControl/qexsp_1_2rc/qextserialport.h",
@@ -120,6 +120,11 @@
       "path": "src/config.h",
       "base_sha256": "1ae97139416715f6231e224300c632994c78bbdd483376c3e28d20f00c63ecc4",
       "sha256": "11d53925d228229b29a612e07fb71a62269db10fe2c742c89a7c2cc13baa02f0"
+    },
+    {
+      "path": "test_support/linux_backend_fast.pro",
+      "base_sha256": null,
+      "sha256": "8d5efc3f8571d712198999da744479c5ab9da76b824a20cffa40d283aa3f0645"
     }
   ]
 }

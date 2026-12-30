@@ -70,8 +70,8 @@ public:
   if(!context||pa_context_connect(context,nullptr,PA_CONTEXT_NOAUTOSPAWN,nullptr)<0)return fail(e);
   QElapsedTimer deadline;deadline.start();while(pa_context_get_state(context)!=PA_CONTEXT_READY){if(!pump(e))return false;if(deadline.elapsed()>5000){e="The Linux audio server did not respond.";return false;}QThread::msleep(2);}
   pa_sample_spec spec{PA_SAMPLE_S16LE,OutputSampleRate206,1};stream=pa_stream_new(context,"FTFlow transmit",&spec,nullptr);if(!stream)return fail(e);
-  pa_buffer_attr attr{9600,3840,0,960,UINT32_MAX};QByteArray target=name.toUtf8();
-  auto flags=pa_stream_flags_t(PA_STREAM_ADJUST_LATENCY|PA_STREAM_AUTO_TIMING_UPDATE|PA_STREAM_INTERPOLATE_TIMING);
+  pa_buffer_attr attr{9600,3840,UINT32_MAX,960,UINT32_MAX};QByteArray target=name.toUtf8();
+  auto flags=pa_stream_flags_t(PA_STREAM_ADJUST_LATENCY|PA_STREAM_AUTO_TIMING_UPDATE);
   if(pa_stream_connect_playback(stream,name=="default"?nullptr:target.constData(),&attr,flags,nullptr,nullptr)<0)return fail(e);
   while(pa_stream_get_state(stream)!=PA_STREAM_READY){if(!pump(e))return false;if(deadline.elapsed()>5000){e="The selected Linux output did not become ready.";return false;}QThread::msleep(2);}return true;
  }
