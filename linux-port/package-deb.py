@@ -3,8 +3,8 @@ from pathlib import Path
 import hashlib,json,os,shutil,struct,subprocess,urllib.request,zipfile
 
 src=Path('source/r301-source'); stage=Path('deb-stage'); app=stage/'usr/lib/ftflow'
-version='2.76.7+r301.linux1~test2'
-output=Path('FTFlow-r301-Linux-test2-amd64.deb')
+version='2.76.7+r301.linux1~test3'
+output=Path('FTFlow-r301-Linux-test3-amd64.deb')
 assert not stage.exists(), 'Refuse to overwrite an existing package stage'
 app.mkdir(parents=True)
 def copy(source,target):
@@ -16,6 +16,7 @@ for name in ['model.onnx','model.onnx.json','LICENSE']:
  if p.is_file():copy(p,app/'decoders/e04'/name)
 for name in ['libonnxruntime.so.1.20.1','ONNXRUNTIME-LINUX-LICENSE']:
  copy(src/'decoders/e04/runtime'/name,app/'decoders/e04/runtime'/name)
+copy(Path('onnxruntime-linux-x64-1.20.1/ThirdPartyNotices.txt'),app/'decoders/e04/runtime/ONNXRUNTIME-LINUX-ThirdPartyNotices.txt')
 for dirname in ['help','third_party/e04']:
  if (src/dirname).is_dir():shutil.copytree(src/dirname,app/dirname)
 for p in src.iterdir():
@@ -62,8 +63,8 @@ digest=hashlib.sha256(output.read_bytes()).hexdigest();Path(str(output)+'.sha256
 shutil.copy2(doc/'README-LINUX-SETUP.txt','README-LINUX-SETUP.txt')
 shutil.copy2(Path(__file__),'installer-recipe.py')
 shutil.copy2('test-installed.py','installer-test.py')
-with zipfile.ZipFile('FTFlow-r301-Linux-test2-source-overlay.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile('FTFlow-r301-Linux-test3-source-overlay.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(doc.rglob('*')):
   if p.is_file():z.write(p,p.relative_to(doc).as_posix())
-metadata={'name':output.name,'version':version,'sha256':digest,'bytes':output.stat().st_size,'commit':os.environ['GITHUB_SHA'],'depends':deps,'profile':'$XDG_DATA_HOME/ftflow or ~/.local/share/ftflow','published_release':False,'physical_hardware_validated':False}
+metadata={'name':output.name,'version':version,'sha256':digest,'bytes':output.stat().st_size,'commit':os.environ['GITHUB_SHA'],'depends':deps,'profile':'$XDG_DATA_HOME/ftflow or ~/.local/share/ftflow','published_release':False,'physical_hardware_validated':False,'native_binary_sha256':hashlib.sha256((app/'FTFlow').read_bytes()).hexdigest()}
 Path('probe-logs/package.json').write_text(json.dumps(metadata,indent=2));print(json.dumps(metadata))

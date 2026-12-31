@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,re,shutil,subprocess,tempfile
 base=Path.cwd();logs=base/'probe-logs';logs.mkdir(exist_ok=True)
-package=next(base.glob('FTFlow-r301-Linux-test2-amd64.deb'))
+package=next(base.glob('FTFlow-r301-Linux-test3-amd64.deb'))
 checks=[]
 def check(ok,name):
  checks.append({'name':name,'passed':bool(ok)})
@@ -53,7 +53,7 @@ launch(testroot/'user1','installed-reopen')
 check(all(Path(p).read_bytes()==v for p,v in preserved.items()),'reopening preserves F memory, log and appearance')
 # Make a higher-version validation-only copy to exercise a genuine dpkg upgrade.
 upgrade=testroot/'upgrade-stage';run(['dpkg-deb','-R',str(package),str(upgrade)])
-control=upgrade/'DEBIAN/control';text=control.read_text();control.write_text(re.sub(r'^Version:.*$', 'Version: 2.76.7+r301.linux1~test3',text,flags=re.M))
+control=upgrade/'DEBIAN/control';text=control.read_text();control.write_text(re.sub(r'^Version:.*$', 'Version: 2.76.7+r301.linux1~test4',text,flags=re.M))
 upgrade_deb=testroot/'upgrade-test-only.deb';run(['dpkg-deb','--build','--root-owner-group','-Zxz',str(upgrade),str(upgrade_deb)])
 run(['sudo','dpkg','-i',str(upgrade_deb)])
 check(all(Path(p).read_bytes()==v for p,v in preserved.items()),'actual version upgrade preserves user files')

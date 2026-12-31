@@ -89,7 +89,7 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "7066dbce75647d85b6b2e717226c7b888075a2301775149433e356f973729854"
+      "sha256": "10f90e3d5de2ce27360fe88ebecc973471308d0f97e87d12e705f16acd4d8859"
     },
     {
       "path": "src/Upgrade172/embedded213.pri",

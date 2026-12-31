@@ -178,13 +178,15 @@ int main(int argc, char ** argv)
     // Layout minimums can grow the window after the constructor centres it.
     // Keep an otherwise off-screen initial window inside the current work area;
     // preserve valid saved placement and leave normal/maximized sizing to the WM.
-    QTimer::singleShot(0,&win,[&win]{
+    const auto fitStartupWindow=[&win]{
         if(win.isMaximized()||win.isFullScreen()||!win.screen())return;
         const QRect area=win.screen()->availableGeometry(),frame=win.frameGeometry();
         const QPoint top(qBound(area.left(),frame.left(),qMax(area.left(),area.right()-frame.width()+1)),
                          qBound(area.top(),frame.top(),qMax(area.top(),area.bottom()-frame.height()+1)));
         if(top!=frame.topLeft())win.move(win.pos()+top-frame.topLeft());
-    });
+    };
+    QTimer::singleShot(0,&win,fitStartupWindow);
+    QTimer::singleShot(500,&win,fitStartupWindow);
 #endif
 
     if (win.is_active_astro_w) win.Start_astro_m->setChecked(true);
