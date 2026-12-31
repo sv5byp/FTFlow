@@ -25,7 +25,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0 desktop-file-utils dpkg-dev
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0 desktop-file-utils dpkg-dev openbox xdotool
       - name: Obtain exact published r301 source
         shell: bash
         run: |
@@ -123,11 +123,11 @@ jobs:
       - name: Retain installer for local operator testing
         uses: actions/upload-artifact@v7
         with:
-          name: ftflow-r301-linux-installer-test1
+          name: ftflow-r301-linux-installer-test2
           path: |
-            FTFlow-r301-Linux-test1-amd64.deb
-            FTFlow-r301-Linux-test1-amd64.deb.sha256
-            FTFlow-r301-Linux-test1-source-overlay.zip
+            FTFlow-r301-Linux-test2-amd64.deb
+            FTFlow-r301-Linux-test2-amd64.deb.sha256
+            FTFlow-r301-Linux-test2-source-overlay.zip
             README-LINUX-SETUP.txt
             installer-recipe.py
             installer-test.py
@@ -148,16 +148,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: ftflow-r301-linux-installer-test1
+          name: ftflow-r301-linux-installer-test2
       - name: Install test display and virtual audio tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb imagemagick pulseaudio pulseaudio-utils desktop-file-utils
+          sudo apt-get install -y --no-install-recommends xvfb imagemagick pulseaudio pulseaudio-utils desktop-file-utils openbox xdotool
       - name: Install start upgrade and uninstall the same Ubuntu22-built binary
         shell: bash
         run: |
           set -euo pipefail
-          sha256sum --check FTFlow-r301-Linux-test1-amd64.deb.sha256
+          sha256sum --check FTFlow-r301-Linux-test2-amd64.deb.sha256
           export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"

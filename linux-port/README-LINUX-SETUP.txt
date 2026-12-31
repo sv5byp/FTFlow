@@ -1,4 +1,4 @@
-FTFlow Linux - r301 test 1 - Ubuntu / Debian x86_64 installer
+FTFlow Linux - r301 test 2 - Ubuntu / Debian x86_64 installer
 
 INSTALL
 Use 64-bit Ubuntu 22.04 or 24.04. This .deb is also intended for compatible
@@ -6,7 +6,7 @@ Debian-based systems, which still need operator testing. It is not a Windows
 installer and does not support ARM or 32-bit Linux.
 Open the .deb with your Software Installer. Alternatively open a terminal in
 the downloaded file's folder and run:
-  sudo apt install ./FTFlow-r301-Linux-test1-amd64.deb
+  sudo apt install ./FTFlow-r301-Linux-test2-amd64.deb
 APT installs the required system libraries. An internet connection may be needed
 for dependencies. Start FTFlow from the Applications menu or run: ftflow
 Run it as your normal user. Do not start the application with sudo.
