@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,re,shutil,subprocess,tempfile
 base=Path.cwd();logs=base/'probe-logs';logs.mkdir(exist_ok=True)
-package=next(base.glob('FTFlow-r301-Linux-test3-amd64.deb'))
+package=next(base.glob('FTFlow-r301-Linux-test4-amd64.deb'))
 checks=[]
 def check(ok,name):
  checks.append({'name':name,'passed':bool(ok)})
@@ -22,15 +22,18 @@ testroot=Path(tempfile.mkdtemp(prefix='ftflow-installed-',dir=os.environ['RUNNER
 def launch(profile,tag):
  env=os.environ.copy();env['XDG_DATA_HOME']=str(profile);env['FTFLOW_LINUX_PREVIEW_AUTOCLOSE_MS']='9000'
  env['QT_QPA_PLATFORM']='xcb';env['FTFLOW_TEST_LOG']=str(logs/(tag+'.log'));env['FTFLOW_TEST_SCREEN']=str(logs/(tag+'.png'));env['FTFLOW_TEST_GEOMETRY']=str(logs/(tag+'-geometry.txt'))
- command='openbox --sm-disable >/dev/null 2>&1 & wm=$!; trap "kill $wm 2>/dev/null || true" EXIT; sleep 1; ftflow > "$FTFLOW_TEST_LOG" 2>&1 & app=$!; sleep 6; xdotool search --onlyvisible --pid "$app" | while read wid; do xdotool getwindowgeometry --shell "$wid"; done > "$FTFLOW_TEST_GEOMETRY"; import -window root "$FTFLOW_TEST_SCREEN"; wait "$app"'
+ command='openbox --sm-disable >/dev/null 2>&1 & wm=$!; trap "kill $wm 2>/dev/null || true" EXIT; sleep 1; ftflow > "$FTFLOW_TEST_LOG" 2>&1 & app=$!; sleep 6; xdotool search --onlyvisible --pid "$app" | while read wid; do LC_ALL=C xwininfo -id "$wid"; done > "$FTFLOW_TEST_GEOMETRY"; import -window root "$FTFLOW_TEST_SCREEN"; wait "$app"'
  run(['timeout','--kill-after=3s','30s','xvfb-run','-a','-s','-screen 0 1600x1000x24','sh','-c',command],env=env,cwd='/tmp')
  text=(logs/(tag+'.log')).read_text(errors='replace')
  check('No document for' not in text,'installed help resolves: '+tag)
  check('error while loading shared libraries' not in text,'GUI launch and clean exit: '+tag)
  geometry=(logs/(tag+'-geometry.txt')).read_text();windows=[]
- for section in geometry.split('WINDOW=')[1:]:
-  values=dict(re.findall(r'^(X|Y|WIDTH|HEIGHT)=(-?\d+)$',section,re.M))
-  if len(values)==4:windows.append({k:int(v) for k,v in values.items()})
+ for section in geometry.split('xwininfo: Window id:')[1:]:
+  values={}
+  for field,label in [('X','Absolute upper-left X'),('Y','Absolute upper-left Y'),('WIDTH','Width'),('HEIGHT','Height')]:
+   match=re.search(r'^\s*'+label+r':\s*(-?\d+)',section,re.M)
+   if match:values[field]=int(match.group(1))
+  if len(values)==4:windows.append(values)
  check(bool(windows),'real window manager exposes visible app: '+tag)
  frame=max(windows,key=lambda x:x['WIDTH']*x['HEIGHT'])
  check(frame['X']>=0 and frame['Y']>=0 and frame['X']+frame['WIDTH']<=1600 and frame['Y']+frame['HEIGHT']<=1000,'whole application is inside the screen: '+tag)
@@ -53,7 +56,7 @@ launch(testroot/'user1','installed-reopen')
 check(all(Path(p).read_bytes()==v for p,v in preserved.items()),'reopening preserves F memory, log and appearance')
 # Make a higher-version validation-only copy to exercise a genuine dpkg upgrade.
 upgrade=testroot/'upgrade-stage';run(['dpkg-deb','-R',str(package),str(upgrade)])
-control=upgrade/'DEBIAN/control';text=control.read_text();control.write_text(re.sub(r'^Version:.*$', 'Version: 2.76.7+r301.linux1~test4',text,flags=re.M))
+control=upgrade/'DEBIAN/control';text=control.read_text();control.write_text(re.sub(r'^Version:.*$', 'Version: 2.76.7+r301.linux1~test5',text,flags=re.M))
 upgrade_deb=testroot/'upgrade-test-only.deb';run(['dpkg-deb','--build','--root-owner-group','-Zxz',str(upgrade),str(upgrade_deb)])
 run(['sudo','dpkg','-i',str(upgrade_deb)])
 check(all(Path(p).read_bytes()==v for p,v in preserved.items()),'actual version upgrade preserves user files')

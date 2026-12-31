@@ -3,8 +3,8 @@ from pathlib import Path
 import hashlib,json,os,shutil,struct,subprocess,urllib.request,zipfile
 
 src=Path('source/r301-source'); stage=Path('deb-stage'); app=stage/'usr/lib/ftflow'
-version='2.76.7+r301.linux1~test3'
-output=Path('FTFlow-r301-Linux-test3-amd64.deb')
+version='2.76.7+r301.linux1~test4'
+output=Path('FTFlow-r301-Linux-test4-amd64.deb')
 assert not stage.exists(), 'Refuse to overwrite an existing package stage'
 app.mkdir(parents=True)
 def copy(source,target):
@@ -63,7 +63,7 @@ digest=hashlib.sha256(output.read_bytes()).hexdigest();Path(str(output)+'.sha256
 shutil.copy2(doc/'README-LINUX-SETUP.txt','README-LINUX-SETUP.txt')
 shutil.copy2(Path(__file__),'installer-recipe.py')
 shutil.copy2('test-installed.py','installer-test.py')
-with zipfile.ZipFile('FTFlow-r301-Linux-test3-source-overlay.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile('FTFlow-r301-Linux-test4-source-overlay.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(doc.rglob('*')):
   if p.is_file():z.write(p,p.relative_to(doc).as_posix())
 metadata={'name':output.name,'version':version,'sha256':digest,'bytes':output.stat().st_size,'commit':os.environ['GITHUB_SHA'],'depends':deps,'profile':'$XDG_DATA_HOME/ftflow or ~/.local/share/ftflow','published_release':False,'physical_hardware_validated':False,'native_binary_sha256':hashlib.sha256((app/'FTFlow').read_bytes()).hexdigest()}

@@ -25,7 +25,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0 desktop-file-utils dpkg-dev openbox xdotool
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0 desktop-file-utils dpkg-dev openbox xdotool x11-utils
       - name: Obtain exact published r301 source
         shell: bash
         run: |
@@ -92,20 +92,34 @@ jobs:
           qmake ../source/r301-source/test_support/linux_profile_test.pro
           make -j2
           ./LinuxProfileTest 2>&1 | tee ../probe-logs/profile-tests.log
-      - name: Compile adapted Linux source and collect actual errors
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd linux-build
-          qmake ../source/r301-source/MSHV_x86_64.pro TARGET=FTFlowLinuxProbe 2>&1 | tee ../probe-logs/qmake.log
-          make -j2 2>&1 | tee ../probe-logs/build.log
-      - name: Test native Linux CAT PTT and audio with virtual devices
-        shell: bash
-        run: |
-          set -euo pipefail
-          export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
-          cd linux-build
-          make linux-io-check 2>&1 | tee ../probe-logs/linux-io-test.log
+      - name: Compile adapted Linux source and collect actual errors
+
+        shell: bash
+
+        run: |
+
+          set -euo pipefail
+
+          cd linux-build
+
+          qmake ../source/r301-source/MSHV_x86_64.pro TARGET=FTFlowLinuxProbe 2>&1 | tee ../probe-logs/qmake.log
+
+          make -j2 2>&1 | tee ../probe-logs/build.log
+
+      - name: Test native Linux CAT PTT and audio with virtual devices
+
+        shell: bash
+
+        run: |
+
+          set -euo pipefail
+
+          export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
+
+          cd linux-build
+
+          make linux-io-check 2>&1 | tee ../probe-logs/linux-io-test.log
+
       - name: Create native Debian Linux installer
         shell: bash
         run: |
@@ -114,25 +128,25 @@ jobs:
             curl --fail --location --retry 3 --output "$file" "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/linux-port/$file"
           done
           python3 package-deb.py
+      - name: Retain installer for local operator testing
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-linux-installer-test4
+          path: |
+            FTFlow-r301-Linux-test4-amd64.deb
+            FTFlow-r301-Linux-test4-amd64.deb.sha256
+            FTFlow-r301-Linux-test4-source-overlay.zip
+            README-LINUX-SETUP.txt
+            installer-recipe.py
+            installer-test.py
+          retention-days: 14
+          if-no-files-found: error
       - name: Install start upgrade and uninstall on Ubuntu 22.04
         shell: bash
         run: |
           set -euo pipefail
           export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
           python3 test-installed.py 2>&1 | tee probe-logs/installed-test.log
-      - name: Retain installer for local operator testing
-        uses: actions/upload-artifact@v7
-        with:
-          name: ftflow-r301-linux-installer-test3
-          path: |
-            FTFlow-r301-Linux-test3-amd64.deb
-            FTFlow-r301-Linux-test3-amd64.deb.sha256
-            FTFlow-r301-Linux-test3-source-overlay.zip
-            README-LINUX-SETUP.txt
-            installer-recipe.py
-            installer-test.py
-          retention-days: 14
-          if-no-files-found: error
       - name: Preserve diagnostic logs
         if: always()
         uses: actions/upload-artifact@v7
@@ -148,16 +162,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: ftflow-r301-linux-installer-test3
+          name: ftflow-r301-linux-installer-test4
       - name: Install test display and virtual audio tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb imagemagick pulseaudio pulseaudio-utils desktop-file-utils openbox xdotool
+          sudo apt-get install -y --no-install-recommends xvfb imagemagick pulseaudio pulseaudio-utils desktop-file-utils openbox xdotool x11-utils
       - name: Install start upgrade and uninstall the same Ubuntu22-built binary
         shell: bash
         run: |
           set -euo pipefail
-          sha256sum --check FTFlow-r301-Linux-test3-amd64.deb.sha256
+          sha256sum --check FTFlow-r301-Linux-test4-amd64.deb.sha256
           export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
