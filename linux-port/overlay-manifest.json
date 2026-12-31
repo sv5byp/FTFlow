@@ -89,7 +89,7 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "eca89827be85ac7cfdc46f480280b36d95d0cd276318b71739668d1275d2bda7"
+      "sha256": "a19a04d9d6a4e0a63fee2b4f4312516b7983253524666bf97863fb0bcd7e5484"
     },
     {
       "path": "src/Upgrade172/embedded213.pri",
@@ -119,12 +119,97 @@
     {
       "path": "src/config.h",
       "base_sha256": "1ae97139416715f6231e224300c632994c78bbdd483376c3e28d20f00c63ecc4",
-      "sha256": "11d53925d228229b29a612e07fb71a62269db10fe2c742c89a7c2cc13baa02f0"
+      "sha256": "732fe122635bdf7152266f593c49a16d7dd10f9c20eea624cf47893026456362"
     },
     {
       "path": "test_support/linux_backend_fast.pro",
       "base_sha256": null,
       "sha256": "8d5efc3f8571d712198999da744479c5ab9da76b824a20cffa40d283aa3f0645"
+    },
+    {
+      "path": "src/feature_access165.h",
+      "base_sha256": "61afea7f9ff407c74ea50bc640bec0b999710075ab0a6e4c4d89d736207f70da",
+      "sha256": "ce0664ca2505a79efaa47f23b9ed0c185196c50c5eb8164327f285cfd3969a25"
+    },
+    {
+      "path": "src/main_ms.cpp",
+      "base_sha256": "2ec40ffd012690d60e76414d0034189e909ba049bcc0e1384ed24f4345d01f11",
+      "sha256": "b0a6007e73956c7f183dbd016150cb1dea91b3cd3defc120cd35647bf7f36f6e"
+    },
+    {
+      "path": "src/radio_help293.h",
+      "base_sha256": "e066832462d97610dd7491460ed80de07c780b98e329218e7fb53fec19d8fcf9",
+      "sha256": "5941e2b1a9b94d4193a7564e04d6f073cc2c2cc8a5ef2fc7f69875a364e63969"
+    },
+    {
+      "path": "src/windows251.h",
+      "base_sha256": "a98384ca335b774fe08c351fe1a11b3141978e31e1aed174f4be1788a7e25ec7",
+      "sha256": "09480adff7655952eb772db118e560c95d525468ea15a2fb767bcd5f074b08da"
+    },
+    {
+      "path": "src/HvMsCore/receive_trace.h",
+      "base_sha256": "6584a17673d0050df450358508329915957734094579e5cf97614fa3bec11f0f",
+      "sha256": "c048db90c3fd4c6ece61e7d254957a8aaefe7025f25c8373d832055d5c6f32f1"
+    },
+    {
+      "path": "src/HvTxW/alerts221_panel.h",
+      "base_sha256": "3ad02a669895f1c2d6aceefad3870692c24674c20cc3f80eb11b062e299ed207",
+      "sha256": "0f0f556038de0768cb339f384f233a7cef2bab2872e815d5fe054bf0601af19b"
+    },
+    {
+      "path": "src/HvTxW/auto_call_exclusions285.h",
+      "base_sha256": "2f39afa77ca4deb3c3a97e7b4ec8257651bbd937b9443db09baa032016f73d38",
+      "sha256": "edc832b6cdfa12c803252c18da56665dd4f12dc8e25517045d05c8a782048c67"
+    },
+    {
+      "path": "src/HvTxW/hvmultianswermodw.cpp",
+      "base_sha256": "aa15c20925e164a59abef3eab2f8237ec35a4e42806466128ba7ec7db42529f6",
+      "sha256": "868e9c47835281cd3b2cbda80976dc9ea670610c4eb3fe3f4031dd7c63ee532e"
+    },
+    {
+      "path": "src/HvTxW/hvspinbox.cpp",
+      "base_sha256": "2ec988fcaf0fdb86c9c060ab4d4cde0ba12112aaf9e437f7ea801cc030b94802",
+      "sha256": "4ff5978770370f169ef591266645a153f190b3023c255178bf45e1234fc9737b"
+    },
+    {
+      "path": "src/HvTxW/sv5byp_band_schedule.cpp",
+      "base_sha256": "627b3d25be0ccd724215c7c93d77f9373b9880a490a3550e72c93fd7fd188d9c",
+      "sha256": "085484f7c17472c3faa0d1224fc26a29a97d7b707e637e3968758f70d818b1f8"
+    },
+    {
+      "path": "src/HvTxW/sv5byp_operating_layout.h",
+      "base_sha256": "6f1dd2aadf3fa7ebace25518f81c017b8d16cffbf5fec337c1a7b326099ae528",
+      "sha256": "dfe3c386a358c3017553b25b6fd05fb7f97ad16741726ea205f8a8cc77318736"
+    },
+    {
+      "path": "src/HvTxW/world83_preferences.h",
+      "base_sha256": "38368629340e26d23cd282b29d9bc8b7c609e0ed6d85360ca77e18052d7c6633",
+      "sha256": "d5f012f904cb6419cd75cb111a6a26fdbc7709263847026768d21143262eab3e"
+    },
+    {
+      "path": "src/Rtty148/psk_bot266.h",
+      "base_sha256": "40fa3e9d7f7d4935aa7136789b379e5a87e2c9c9e564603fbb3f943395a77343",
+      "sha256": "966d56e5d4c3246e93262a387de4ccad80bd19ad139ae9a45a32f309aefab670"
+    },
+    {
+      "path": "src/HvTxW/HvAstroDataW/hvastrodataw.cpp",
+      "base_sha256": "11069259f87b4b885a8a86683b4ae56e9e624d4b32b2d16b64995163bf372a4d",
+      "sha256": "569f50f6cae0d4665a4acd81e7fbcecadf11df879226ff4f057e7bd429cee342"
+    },
+    {
+      "path": "src/ftflow_paths.h",
+      "base_sha256": null,
+      "sha256": "acb43c6328525d086d1336063266e4af48c16262a86fe7c672357c26df156b8e"
+    },
+    {
+      "path": "test_support/linux_profile_test.cpp",
+      "base_sha256": null,
+      "sha256": "95b06f4d1e8047f82de9ae5710671686f1b43ced8f2e4853be41ad060e210a4c"
+    },
+    {
+      "path": "test_support/linux_profile_test.pro",
+      "base_sha256": null,
+      "sha256": "b12f4613d8cf505c24a2668f715d964a2021aaa7180b01d09365d9eace98a3ac"
     }
   ]
 }

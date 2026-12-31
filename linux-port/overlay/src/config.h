@@ -32,7 +32,7 @@
 #endif
 
 #if defined _LINUX_
-#define APP_NAME "FTFlow Linux preview 01 - " FTFLOW_VERSION
+#define APP_NAME "FTFlow Linux - " FTFLOW_VERSION
 #endif
 
 #define DATA_HEIGHT         150

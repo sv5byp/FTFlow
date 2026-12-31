@@ -1,4 +1,4 @@
-name: FTFlow Linux compile probe
+name: FTFlow Linux installer tests
 
 on:
   workflow_dispatch:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: linux-probe-${{ github.ref }}
@@ -24,7 +25,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0
+          sudo apt-get install -y --no-install-recommends build-essential qtbase5-dev qtbase5-dev-tools qt5-qmake libqt5websockets5-dev qtmultimedia5-dev libasound2-dev libpulse-dev libfftw3-dev libudev-dev pkg-config python3 curl ca-certificates pulseaudio pulseaudio-utils libasound2-plugins xvfb imagemagick libxkbcommon-x11-0 libxcb-xinerama0 desktop-file-utils dpkg-dev
       - name: Obtain exact published r301 source
         shell: bash
         run: |
@@ -82,6 +83,15 @@ jobs:
           qmake ../source/r301-source/test_support/linux_backend_fast.pro
           make -j2 2>&1 | tee ../probe-logs/fast-backend-build.log
           ./LinuxBackendFast 2>&1 | tee ../probe-logs/fast-backend-test.log
+      - name: Validate first-use and preserved personal profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir profile-build
+          cd profile-build
+          qmake ../source/r301-source/test_support/linux_profile_test.pro
+          make -j2
+          ./LinuxProfileTest 2>&1 | tee ../probe-logs/profile-tests.log
       - name: Compile adapted Linux source and collect actual errors
         shell: bash
         run: |
@@ -96,49 +106,76 @@ jobs:
           export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
           cd linux-build
           make linux-io-check 2>&1 | tee ../probe-logs/linux-io-test.log
-      - name: Package separate local-test Linux preview
+      - name: Create native Debian Linux installer
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 --output package-linux.py "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/linux-port/package-linux.py"
-          python3 package-linux.py
-          ldd linux-preview/FTFlow-Linux-preview-01/FTFlow > probe-logs/linux-runtime-dependencies.txt
-          if grep -q 'not found' probe-logs/linux-runtime-dependencies.txt; then exit 1; fi
-      - name: Start the packaged Linux GUI with virtual sound only
+          for file in package-deb.py test-installed.py; do
+            curl --fail --location --retry 3 --output "$file" "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/linux-port/$file"
+          done
+          python3 package-deb.py
+      - name: Install start upgrade and uninstall on Ubuntu 22.04
         shell: bash
         run: |
           set -euo pipefail
           export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
-          export FTFLOW_LINUX_PREVIEW_AUTOCLOSE_MS=10000
-          export FTFLOW_PREVIEW_LOGS="${PWD}/probe-logs"
-          cd linux-preview/FTFlow-Linux-preview-01
-          timeout --kill-after=3s 30s xvfb-run -a bash -c '
-            export QT_QPA_PLATFORM=xcb
-            ./start-FTFlow.sh > "$FTFLOW_PREVIEW_LOGS/linux-gui.log" 2>&1 &
-            app_pid=$!
-            sleep 6
-            import -window root "$FTFLOW_PREVIEW_LOGS/linux-preview-startup.png"
-            wait "$app_pid"
-          '
-      - name: Preserve Linux preview for operator testing
+          python3 test-installed.py 2>&1 | tee probe-logs/installed-test.log
+      - name: Retain installer for local operator testing
         uses: actions/upload-artifact@v7
         with:
-          name: ftflow-r301-linux-x64-preview-01
+          name: ftflow-r301-linux-installer-test1
           path: |
-            FTFlow-r301-linux-x86_64-preview-01.tar.gz
-            FTFlow-r301-linux-x86_64-preview-01.tar.gz.sha256
+            FTFlow-r301-Linux-test1-amd64.deb
+            FTFlow-r301-Linux-test1-amd64.deb.sha256
+            FTFlow-r301-Linux-test1-source-overlay.zip
+            README-LINUX-SETUP.txt
+            installer-recipe.py
+            installer-test.py
           retention-days: 14
           if-no-files-found: error
       - name: Preserve diagnostic logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ftflow-r301-linux-probe-logs
+          name: ftflow-r301-linux-installer-ubuntu22-logs
           path: probe-logs/
-          retention-days: 7
+          retention-days: 14
+          if-no-files-found: warn
+  installed-ubuntu24:
+    needs: compile-probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ftflow-r301-linux-installer-test1
+      - name: Install test display and virtual audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb imagemagick pulseaudio pulseaudio-utils desktop-file-utils
+      - name: Install start upgrade and uninstall the same Ubuntu22-built binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check FTFlow-r301-Linux-test1-amd64.deb.sha256
+          export XDG_RUNTIME_DIR="${RUNNER_TEMP}/ftflow-audio-runtime"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ftflow_ci rate=48000 channels=1
+          pactl set-default-sink ftflow_ci
+          pactl set-default-source ftflow_ci.monitor
+          python3 installer-test.py 2>&1 | tee installed-ubuntu24.log
+      - name: Preserve Ubuntu24 installer test logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-linux-installer-ubuntu24-logs
+          path: |
+            probe-logs/
+            installed-ubuntu24.log
+          retention-days: 14
           if-no-files-found: warn
 
-# Diagnostic branch only. No release, installer, automatic-update manifest,
-# signing material, radio devices, or publication job is used by this workflow.
-# Additional Windows-only integrations may still require porting.
-# Clock status is read-only. No clock correction is requested or tested.
+# Linux test branch only. No official release, Windows update manifest, signing
+# material or physical devices. Clock correction remains managed by Linux.

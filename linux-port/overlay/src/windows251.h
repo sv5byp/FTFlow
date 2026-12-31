@@ -1,0 +1,61 @@
+#include "ftflow_paths.h"
+#include <QAbstractButton>
+#pragma once
+#include <QApplication>
+#include <QSettings>
+#include <QSplitter>
+#include <QScreen>
+#include <QDir>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QAbstractButton>
+#include <QPointer>
+namespace Windows251 {
+inline QString path(){return FtFlowPaths::dataRoot()+"/settings/ftflow_windows251.ini";}
+inline QString text(int item,int lang=-1){
+ if(lang<0)lang=qApp->property("ftflowUiLanguage251").toInt();
+ static const char*words[][4]={
+ {"Windows","Reset Window Layout","Restore only window positions, sizes and pane layouts to defaults in all modes?","Drag left or right to resize the receive list and map/messages. The position is saved."},
+ {"Прозорци","Нулиране на подредбата на прозорците","Да се възстановят само позициите, размерите и разделителите на прозорците във всички режими?","Плъзнете наляво или надясно за размерите на списъка и картата/съобщенията. Позицията се запазва."},
+ {"Окна","Сброс расположения окон","Восстановить только положения, размеры и разделители окон во всех режимах?","Перетащите влево или вправо для изменения списка приёма и карты/сообщений. Положение сохраняется."},
+ {"窗口","重置窗口布局","仅将所有模式的窗口位置、大小和分隔布局恢复为默认值？","向左或向右拖动以调整接收列表和地图/消息区域。位置会保存。"},
+ {"視窗","重設視窗配置","僅將所有模式的視窗位置、大小及分隔配置恢復為預設值？","向左或向右拖曳以調整接收清單和地圖/訊息區域。位置會儲存。"},
+ {"Ventanas","Restablecer disposición de ventanas","¿Restablecer solo posiciones, tamaños y divisores de ventanas en todos los modos?","Arrastre a izquierda o derecha para ajustar la lista y el mapa/mensajes. La posición se guarda."},
+ {"Finestres","Restableix la disposició de finestres","Voleu restablir només posicions, mides i divisors de finestres en tots els modes?","Arrossegueu a esquerra o dreta per ajustar la llista i el mapa/missatges. La posició es desa."},
+ {"Janelas","Repor disposição das janelas","Repor apenas posições, tamanhos e divisórias das janelas em todos os modos?","Arraste para a esquerda ou direita para ajustar a lista e o mapa/mensagens. A posição é guardada."},
+ {"Ferestre","Resetare aspect ferestre","Restabiliți numai pozițiile, dimensiunile și separatoarele ferestrelor în toate modurile?","Trageți la stânga sau dreapta pentru lista de recepție și hartă/mesaje. Poziția se salvează."},
+ {"Vinduer","Nulstil vindueslayout","Gendan kun vinduernes placeringer, størrelser og opdeling i alle modes?","Træk til venstre eller højre for at ændre modtagelisten og kort/beskeder. Placeringen gemmes."},
+ {"Okna","Resetuj układ okien","Przywrócić tylko domyślne pozycje, rozmiary i podziały okien we wszystkich trybach?","Przeciągnij w lewo lub w prawo, aby zmienić listę odbioru i mapę/wiadomości. Pozycja jest zapisywana."},
+ {"Fenêtres","Réinitialiser la disposition des fenêtres","Rétablir uniquement positions, tailles et séparateurs des fenêtres dans tous les modes ?","Glissez à gauche ou à droite pour ajuster la liste et la carte/messages. La position est mémorisée."},
+ {"Janelas","Redefinir layout das janelas","Restaurar apenas posições, tamanhos e divisórias das janelas em todos os modos?","Arraste para a esquerda ou direita para ajustar a lista e o mapa/mensagens. A posição é salva."},
+ {"Vinduer","Tilbakestill vindusoppsett","Tilbakestille bare vindusplasseringer, størrelser og delinger i alle moduser?","Dra til venstre eller høyre for å endre mottakslisten og kart/meldinger. Plasseringen lagres."},
+ {"Finestre","Ripristina disposizione finestre","Ripristinare solo posizioni, dimensioni e divisori delle finestre in tutti i modi?","Trascina a sinistra o destra per ridimensionare elenco e mappa/messaggi. La posizione viene salvata."},
+ {"Okna","Obnovit rozložení oken","Obnovit pouze výchozí polohy, velikosti a rozdělení oken ve všech režimech?","Tažením vlevo nebo vpravo změníte seznam příjmu a mapu/zprávy. Poloha se uloží."},
+ {"Παράθυρα","Επαναφορά διάταξης παραθύρων","Να επανέλθουν στις προεπιλογές μόνο οι θέσεις, τα μεγέθη και τα διαχωριστικά των παραθύρων σε όλες τις διαμορφώσεις;","Σύρετε αριστερά ή δεξιά για να αλλάξετε το πλάτος της λίστας λήψης και του χάρτη/μηνυμάτων. Η θέση αποθηκεύεται."}};
+ return QString::fromUtf8(words[qBound(0,lang,16)][qBound(0,item,3)]);
+}
+inline QString extra(int item,int lang=-1){if(lang<0)lang=qApp->property("ftflowUiLanguage251").toInt();static const char*words[][6]={{"Waterfall credits","Read the waterfall creator and source information.","Insert <rsid> — identify mode at transmission start","Send the selected mode and variant ID before a new message. Use once at the beginning; never sent as text. Saving does not transmit.","OK","Cancel"},{"Автор на водопада","Информация за автора и източника на водопада.","Вмъкване на <rsid> — режим в началото на TX","Изпраща идентификатор на режима и варианта преди ново съобщение. Само веднъж в началото; не е текст. Записването не предава.","OK","Отказ"},{"Автор водопада","Сведения об авторе и исходном коде водопада.","Вставить <rsid> — режим в начале передачи","Идентификатор режима и варианта перед новым сообщением. Один раз в начале; не передаётся как текст. Сохранение не начинает передачу.","ОК","Отмена"},{"瀑布图来源","查看瀑布图作者和源代码信息。","插入 <rsid> — 发射开始时识别模式","在新消息前发送所选模式及变体的标识。仅在开头使用一次，不作为文本发送。保存不会发射。","确定","取消"},{"瀑布圖來源","查看瀑布圖作者及原始碼資訊。","插入 <rsid> — 發射開始時識別模式","在新訊息前發送所選模式及變體的識別。僅在開頭使用一次，不作為文字發送。儲存不會發射。","確定","取消"},{"Créditos de cascada","Información del autor y código de la cascada.","Insertar <rsid> — identificar al iniciar TX","Envía el ID del modo y variante antes de un nuevo mensaje. Una vez al principio; no se transmite como texto. Guardar no transmite.","Aceptar","Cancelar"},{"Crèdits de cascada","Informació de l’autor i codi de la cascada.","Insereix <rsid> — identifica en iniciar TX","Envia l’ID del mode i variant abans d’un missatge nou. Un cop al principi; no com a text. Desar no transmet.","D’acord","Cancel·la"},{"Créditos da cascata","Informações do autor e código da cascata.","Inserir <rsid> — identificar ao iniciar TX","Envia o ID do modo e variante antes de uma nova mensagem. Uma vez no início; não como texto. Guardar não transmite.","OK","Cancelar"},{"Autorul cascadei","Informații despre autorul și codul cascadei.","Inserează <rsid> — identificare la începutul TX","Trimite ID-ul modului și variantei înaintea unui mesaj nou. O dată la început; nu ca text. Salvarea nu transmite.","OK","Anulare"},{"Vandfaldskilde","Læs om vandfaldets udvikler og kildekode.","Indsæt <rsid> — identificer ved TX-start","Sender valgt mode- og variant-ID før en ny besked. Én gang i starten; ikke som tekst. Gem starter ikke TX.","OK","Annuller"},{"Autor wodospadu","Informacje o autorze i kodzie wodospadu.","Wstaw <rsid> — identyfikacja na początku TX","Wysyła ID trybu i wariantu przed nową wiadomością. Raz na początku; nie jako tekst. Zapis nie uruchamia TX.","OK","Anuluj"},{"Crédits de cascade","Informations sur l’auteur et le code de la cascade.","Insérer <rsid> — identifier au début de TX","Envoie l’ID du mode et de la variante avant un nouveau message. Une fois au début ; jamais comme texte. Enregistrer ne transmet pas.","OK","Annuler"},{"Créditos da cascata","Informações do autor e código da cascata.","Inserir <rsid> — identificar no início de TX","Envia o ID do modo e variante antes de uma nova mensagem. Uma vez no início; não como texto. Salvar não transmite.","OK","Cancelar"},{"Fossefallkilde","Les om fossefallets utvikler og kildekode.","Sett inn <rsid> — identifiser ved TX-start","Sender valgt modus- og variant-ID før en ny melding. Én gang i starten; ikke som tekst. Lagring starter ikke TX.","OK","Avbryt"},{"Crediti cascata","Informazioni sull’autore e sul codice della cascata.","Inserisci <rsid> — identifica all’inizio di TX","Invia l’ID del modo e variante prima di un nuovo messaggio. Una volta all’inizio; mai come testo. Salvare non trasmette.","OK","Annulla"},{"Autor vodopádu","Informace o autorovi a kódu vodopádu.","Vložit <rsid> — identifikace na začátku TX","Odešle ID režimu a varianty před novou zprávou. Jednou na začátku; ne jako text. Uložení nespouští TX.","OK","Zrušit"},{"Προέλευση καταρράκτη","Πληροφορίες για τον δημιουργό και τον πηγαίο κώδικα του καταρράκτη.","Εισαγωγή <rsid> — αναγνώριση στην αρχή της εκπομπής","Εκπέμπει την ταυτότητα του επιλεγμένου mode και της παραλλαγής πριν από νέο μήνυμα. Μία φορά στην αρχή, ποτέ ως κείμενο. Η αποθήκευση δεν εκπέμπει.","Εντάξει","Άκυρο"}};return QString::fromUtf8(words[qBound(0,lang,16)][qBound(0,item,5)]);}
+inline void defaults(QSplitter*s,QList<int> values){QVariantList v;for(int n:values)v<<n;s->setProperty("windowDefaults251",v);}
+inline void save(QSplitter*s){QString key=s->property("windowKey251").toString();if(key.isEmpty())return;QDir().mkpath(QFileInfo(path()).absolutePath());QSettings p(path(),QSettings::IniFormat);p.setValue(key,s->saveState());}
+inline void bind(QSplitter*s,const QString&key,QList<int> values={}){
+ if(s->property("windowKey251").isValid())return;
+ if(!values.isEmpty())defaults(s,values);else if(!s->property("windowDefaults251").isValid())defaults(s,s->sizes());
+ s->setProperty("windowKey251",key);QSettings p(path(),QSettings::IniFormat);auto state=p.value(key).toByteArray();if(!state.isEmpty())s->restoreState(state);
+ QObject::connect(s,&QSplitter::splitterMoved,s,[s](int,int){save(s);});
+}
+inline void bindTree(QWidget*w,const QString&prefix){int n=0;for(auto*s:w->findChildren<QSplitter*>()){if(s->objectName().isEmpty())s->setObjectName("modeDivider251_"+QString::number(n));bind(s,prefix+"/"+s->objectName());++n;}}
+inline void clearSaved(const QString&root){
+ QSettings shared(root+"/settings/ftflow_windows251.ini",QSettings::IniFormat);shared.clear();shared.sync();
+ for(const QString&name:{"ftflow_cw.ini","ftflow_rtty.ini","ftflow_psk.ini","ftflow_mfsk.ini","ftflow_jtty.ini","ftflow_js8.ini","ftflow_wspr.ini"}){
+  QSettings p(root+"/settings/"+name,QSettings::IniFormat);for(const QString&key:{"browser265/width","browser265/visible","waterfall/height","splitter","splitter_state","qso_split212","text_split212","map_split242"})p.remove(key);p.sync();
+ }
+ QSettings map(root+"/settings/ftflow_map.ini",QSettings::IniFormat);for(const QString&k:{"map/splitter","map/windowGeometry","map/windowDetached"})map.remove(k);map.sync();
+ QSettings op(root+"/settings/ftflow_operating_layout228.ini",QSettings::IniFormat);op.remove("panes/weights");op.sync();
+ QSettings queue(root+"/settings/ftflow_queue_now242.ini",QSettings::IniFormat);queue.remove("horizontal242/weights");queue.sync();
+}
+inline void resetTree(QWidget*w){for(auto b:w->findChildren<QAbstractButton*>())if(b->objectName()=="qsoToggle257"||b->objectName()=="pskBrowserToggle265")b->setChecked(true);for(auto*s:w->findChildren<QSplitter*>()){
+ auto list=s->property("windowDefaults251").toList();if(list.isEmpty())continue;QList<int> sizes;double total=0;for(auto n:list)total+=qMax(1,n.toInt());int available=qMax(1,(s->orientation()==Qt::Horizontal?s->width():s->height())-s->handleWidth()*(s->count()-1));for(auto n:list)sizes<<qMax(1,int(available*qMax(1,n.toInt())/total));s->setSizes(sizes);save(s);QMetaObject::invokeMethod(s,"splitterMoved",Qt::DirectConnection,Q_ARG(int,s->sizes().value(0)),Q_ARG(int,1));
+}}
+inline void place(QWidget*w,QSize preferred){auto screen=w->screen();if(!screen)screen=QApplication::primaryScreen();if(!screen)return;QRect area=screen->availableGeometry().adjusted(12,30,-12,-12);w->setWindowState(w->windowState()&~(Qt::WindowMaximized|Qt::WindowMinimized|Qt::WindowFullScreen));QSize size=preferred.expandedTo(w->minimumSizeHint()).expandedTo(w->minimumSize()).boundedTo(area.size());w->resize(size);QPoint origin=area.center()-QPoint(w->width()/2,w->height()/2);origin.setX(qMax(area.left(),origin.x()));origin.setY(qMax(area.top(),origin.y()));w->move(origin);}
+inline bool confirm(QWidget*owner,int lang){QMessageBox box(QMessageBox::Question,text(1,lang),text(2,lang),QMessageBox::Ok|QMessageBox::Cancel,owner);box.setObjectName("resetWindows251Confirm");box.button(QMessageBox::Ok)->setText(extra(4,lang));box.button(QMessageBox::Cancel)->setText(extra(5,lang));box.setDefaultButton(QMessageBox::Cancel);box.setEscapeButton(QMessageBox::Cancel);return box.exec()==QMessageBox::Ok;}
+}

@@ -1,3 +1,4 @@
+#include "ftflow_paths.h"
 /* MSHV Main
  * Copyright 2015 Hrisimir Hristov, LZ2HV
  * May be used under the terms of the GNU General Public License (GPL)
@@ -69,6 +70,13 @@ int main(int argc, char ** argv)
     if(app.arguments().contains("--installation-check")){FtChecks236::Dialog checks(QCoreApplication::applicationDirPath());checks.show();return app.exec();}
     const int recovery=FtFlowUpdates138::recoverBeforeRadio();
     if(recovery!=0)return recovery>0?0:1;
+#ifdef Q_OS_LINUX
+    QString dataError;
+    if(!FtFlowPaths::initialize(dataError)){QMessageBox::critical(nullptr,"FTFlow",dataError);return 1;}
+    QLockFile profileLock(FtFlowPaths::dataRoot()+"/.running.lock");
+    if(!profileLock.tryLock(0)){QMessageBox::information(nullptr,"FTFlow","FTFlow is already running with this user profile.");return 0;}
+    if(!QDir::setCurrent(FtFlowPaths::dataRoot()))return 1;
+#endif
     _ReadSSAndSet_();
     FtflowSingleInstance148 singleInstance;
     if(!singleInstance.enter())return 0;
