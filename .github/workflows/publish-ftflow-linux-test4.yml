@@ -1,0 +1,65 @@
+name: Publish reviewed Linux test4 only
+on:
+  push:
+    branches: [linux-port-r301]
+    paths: ['linux-release/test4/manifest.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ftflow-linux-test4-publication
+  cancel-in-progress: false
+jobs:
+  publish-linux:
+    if: github.repository == 'sv5byp/FTFlow' && github.ref == 'refs/heads/linux-port-r301'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Download exact tested Linux installer without rebuilding
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: 18307829335
+          run-id: 52911680206
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Verify reviewed publication files
+        env:
+          MANIFEST_SHA: 3e7b3e72b685ce0f6756eef0f5c3739f2f21e46b449ef9c1a6df8ad73650dfe7
+          SCRIPT_SHA: accec4566763515685b123d70e178c040cdd6d7431467d2fe8d142623401ae3c
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import os,hashlib,urllib.request,json,time,urllib.error
+          commit=os.environ['GITHUB_SHA'];assert len(commit)==40 and all(c in '0123456789abcdef' for c in commit)
+          base='https://raw.githubusercontent.com/sv5byp/FTFlow/'+commit+'/linux-release/test4/'
+          def get(name):
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=60) as response:data=response.read(500001)
+                      assert len(data)<=500000
+                      return data
+                  except urllib.error.HTTPError as error:
+                      if error.code not in (404,429,500,502,503,504) or attempt==4:raise
+                      time.sleep(2**attempt)
+          data=get('manifest.json');assert hashlib.sha256(data).hexdigest()==os.environ['MANIFEST_SHA']
+          Path('manifest.json').write_bytes(data);m=json.loads(data)
+          script=get('publish.py');assert hashlib.sha256(script).hexdigest()==os.environ['SCRIPT_SHA'];Path('publish.py').write_bytes(script)
+          root=Path('release-files');root.mkdir()
+          notes=get('release-notes.md');assert hashlib.sha256(notes).hexdigest()==m['release_notes_sha256'];(root/'release-notes.md').write_bytes(notes)
+          for a in m['assets']:
+              if a['origin']!='repository':continue
+              assert '/' not in a['input'] and '..' not in a['input']
+              body=get(a['input']);assert len(body)==a['size'] and hashlib.sha256(body).hexdigest()==a['sha256'];(root/a['input']).write_bytes(body)
+          PY
+      - name: Publish Linux prerelease and verify Windows stays unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 publish.py
+      - name: Preserve publication receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-linux-test4-publication-receipt
+          path: publication/
+          retention-days: 30
+          if-no-files-found: warn

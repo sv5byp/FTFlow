@@ -1,0 +1,97 @@
+{
+  "repository": "sv5byp/FTFlow",
+  "tag": "linux-r301-test4",
+  "title": "FTFlow Linux — r301 test 4 (Ubuntu x86_64)",
+  "built_commit": "36b9e9dd9fd0f7c9b81e3a21d4f78e495b9d92b4",
+  "build_run": 52911680206,
+  "artifact_id": 18307829335,
+  "prerelease": true,
+  "make_latest": false,
+  "assets": [
+    {
+      "name": "FTFlow-r301-Linux-test4-amd64.deb",
+      "input": "FTFlow-r301-Linux-test4-amd64.deb",
+      "origin": "artifact",
+      "size": 69146772,
+      "sha256": "0a6c1dbf34e1da26c83b1d1a89b40fdfc0e7d8173b4f40cb5349e0d70a9e28a9"
+    },
+    {
+      "name": "FTFlow-r301-Linux-test4-amd64.deb.sha256",
+      "input": "FTFlow-r301-Linux-test4-amd64.deb.sha256",
+      "origin": "artifact",
+      "size": 100,
+      "sha256": "66551401429e64b7221cc89f400c419163602fcbcb32bf9f89eef5be7b393b8c"
+    },
+    {
+      "name": "FTFlow-r301-Linux-test4-source-overlay.zip",
+      "input": "FTFlow-r301-Linux-test4-source-overlay.zip",
+      "origin": "artifact",
+      "size": 335180,
+      "sha256": "0943945d198c7d9a54034754133c4073f33a750723513de9e798327337cc687d"
+    },
+    {
+      "name": "FTFlow-Linux-test4-README-EN.txt",
+      "input": "FTFlow-Linux-test4-README-EN.txt",
+      "origin": "repository",
+      "size": 3705,
+      "sha256": "14b9ee00626fd6fb4fb40b13bd3ec119bef76bcdec53363e02e797d75ffe28d9"
+    },
+    {
+      "name": "FTFlow-Linux-test4-README-EL.txt",
+      "input": "FTFlow-Linux-test4-README-EL.txt",
+      "origin": "repository",
+      "size": 4700,
+      "sha256": "7bec8d15b45f9a46bd6f56783e410145657dee9220d427ecba4d2521e1c61f84"
+    },
+    {
+      "name": "SHA256SUMS-Linux-test4.txt",
+      "input": "SHA256SUMS-Linux-test4.txt",
+      "origin": "repository",
+      "size": 519,
+      "sha256": "5cd13d7327d9c08b3980695301e6d5339e8bf98be42131a74dace62c880c4f67"
+    }
+  ],
+  "windows_unchanged": {
+    "main_sha": "510dd347ab27c823bbe70b2138cd8d4269e90341",
+    "release_id": 499196236,
+    "tag": "r301",
+    "assets": [
+      {
+        "id": 950414171,
+        "name": "FTflow-SV5BYP-r301-source.zip",
+        "size": 204219561,
+        "updated_at": "2026-12-27T05:03:37Z",
+        "digest": "sha256:d2c51400d28adbc83cf5bb9851c003a6c4e28e944285143731fe2ba115870ea5"
+      },
+      {
+        "id": 950415287,
+        "name": "FTflow-SV5BYP-r301-Windows-x64-Setup.exe",
+        "size": 199395839,
+        "updated_at": "2026-12-27T05:03:49Z",
+        "digest": "sha256:039d2fbc92a4466d5537f6842ff5f2617359316b1ebbd605d871b58757c39074"
+      },
+      {
+        "id": 950416030,
+        "name": "FTFlow-update.bin",
+        "size": 128081483,
+        "updated_at": "2026-12-27T05:03:55Z",
+        "digest": "sha256:6f877fc5dca413c2a06876ce52fe9a0bcf209a534c41ab92ebecacec1010f344"
+      },
+      {
+        "id": 950416448,
+        "name": "FTFlow-update.sig",
+        "size": 384,
+        "updated_at": "2026-12-27T05:03:56Z",
+        "digest": "sha256:4f18bb8f360ce45dc5b390422089c676834e9e10268cfd87652a2aa188525800"
+      },
+      {
+        "id": 950416508,
+        "name": "SHA256SUMS.txt",
+        "size": 375,
+        "updated_at": "2026-12-27T05:03:56Z",
+        "digest": "sha256:cfe82f4dd39a7b4fa942c5071fe8a3b34906624828e8ba1dcdaa46fbbfb1e8d9"
+      }
+    ]
+  },
+  "release_notes_sha256": "25d60579995f9e4f53ccfb72d9f870cc68dfda6ad378ae3513592b69d3938f69"
+}
