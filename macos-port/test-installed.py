@@ -24,7 +24,7 @@ def start(root,tag):
  check((log/(tag+'.png')).stat().st_size>10000,tag+' real application window screenshot captured')
  check((root/'settings/ms_settings').is_file(),tag+' personal settings created outside bundle')
 start(profile,'installed-first-start')
-memory=profile/'settings/macros_test';memory.write_text('USER CQ MEMORY 12345\n');adif=profile/'log/test-contact.adi';adif.write_text('<CALL:5>TEST1<MODE:3>FT8<QSO_DATE:8>20261231<EOR>\n');saved={str(p.relative_to(profile)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [memory,adif]}
+memory=profile/'settings/ftflow_psk.ini';memory.write_text('[messages]\nF1=CQ TEST <mycall>\nF1_name=Saved Mac memory\n');adif=profile/'log/test-contact.adi';adif.write_text('<CALL:5>TEST1<MODE:3>FT8<QSO_DATE:8>20261231<EOR>\n');saved={str(p.relative_to(profile)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [memory,adif]}
 start(profile,'installed-reopen')
 check(all(hashlib.sha256((profile/p).read_bytes()).hexdigest()==sha for p,sha in saved.items()),'QSO record and F-memory survive restart')
 shutil.rmtree(app);shutil.copytree(Path('dmg-stage/FTFlow.app'),app,symlinks=True);start(profile,'installed-replacement')
