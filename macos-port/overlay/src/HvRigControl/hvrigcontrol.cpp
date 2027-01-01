@@ -831,7 +831,7 @@ HvRigControl::HvRigControl( QWidget *parent )
 }
 HvRigControl::~HvRigControl()
 {
-#if defined(Q_OS_WIN)
+#if defined(Q_OS_WIN) || defined(Q_OS_MAC)
  if(auto lease=cwLease291.lock())lease->cancel();
 #endif
     //DestroyPort();//za mahane
@@ -2439,7 +2439,7 @@ void HvRigControl::SetGetedMode(QString s)
     if(RadioHrd294()&&radioMode292.active&&radioMode292.commandAllowed&&radioMode292.target=="CW"&&RadioMode292::cw(s))radioMode292.target=s;
     radioMode292.observe(s_rig_name,s);
     if(radioMode292.active&&radioMode292.confirmed&&RadioMode292::cw(s)&&!radioSettings292.isEmpty()){QSettings prefs(radioSettings292,QSettings::IniFormat);prefs.setValue("cw/radio_side292/"+s_rig_name,s);}
-#if defined(Q_OS_WIN)
+#if defined(Q_OS_WIN) || defined(Q_OS_MAC)
     if(s!="CW"&&s!="CWU"&&s!="CWL"&&s!="CWR")if(auto lease=cwLease291.lock())lease->cancel();
 #endif
     //transceiver real freq

@@ -1,0 +1,4 @@
+Boost Clang compiler configuration, Boost 1.55.0, Copyright Douglas Gregor 2010.
+Source: https://raw.githubusercontent.com/boostorg/config/boost-1.55.0/include/boost/config/compiler/clang.hpp
+SHA256 02457c0d811839ffd47ca49df40cb38059dbef55548bdbd12d034ccac6a86b16
+Unmodified clang.hpp completes the existing flattened Boost subset; only its include path is adjusted. The existing CRC14 implementation is unchanged.

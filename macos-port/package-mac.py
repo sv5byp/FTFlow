@@ -52,7 +52,7 @@ for n in ['model.onnx','model.onnx.json','LICENSE']:
  if p.is_file():copy(p,res/'decoders/e04'/n)
 ort=src/'decoders/e04/runtime/libonnxruntime.1.20.1.dylib';copy(ort,res/'decoders/e04/runtime'/ort.name)
 for n in ['LICENSE','ThirdPartyNotices.txt']:copy(Path('onnxruntime-osx-universal2-1.20.1')/n,res/'third_party/onnxruntime'/n)
-for n in ['help','third_party/e04']:
+for n in ['help','third_party/e04','third_party/boost-mac']:
  if (src/n).is_dir():shutil.copytree(src/n,res/n,dirs_exist_ok=True)
 for p in src.iterdir():
  if p.is_file() and any(s in p.name.upper() for s in ['LICENSE','COPYING','CREDITS']):copy(p,res/p.name)

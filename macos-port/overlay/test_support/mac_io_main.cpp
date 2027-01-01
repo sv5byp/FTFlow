@@ -13,6 +13,9 @@
 #include <vector>
 #include <iostream>
 #include <util.h>
+#include "../src/Rtty148/rtty_window.h"
+#include "../src/HvMsPlayer/libsound/genpom.h"
+#include <QCryptographicHash>
 #include "../src/SettingsMs/settings_ms.h"
 #include "../src/CpuWidget/cpusensorhv.h"
 #include "../src/Mac/mac_pcm.h"
@@ -103,4 +106,7 @@ static void pcmTests(){
  ck(!MacPcm::write(&one,2,16,1,1,[](const void*,unsigned long){return paUnanticipatedHostError;}),"CoreAudio write failure propagated");
 }
 static void deviceTests(){SettingsMs settings;settings.SetDevices_Drv("missing radio input","16 bit#16 bit","100","5000","0","0","2","missing radio output","1000");ck(settings.default_in_dev()=="missing radio input"&&settings.default_out_dev()=="missing radio output","unplugged saved radio devices remain selected");CpuSensorHv cpu("cpu0",0);ck(cpu.getCPULoad()>=0,"native CPU counters initialize");waitMs(30);int load=cpu.getCPULoad();ck(load>=0&&load<=100,"native per-core load stays within 0..100");}
-int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();deviceTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}
+static void modeCancelTests(){Pty tty;int bits=0;QString error;auto control=[&](int,unsigned long op,int*v){if(op==TIOCMGET)*v=bits;else if(op==TIOCMBIC)bits&=~*v;else if(op==TIOCMBIS)bits|=*v;else return -1;return 0;};auto lease=std::make_shared<NativeCw291::SerialLease>([]{},control);ck(lease->attach(tty.slave,0,error),"test keying lease attached");{HvRigControl rig;rig.cwLease291=lease;ck(lease->key(true,error),"test key asserted");rig.SetGetedMode("USB");ck(!(bits&TIOCM_DTR)&&!lease->key(true,error),"leaving CW cancels native keying immediately");}lease->close();auto second=std::make_shared<NativeCw291::SerialLease>([]{},control);ck(second->attach(tty.slave,0,error),"second test keying lease");{HvRigControl rig;rig.cwLease291=second;second->key(true,error);}ck(!(bits&TIOCM_DTR)&&!second->key(true,error),"closing radio control cancels native keying");second->close();}
+static void modemTests(){GenPomFt generator;generator.initGenPomFt();for(int pattern=0;pattern<4;++pattern){bool message[100]{},word[174]{};for(int i=0;i<77;++i)message[i]=pattern==1?i%2:pattern==2?i==0:pattern==3?i==76:false;generator.encode174_91(message,word);QByteArray bits;for(bool b:word)bits.append(b?'1':'0');printf("FT_ENCODE_VECTOR %d %s\n",pattern,QCryptographicHash::hash(bits,QCryptographicHash::Sha256).toHex().constData());bool systematic=true;for(int i=0;i<77;++i)systematic=systematic&&word[i]==message[i];ck(systematic,"FT encode keeps systematic message bits");}}
+static void windowTests(){for(int mode=0;mode<3;++mode){QTemporaryDir data;FtRtty148::Hooks h;h.ownCall="N0CALL";h.ownGrid="AA00";h.monitor=[](bool){};h.frequency=[]{return QString("14074000");};FtRtty148::Window window(h,data.path()+"/mode.ini",nullptr,mode==2,mode==1?31:0);window.setAttribute(Qt::WA_DeleteOnClose,false);window.resize(1100,800);window.show();waitMs(150);auto send=window.findChild<QPushButton*>("rttySend148"),stop=window.findChild<QPushButton*>("rttyStop148");ck(window.isVisible()&&send&&stop&&send->isVisible()&&stop->isVisible(),"native RTTY PSK or CW window opens with Send and Stop visible");window.grab().save(QString("../probe-logs/window-mode-%1.png").arg(mode));window.close();waitMs(30);}}
+int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();deviceTests();modeCancelTests();modemTests();windowTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}

@@ -3,15 +3,19 @@
 #include <QCoreApplication>
 #include <QString>
 #include <functional>
-#if defined(__linux__)
+#if defined(__linux__) || defined(__APPLE__)
 #include <cerrno>
 #include <cstring>
 #endif
 namespace SerialOpen295 {
 inline QString reason(unsigned long code){
-#if defined(__linux__)
+#if defined(__linux__) || defined(__APPLE__)
+#if defined(__APPLE__)
+ QString s=QCoreApplication::translate("HvRigControl","macOS could not open this serial port. Check its USB device path, driver and other radio applications.");
+#else
  QString s=QCoreApplication::translate("HvRigControl","Linux could not open this serial port. Check its device path, dialout permissions and other radio applications.");
- if(code)s+=" "+QString::fromLocal8Bit(std::strerror(int(code)))+QCoreApplication::translate("HvRigControl"," (Linux error %1)").arg(code);
+#endif
+ if(code)s+=" "+QString::fromLocal8Bit(std::strerror(int(code)))+QCoreApplication::translate("HvRigControl"," (system error %1)").arg(code);
 #else
  const char *text=code==5?"Access denied. Another application may be using this port.":
  code==32?"Port is already in use by another application.":
