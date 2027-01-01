@@ -21,8 +21,9 @@ application preserves this folder, including settings, F memories and QSO logs.
 Copy that folder for your own backups. Do not run FTFlow from the mounted image.
 No automatic updater is provided for this macOS trial.
 
-Included: native FT8/FT4/FT2, maps, spectrum/waterfalls, native audio/CAT/PTT,
-and the DeepCW decoder. JTTY, JS8, WSPR and the external GR_SV1AZL companion are not included in this
+Included: native FT8/FT4/FT2, RTTY, PSK/QPSK, Olivia/Contestia, CW with DeepCW,
+maps, spectrum/waterfalls and native audio/CAT/PTT.
+JTTY, JS8, WSPR and the external GR_SV1AZL companion are not included in this
 first trial; their unavailable choices are disabled. Clock correction remains managed by macOS Date & Time settings.
 Physical Mac/radio/USB audio testing is still required; automated tests use
 private serial terminals and injected audio callbacks, without on-air operation.

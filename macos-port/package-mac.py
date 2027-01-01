@@ -7,9 +7,14 @@ app=stage/'FTFlow.app';shutil.copytree('mac-build/bin/FTFlow.app',app,symlinks=T
 res=app/'Contents/Resources';res.mkdir(parents=True,exist_ok=True)
 frameworks=app/'Contents/Frameworks';frameworks.mkdir(parents=True,exist_ok=True)
 src=Path('source/r301-source');guide=Path('macos-port/README-MAC-TEST.txt').read_text()
-def run(*a):return subprocess.check_output(list(map(str,a)),text=True,stderr=subprocess.STDOUT)
+def run(*a):
+ try:return subprocess.check_output(list(map(str,a)),text=True,stderr=subprocess.STDOUT)
+ except subprocess.CalledProcessError as e:
+  print(e.output,flush=True);raise
 def copy(s,d):d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(s,d)
-run('macdeployqt',app,'-always-overwrite','-verbose=2','-no-strip')
+run('macdeployqt',app,'-always-overwrite','-verbose=2','-no-strip','-libpath='+os.environ['FTFLOW_MAC_DEPS']+'/lib')
+brew_prefix=Path(run('brew','--prefix').strip())
+origins={};brew_roots=set()
 magic={b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf'}
 def macho(p):
  if p.is_file() and not p.is_symlink():
@@ -32,6 +37,8 @@ for iteration in range(8):
    candidates=[]
    if dep.startswith('@rpath/'):
     tail=dep[len('@rpath/'):];candidates=[frameworks/tail]+[Path(expand(r,p))/tail for r in paths(p)]+[Path(os.environ['FTFLOW_MAC_DEPS'])/'lib'/tail]
+    if p.resolve() in origins:candidates.append(origins[p.resolve()].parent/tail)
+    candidates+=sorted((brew_prefix/'opt').glob('*/lib/'+tail))
    else:candidates=[Path(expand(dep,p))]
    resolved=next((x for x in candidates if x.exists()),None)
    if resolved is None:raise RuntimeError(('Unresolved dependency',str(p),dep,list(map(str,candidates))))
@@ -40,7 +47,11 @@ for iteration in range(8):
    else:
     assert '.framework/' not in str(resolved),('Unbundled framework',resolved)
     target=frameworks/resolved.name
-    if not target.exists():copy(resolved,target);changed=True
+    if not target.exists():
+     copy(resolved,target);origins[target.resolve()]=resolved
+     run('install_name_tool','-id','@rpath/'+target.name,target);changed=True
+     parts=resolved.parts
+     if 'Cellar' in parts:brew_roots.add(Path(*parts[:parts.index('Cellar')+3]))
    relative=target.resolve().relative_to(frameworks.resolve()).as_posix() if target.resolve().is_relative_to(frameworks.resolve()) else None
    if relative:
     new='@executable_path/../Frameworks/'+relative
@@ -83,6 +94,18 @@ for size in [16,32,128,256,512]:
   run('sips','-z',size*scale,size*scale,src/'src/pic/ms_ico.png','--out',iconset/('icon_'+str(size)+'x'+str(size)+('@2x' if scale==2 else '')+'.png'))
 run('iconutil','-c','icns',iconset,'-o',res/'FTFlow.icns')
 (res/'README-MAC-TEST.txt').write_text(guide)
+# Preserve notices and exact Homebrew formula/source metadata for transitive
+# dynamically linked libraries. Never ship a dependency without its notices.
+for root in sorted(brew_roots):
+ formula=root.parent.name;dest=res/'third_party/homebrew'/formula
+ for base in [root,root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
+  if not base.exists():continue
+  for p in base.rglob('*') if base!=root else base.iterdir():
+   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.name)
+ metadata=json.loads(run('brew','info','--json=v2',formula))
+ dest.mkdir(parents=True,exist_ok=True);(dest/'formula-and-sources.json').write_text(json.dumps(metadata,indent=2))
+ recipe=root/'.brew'/(formula+'.rb')
+ if recipe.is_file():copy(recipe,dest/recipe.name)
 provenance=json.loads(Path('probe-logs/runtime-provenance.json').read_text())
 copy(Path('probe-logs/runtime-provenance.json'),res/'third_party/onnxruntime/runtime-provenance.json')
 manifest=json.loads(Path('macos-port/overlay-manifest.json').read_text())
