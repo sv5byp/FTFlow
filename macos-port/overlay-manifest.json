@@ -10,7 +10,7 @@
     {
       "path": "MSHV_macOS.pro",
       "base_sha256": "b8dfbf831603ffb50b69eda2ac065d59c40801504d564f397657f945a324fa07",
-      "sha256": "c34218d551dfb2f115bbdf58a4cfd8a135d12fce5fc5d20426ca361158bc1e1d"
+      "sha256": "4dd24257b407a3bc1d9d39e65bce448ce5c3c95f80a45d90177edad00cf7715c"
     },
     {
       "path": "MSHV_x86_64.pro",

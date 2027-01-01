@@ -260,5 +260,5 @@ SOURCES += src/HvTxW/sv5byp_band_schedule.cpp
 RESOURCES += src/HvTxW/maps85/maps85.qrc src/Seasonal183/santa183.qrc src/HvTxW/alerts221/sounds221.qrc src/CountryFlags288/flags288.qrc
 mac_io.target = mac-io-check
 mac_io.depends = $(DESTDIR_TARGET)
-mac_io.commands = $(CXX) $(CXXFLAGS) $(INCPATH) -c $$PWD/test_support/mac_io_main.cpp -o build/mac_io_main.o && $(LINK) $(LFLAGS) -o bin/FTFlowMacIoCheck build/mac_io_main.o $(filter-out build/main.o,$(OBJECTS)) $(OBJCOMP) $(LIBS) && bin/FTFlowMacIoCheck
+mac_io.commands = $(CXX) $(CXXFLAGS) $(INCPATH) -c $$PWD/test_support/mac_io_main.cpp -o build/mac_io_main.o && $(LINK) $(LFLAGS) -Wl,-rpath,$$DEPS/lib -Wl,-rpath,$$[QT_INSTALL_LIBS] -o bin/FTFlowMacIoCheck build/mac_io_main.o $(filter-out build/main.o,$(OBJECTS)) $(OBJCOMP) $(LIBS) && bin/FTFlowMacIoCheck
 QMAKE_EXTRA_TARGETS += mac_io

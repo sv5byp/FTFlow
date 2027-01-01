@@ -26,6 +26,12 @@ jobs:
       FTFLOW_ARCH: ${{ matrix.arch }}
       HOMEBREW_NO_AUTO_UPDATE: '1'
     steps:
+      - name: Restore architecture-scoped compiler cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ftflow-mac-ccache
+          key: ftflow-macos-r301-ccache-v1-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: ftflow-macos-r301-ccache-v1-${{ matrix.arch }}-
       - name: Fetch only the isolated macOS build recipes
         run: |
           mkdir -p macos-port probe-logs
@@ -53,4 +59,10 @@ jobs:
           path: probe-logs/
           retention-days: 14
           if-no-files-found: warn
+      - name: Save compiler cache for corrected native trials
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/ftflow-mac-ccache
+          key: ftflow-macos-r301-ccache-v1-${{ matrix.arch }}-${{ github.sha }}
 # Branch-only candidate artifacts. No release, merge, or updater modification.

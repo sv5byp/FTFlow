@@ -3,7 +3,10 @@ set -euo pipefail
 trap 'status=$?; if [[ $status != 0 ]]; then for log in probe-logs/smoke-build.log probe-logs/smoke-test.log probe-logs/build.log probe-logs/mac-io-test.log; do if [[ -f "$log" ]]; then echo "Failure context: $log"; tail -n 35 "$log"; fi; done; fi; exit $status' EXIT
 export MACOSX_DEPLOYMENT_TARGET=15.0
 export FTFLOW_MAC_DEPS="$RUNNER_TEMP/ftflow-mac-deps"
+export CCACHE_DIR="$RUNNER_TEMP/ftflow-mac-ccache"
 mkdir -p "$FTFLOW_MAC_DEPS" probe-logs source mac-build
+brew install ccache
+ccache --max-size=400M
 if [[ "$FTFLOW_ARCH" = x86_64 ]]; then
   python3 -m venv "$RUNNER_TEMP/aqt-env"
   "$RUNNER_TEMP/aqt-env/bin/pip" install aqtinstall==3.3.0
@@ -37,6 +40,6 @@ tar -xzf fftw.tar.gz
 (cd fftw-3.3.10; ./configure --prefix="$FTFLOW_MAC_DEPS" --enable-shared --disable-static --disable-fortran --disable-mpi > ../probe-logs/fftw-configure.log; make -j3 > ../probe-logs/fftw-build.log; make install > ../probe-logs/fftw-install.log)
 mkdir smoke-build
 (cd smoke-build; qmake ../source/r301-source/test_support/mac_port_smoke.pro; make -j3 > ../probe-logs/smoke-build.log 2>&1; ./MacPortSmoke ../source/r301-source/decoders/e04 > ../probe-logs/smoke-test.log 2>&1)
-(cd mac-build; qmake ../source/r301-source/MSHV_macOS.pro 2>&1 | tee ../probe-logs/qmake.log; make -k -j3 2>&1 | tee ../probe-logs/build.log; make mac-io-check 2>&1 | tee ../probe-logs/mac-io-test.log)
+(cd mac-build; qmake ../source/r301-source/MSHV_macOS.pro 'QMAKE_CXX=ccache clang++' 2>&1 | tee ../probe-logs/qmake.log; make -k -j3 2>&1 | tee ../probe-logs/build.log; make mac-io-check 2>&1 | tee ../probe-logs/mac-io-test.log)
 python3 macos-port/package-mac.py
 python3 macos-port/test-installed.py
