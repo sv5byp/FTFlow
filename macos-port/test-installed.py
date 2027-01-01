@@ -16,6 +16,9 @@ finally:run('hdiutil','detach',mount)
 app=installed/'FTFlow.app';exe=app/'Contents/MacOS/FTFlow';before=treehash(app)
 check('valid' in run('codesign','--verify','--deep','--strict','--verbose=2',app).lower(),'installed signature verifies')
 info=plistlib.loads((app/'Contents/Info.plist').read_bytes());check(info['CFBundleIdentifier']=='org.sv5byp.ftflow' and info['LSMinimumSystemVersion']=='15.0','native FTFlow identity and minimum macOS')
+with (log/'installed-deepcw.log').open('wb') as out:
+ model_test=subprocess.run([str(Path('smoke-build/MacPortSmoke').resolve()),str((app/'Contents/Resources/decoders/e04').resolve())],stdout=out,stderr=subprocess.STDOUT,timeout=120)
+check(model_test.returncode==0,'installed model and signed ONNX runtime decode native synthetic CW')
 profile=work/'profile';second=work/'second-profile'
 def start(root,tag,mode="FT8"):
  env=os.environ.copy();env.update(FTFLOW_MAC_TEST_DATA_ROOT=str(root),FTFLOW_MAC_TEST_AUTOCLOSE_MS='8500',FTFLOW_MAC_TEST_SCREENSHOT=str((log/(tag+'.png')).resolve()),FTFLOW_DISABLE_UPDATE_CHECKS='1',FTFLOW_MAC_TEST_MODE=mode)

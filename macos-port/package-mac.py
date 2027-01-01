@@ -1,6 +1,6 @@
 """Self-contained macOS trial DMG. No releases or updater writes."""
 from pathlib import Path
-import os,subprocess,shutil,hashlib,json,plistlib,zipfile,html
+import os,subprocess,shutil,hashlib,json,plistlib,zipfile,html,tarfile,io,urllib.request
 arch=os.environ['FTFLOW_ARCH'];name='FTFlow-r301-Mac-test1-'+arch
 stage=Path('dmg-stage');assert not stage.exists();stage.mkdir()
 app=stage/'FTFlow.app';shutil.copytree('mac-build/bin/FTFlow.app',app,symlinks=True)
@@ -96,16 +96,45 @@ run('iconutil','-c','icns',iconset,'-o',res/'FTFlow.icns')
 (res/'README-MAC-TEST.txt').write_text(guide)
 # Preserve notices and exact Homebrew formula/source metadata for transitive
 # dynamically linked libraries. Never ship a dependency without its notices.
+for p in app.rglob('*.dylib'):
+ if p.name.startswith(('libfftw3','libportaudio')):continue
+ for original in (brew_prefix/'opt').glob('*/lib/'+p.name):
+  parts=original.resolve().parts
+  if 'Cellar' in parts:brew_roots.add(Path(*parts[:parts.index('Cellar')+3]))
+notice_audit=[]
 for root in sorted(brew_roots):
  formula=root.parent.name;dest=res/'third_party/homebrew'/formula
  for base in [root,root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
   if not base.exists():continue
-  for p in base.rglob('*') if base!=root else base.iterdir():
-   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.relative_to(root))
+  for p in base.rglob('*'):
+   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','LICENCE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.relative_to(root))
  metadata=json.loads(run('brew','info','--json=v2',formula))
  dest.mkdir(parents=True,exist_ok=True);(dest/'formula-and-sources.json').write_text(json.dumps(metadata,indent=2))
  recipe=root/'.brew'/(formula+'.rb')
  if recipe.is_file():copy(recipe,dest/recipe.name)
+ for docs in [root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
+  if docs.is_dir():shutil.copytree(docs,dest/docs.relative_to(root),dirs_exist_ok=True)
+ def is_notice(n):return any(word in Path(n).name.upper() for word in ['LICENSE','LICENCE','COPYING','COPYRIGHT','NOTICE','FTL.TXT','GPL'])
+ notices=[p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file() and is_notice(p.name)]
+ if not notices:
+  upstream=metadata['formulae'][0]['urls']['stable'];url=upstream['url'];expected=upstream['checksum']
+  assert url.startswith('https://') and len(expected)==64,('Unpinned source archive',formula)
+  with urllib.request.urlopen(url,timeout=120) as response:data=response.read(200*1024*1024+1)
+  assert len(data)<=200*1024*1024 and hashlib.sha256(data).hexdigest()==expected,(formula,'source archive checksum')
+  files=[]
+  if zipfile.is_zipfile(io.BytesIO(data)):
+   with zipfile.ZipFile(io.BytesIO(data)) as archive:
+    files=[(i.filename,archive.read(i)) for i in archive.infolist() if not i.is_dir() and i.file_size<5*1024*1024 and is_notice(i.filename)]
+  else:
+   with tarfile.open(fileobj=io.BytesIO(data),mode='r:*') as archive:
+    files=[(i.name,archive.extractfile(i).read()) for i in archive.getmembers() if i.isfile() and i.size<5*1024*1024 and is_notice(i.name)]
+  for filename,content in files:
+   relative=Path(filename);assert not relative.is_absolute() and '..' not in relative.parts
+   target=dest/'upstream-source-notices'/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(content)
+  notices=[p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file() and is_notice(p.name)]
+ if not notices:raise RuntimeError(('Bundled dependency has no distributed licence text',formula,str(root)))
+ notice_audit.append({'formula':formula,'version':root.name,'notices':notices})
+Path('probe-logs/dependency-notices.json').write_text(json.dumps(notice_audit,indent=2))
 provenance=json.loads(Path('probe-logs/runtime-provenance.json').read_text())
 copy(Path('probe-logs/runtime-provenance.json'),res/'third_party/onnxruntime/runtime-provenance.json')
 manifest=json.loads(Path('macos-port/overlay-manifest.json').read_text())
@@ -119,7 +148,13 @@ copy(source,res/'source'/source.name)
 for p in app.rglob('*'):
  if macho(p):
   arches=run('lipo','-archs',p).strip().split();assert arch in arches,(str(p),arches)
-  if p!=res/'decoders/e04/runtime'/ort.name:run('codesign','--force','--sign','-',p)
+  if p!=res/'decoders/e04/runtime'/ort.name:
+   own=run('otool','-D',p).splitlines()[1:]
+   if any(x.startswith('/') and not system(x) for x in own):run('install_name_tool','-id','@loader_path/'+p.name,p)
+# Sign leaf objects before frameworks and the outer application. Signing its
+# main executable first makes codesign validate still-unsigned nested plug-ins.
+for p in sorted(app.rglob('*'),key=lambda p:-len(p.parts)):
+ if macho(p) and p!=res/'decoders/e04/runtime'/ort.name and p!=app/'Contents/MacOS/FTFlow':run('codesign','--force','--sign','-',p)
 for p in sorted(app.rglob('*.framework'),key=lambda p:-len(p.parts)):run('codesign','--force','--sign','-',p)
 run('codesign','--force','--sign','-',app)
 run('codesign','--verify','--deep','--strict','--verbose=2',app)
