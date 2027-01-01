@@ -235,7 +235,7 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "7400d93f4a342ac6ee26ae774191fbae34a8a505eb90734999bcdbc967f038b4"
+      "sha256": "99f43edb0231f1154ff30f61a74f59779dd1cb0b44eedbe9647cfb5fe7631359"
     },
     {
       "path": "src/main_ms.cpp",
@@ -320,7 +320,7 @@
     {
       "path": "src/Rtty148/topbar255.h",
       "base_sha256": "02a7c67cd8c97c7cb95d9c820cd246199a496158aa49c84bb58ec62030b739c7",
-      "sha256": "89e7e70d6b30247d5398f078d956b665ef60fb89726166a57d8eaf666507ed06"
+      "sha256": "a3e5197335bdcbad7502e1f81a859696e26f6b6c463852526ea8bc3c8531f397"
     },
     {
       "path": "src/SettingsMs/settings_ms.cpp",
@@ -380,7 +380,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "bb5ca380e20033c0aa3ad49c0266890ced0f011327e1980262a4d9489aec970c"
+      "sha256": "1367ed47784a276a372b80bae5fa571bae43acd68a4de64370c0b93b33dc98e7"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",
