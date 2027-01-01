@@ -2,6 +2,7 @@ FTFlow r301 - macOS trial 1
 
 Requirements: macOS 15 (Sequoia) or newer. Use x86_64 for Intel Macs;
 use arm64 for Apple Silicon (M1 and later). No Windows/Linux installation changes.
+Display: 1440 x 900 or higher, with at least 1440 x 790 usable desktop space.
 
 Open the .dmg and drag FTFlow to Applications. Eject the image, then open FTFlow
 from Applications. This trial uses an ad-hoc local-test signature and is NOT

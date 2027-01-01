@@ -35,7 +35,7 @@ jobs:
       - name: Fetch only the isolated macOS build recipes
         run: |
           mkdir -p macos-port probe-logs
-          for file in build.sh apply-overlay.py prepare-deps.py dependencies.json package-mac.py test-installed.py README-MAC-TEST.txt; do
+          for file in build.sh apply-overlay.py prepare-deps.py dependencies.json package-mac.py test-installed.py configure-display.py README-MAC-TEST.txt; do
             curl --fail --location --retry 3 --output "macos-port/$file" "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/macos-port/$file"
           done
       - name: Compile test and package native macOS

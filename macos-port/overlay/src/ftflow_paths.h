@@ -36,9 +36,16 @@ inline bool initialize(QString&error){
  QLockFile lock(root+"/.initialize.lock");if(!lock.tryLock(3000)){error="Another FTFlow instance is preparing this user profile.";return false;}
  for(const char*part:{"settings","settings/database","log"})if(!QDir().mkpath(root+"/"+part)){error="Cannot create the personal FTFlow settings/log folder.";return false;}
  auto create=[&](const QString&name,const QByteArray&bytes){QString path=root+"/"+name;if(QFileInfo::exists(path))return true;QSaveFile out(path);return out.open(QIODevice::WriteOnly)&&out.write(bytes)==bytes.size()&&out.commit();};
+#ifdef Q_OS_MAC
+ const QByteArray firstSettings="[ms_settings]\ndefault_w=1400\ndefault_h=740\nmod_identifaer=11\ndefault_band=8\ndefault_mon_startup=0\ncom_port_name=None\ncom_port_name2=None\n";
+ const QByteArray firstWaterfall="[waterfall]\nview=3D\nsurface189=true\nheight=180\n";
+#else
+ const QByteArray firstSettings="[ms_settings]\ndefault_w=1200\ndefault_h=800\nmod_identifaer=11\ndefault_band=8\ndefault_mon_startup=0\ncom_port_name=None\ncom_port_name2=None\n";
+ const QByteArray firstWaterfall="[waterfall]\nview=3D\nsurface189=true\n";
+#endif
  if(!create("settings/ms_start","def_lang=0\ndef_style=1\n")||
-    !create("settings/ms_settings","[ms_settings]\ndefault_w=1200\ndefault_h=800\nmod_identifaer=11\ndefault_band=8\ndefault_mon_startup=0\ncom_port_name=None\ncom_port_name2=None\n")||
-    !create("settings/ftflow_waterfall.ini","[waterfall]\nview=3D\nsurface189=true\n")){
+    !create("settings/ms_settings",firstSettings)||
+    !create("settings/ftflow_waterfall.ini",firstWaterfall)){
   error="Cannot save the first-use FTFlow profile. Check free space and folder permissions.";return false;
  }
 #ifdef Q_OS_MAC

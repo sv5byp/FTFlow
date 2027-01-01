@@ -5,6 +5,7 @@ export MACOSX_DEPLOYMENT_TARGET=15.0
 export FTFLOW_MAC_DEPS="$RUNNER_TEMP/ftflow-mac-deps"
 export CCACHE_DIR="$RUNNER_TEMP/ftflow-mac-ccache"
 mkdir -p "$FTFLOW_MAC_DEPS" probe-logs source mac-build
+python3 macos-port/configure-display.py
 FTFLOW_CXX='clang++'
 if ! command -v ccache >/dev/null 2>&1; then
   curl -fL --retry 3 --max-time 180 -o ccache-darwin.tgz 'https://github.com/ccache/ccache/releases/download/v4.10.2/ccache-4.10.2-darwin.tar.gz'

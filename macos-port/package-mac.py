@@ -1,6 +1,6 @@
 """Self-contained macOS trial DMG. No releases or updater writes."""
 from pathlib import Path
-import os,subprocess,shutil,hashlib,json,plistlib,zipfile,html,tarfile,io,urllib.request
+import os,subprocess,shutil,hashlib,json,plistlib,zipfile,html,tarfile,io,urllib.request,re,struct
 arch=os.environ['FTFLOW_ARCH'];name='FTFlow-r301-Mac-test1-'+arch
 stage=Path('dmg-stage');assert not stage.exists();stage.mkdir()
 app=stage/'FTFlow.app';shutil.copytree('mac-build/bin/FTFlow.app',app,symlinks=True)
@@ -18,7 +18,11 @@ origins={};brew_roots=set()
 magic={b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf'}
 def macho(p):
  if p.is_file() and not p.is_symlink():
-  with p.open('rb') as f:return f.read(4) in magic
+  with p.open('rb') as f:header=f.read(256)
+  if header[:4] in [b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe']:return True
+  if header[:4] in [b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf']:
+   count=struct.unpack_from('>I',header,4)[0];step=32 if header[:4]==b'\xca\xfe\xba\xbf' else 20
+   return 1<=count<=8 and len(header)>=8+count*step and all(struct.unpack_from('>I',header,8+i*step)[0] in [0x1000007,0x100000c] for i in range(count))
  return False
 def paths(p):
  lines=run('otool','-l',p).splitlines();return [lines[i+2].strip().split('path ',1)[1].split(' (offset',1)[0] for i,l in enumerate(lines) if l.strip()=='cmd LC_RPATH']
@@ -107,17 +111,19 @@ for root in sorted(brew_roots):
  for base in [root,root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
   if not base.exists():continue
   for p in base.rglob('*'):
-   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','LICENCE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.relative_to(root))
+   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','LICENCE','COPYING','COPYRIGHT','AUTHORS','NOTICE','FTL.TXT','GPL']):copy(p,dest/p.relative_to(root))
  metadata=json.loads(run('brew','info','--json=v2',formula))
  dest.mkdir(parents=True,exist_ok=True);(dest/'formula-and-sources.json').write_text(json.dumps(metadata,indent=2))
  recipe=root/'.brew'/(formula+'.rb')
  if recipe.is_file():copy(recipe,dest/recipe.name)
- for docs in [root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
-  if docs.is_dir():shutil.copytree(docs,dest/docs.relative_to(root),dirs_exist_ok=True)
  def is_notice(n):return any(word in Path(n).name.upper() for word in ['LICENSE','LICENCE','COPYING','COPYRIGHT','NOTICE','FTL.TXT','GPL'])
  notices=[p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file() and is_notice(p.name)]
  if not notices:
   upstream=metadata['formulae'][0]['urls']['stable'];url=upstream['url'];expected=upstream['checksum']
+  if recipe.is_file():
+   pinned=re.search(r'^\s*url\s+"([^"\n]+)".*?^\s*sha256\s+"([a-f0-9]{64})"',recipe.read_text(),re.M|re.S)
+   if pinned:url,expected=pinned.groups()
+  (dest/'notice-source.json').write_text(json.dumps({'url':url,'sha256':expected,'installed_version':root.name},indent=2))
   assert url.startswith('https://') and len(expected)==64,('Unpinned source archive',formula)
   with urllib.request.urlopen(url,timeout=120) as response:data=response.read(200*1024*1024+1)
   assert len(data)<=200*1024*1024 and hashlib.sha256(data).hexdigest()==expected,(formula,'source archive checksum')
