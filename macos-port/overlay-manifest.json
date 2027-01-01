@@ -143,6 +143,11 @@
       "sha256": "1f6761ec0dba214059fe5786cda2bf62b5174c7f27cb71a757f06324b339d650"
     },
     {
+      "path": "src/HvMsPlayer/msplayerhv.cpp",
+      "base_sha256": "7aff13260db7596734d3de09fb3d8f08b10a74cef82b1e7e4893205b1f09b527",
+      "sha256": "5287c85d21e0326de0fe7033d6f9d6702879d1361980a57ec0a216c470d3a7e8"
+    },
+    {
       "path": "src/HvRigControl/hvrigcontrol.cpp",
       "base_sha256": "30a60fdbddd7b2863967bf5433bb5b1e12e8721f15f8f9457ae244cdcf7d7ae9",
       "sha256": "d01033dfbb9a9c735137f00889693d2105d9838cf267cbe539555341661db6fe"
@@ -258,6 +263,11 @@
       "sha256": "31e16413281761cf0933f8cd7e5bc08ac2b81ace7887b83da26cae9770f15577"
     },
     {
+      "path": "src/Rtty148/cw_scan_worker169.h",
+      "base_sha256": "c3e9cb19672341379ed4fcfb1f0d93b9d8be20a6a544f7989c567c6dc52e9148",
+      "sha256": "32b11c4db5714e354954834d064022332621f3485e986873f62eeca87e161eb0"
+    },
+    {
       "path": "src/Rtty148/cw_serial_linux.h",
       "base_sha256": null,
       "sha256": "cbcb5177ad0023bf13d9c80dcc1b7b55fac3a16d7dd382af32fe9483373ccc8c"
@@ -286,6 +296,11 @@
       "path": "src/Rtty148/psk_bot266.h",
       "base_sha256": "40fa3e9d7f7d4935aa7136789b379e5a87e2c9c9e564603fbb3f943395a77343",
       "sha256": "966d56e5d4c3246e93262a387de4ccad80bd19ad139ae9a45a32f309aefab670"
+    },
+    {
+      "path": "src/Rtty148/psk_browser265.h",
+      "base_sha256": "654043e172969199bf8f8ac67adb4d34bd6685081b10ad277f0c9a5831e48ce6",
+      "sha256": "1390d0b6db27fc10e6893c89ad546857b394c79cd0e2ccc11bcb6f4afa6c24e5"
     },
     {
       "path": "src/Rtty148/rtty_audio.cpp",
@@ -360,7 +375,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "9ccf45a0bad6c1527b3ef7eb821f2fa9cddca3e6ea553a55ef233164b1b8bf62"
+      "sha256": "56626fcbb179c7923ba6a6da0d211312d367b3ba0ae25486b359bbe373504e3d"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",
@@ -375,7 +390,7 @@
     {
       "path": "test_support/run_mac_io.py",
       "base_sha256": null,
-      "sha256": "cd8d8bc92317ed45c25a3a1cef25717fe4d3a18ca15d72fa14368a504a0ed62c"
+      "sha256": "9ba3166682dbfe9a37d3b6b09a6bff2397883c5514edb6a97b379047b553d2c0"
     },
     {
       "path": "third_party/boost-mac/LICENSE_1_0.txt",
