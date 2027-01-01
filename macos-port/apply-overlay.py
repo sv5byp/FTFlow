@@ -3,7 +3,9 @@ import hashlib,json,os,pathlib,urllib.request
 root=pathlib.Path('source/r301-source').resolve()
 ref=os.environ['GITHUB_SHA']
 base='https://raw.githubusercontent.com/sv5byp/FTFlow/'+ref+'/macos-port/'
-manifest=json.load(urllib.request.urlopen(base+'overlay-manifest.json'))
+raw=urllib.request.urlopen(base+'overlay-manifest.json').read()
+manifest=json.loads(raw)
+pathlib.Path('macos-port/overlay-manifest.json').write_bytes(raw)
 staged=[]
 for item in manifest['changes']:
     name=item['path']; target=(root/name).resolve()
@@ -12,6 +14,8 @@ for item in manifest['changes']:
     assert old==item['base_sha256'],('Unexpected baseline',name,old)
     data=urllib.request.urlopen(base+'overlay/'+name).read()
     assert hashlib.sha256(data).hexdigest()==item['sha256'],('Bad overlay digest',name)
+    retained=pathlib.Path('macos-port/overlay')/name
+    retained.parent.mkdir(parents=True,exist_ok=True);retained.write_bytes(data)
     staged.append((target,data))
 for target,data in staged:
     target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)

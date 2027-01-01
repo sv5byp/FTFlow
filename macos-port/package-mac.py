@@ -101,7 +101,7 @@ for root in sorted(brew_roots):
  for base in [root,root/'share/doc'/formula,root/'share/doc',root/'share/licenses']:
   if not base.exists():continue
   for p in base.rglob('*') if base!=root else base.iterdir():
-   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.name)
+   if p.is_file() and any(word in p.name.upper() for word in ['LICENSE','COPYING','COPYRIGHT','AUTHORS','NOTICE']):copy(p,dest/p.relative_to(root))
  metadata=json.loads(run('brew','info','--json=v2',formula))
  dest.mkdir(parents=True,exist_ok=True);(dest/'formula-and-sources.json').write_text(json.dumps(metadata,indent=2))
  recipe=root/'.brew'/(formula+'.rb')

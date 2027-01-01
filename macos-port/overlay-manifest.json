@@ -10,7 +10,7 @@
     {
       "path": "MSHV_macOS.pro",
       "base_sha256": "b8dfbf831603ffb50b69eda2ac065d59c40801504d564f397657f945a324fa07",
-      "sha256": "271e3dd31e08d79fb6599e10a918359ba97d5457f9beaa73287506fa365ae928"
+      "sha256": "e2d58ea99e40ee6f208e4b7864b64d31432f5b4689756d3b28a3ca63a3e849a2"
     },
     {
       "path": "MSHV_x86_64.pro",
@@ -375,7 +375,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "56626fcbb179c7923ba6a6da0d211312d367b3ba0ae25486b359bbe373504e3d"
+      "sha256": "f5a3c18cf626440adf6305a23656cc214275bb8bb144a4e4612a82f9c7cd2812"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",

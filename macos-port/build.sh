@@ -6,6 +6,12 @@ export FTFLOW_MAC_DEPS="$RUNNER_TEMP/ftflow-mac-deps"
 export CCACHE_DIR="$RUNNER_TEMP/ftflow-mac-ccache"
 mkdir -p "$FTFLOW_MAC_DEPS" probe-logs source mac-build
 FTFLOW_CXX='clang++'
+if ! command -v ccache >/dev/null 2>&1; then
+  curl -fL --retry 3 --max-time 180 -o ccache-darwin.tgz 'https://github.com/ccache/ccache/releases/download/v4.10.2/ccache-4.10.2-darwin.tar.gz'
+  printf '%s  %s\n' 'd90514fff15943a8607e84e3f42d45f823915a92f99984f3fc88202f6295d1e8' ccache-darwin.tgz | shasum -a 256 -c -
+  tar -xzf ccache-darwin.tgz
+  export PATH="$PWD/ccache-4.10.2-darwin:$PATH"
+fi
 if command -v ccache >/dev/null 2>&1; then
   ccache --max-size=400M
   FTFLOW_CXX='ccache clang++'
