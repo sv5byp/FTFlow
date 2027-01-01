@@ -13,6 +13,7 @@
 #include <vector>
 #include <iostream>
 #include <util.h>
+#include <chrono>
 #include "../src/Hv_Lib_fftw/fftw_lock.h"
 #include "../src/Rtty148/rtty_window.h"
 #include "../src/HvMsPlayer/libsound/genpom.h"
@@ -69,6 +70,7 @@ static void catTests(){
 #endif
 
 namespace FakePA {
+static std::chrono::steady_clock::time_point origin;
 static PaStreamCallback*callback=nullptr;static void*user=nullptr;static std::atomic_bool running{false};static std::atomic<double>clock{0};static std::thread playback;static std::vector<short>captured;static PaDeviceInfo device{};
 static PaError init(){device.name="FTFlow test output";device.maxOutputChannels=2;device.defaultLowOutputLatency=.02;return paNoError;}
 static PaError term(){return paNoError;}
@@ -79,10 +81,11 @@ static PaError open(PaStream**s,const PaStreamParameters*,const PaStreamParamete
  if(!out||out->device!=0||out->channelCount!=1||out->sampleFormat!=paInt16||rate!=48000||frames!=480)return paInvalidSampleRate;
  callback=cb;user=u;*s=reinterpret_cast<PaStream*>(1);clock=0;captured.clear();return paNoError;
 }
-static PaError start(PaStream*){running=true;playback=std::thread([]{while(running){short out[480];PaStreamCallbackTimeInfo t{};t.currentTime=clock.load();t.outputBufferDacTime=t.currentTime+.01;callback(nullptr,out,480,&t,0,user);captured.insert(captured.end(),out,out+480);QThread::msleep(10);clock=clock.load()+.01;}});return paNoError;}
+static PaError start(PaStream*){running=true;origin=std::chrono::steady_clock::now();playback=std::thread([]{while(running){const double now=std::chrono::duration<double>(std::chrono::steady_clock::now()-origin).count();while(running&&clock.load()+.01<=now){short out[480];PaStreamCallbackTimeInfo t{};t.currentTime=now;t.outputBufferDacTime=clock.load();callback(nullptr,out,480,&t,0,user);captured.insert(captured.end(),out,out+480);clock=clock.load()+.01;}QThread::usleep(1000);}});return paNoError;}
+
 static PaError abort(PaStream*){running=false;if(playback.joinable())playback.join();return paNoError;}
 static PaError close(PaStream*){return paNoError;}
-static PaTime time(PaStream*){return clock.load();}
+static PaTime time(PaStream*){return std::chrono::duration<double>(std::chrono::steady_clock::now()-origin).count();}
 static PaError active(PaStream*){return running?1:0;}
 static FtRtty148::MacAudioApi api(){FtRtty148::MacAudioApi a;a.initialize=init;a.terminate=term;a.count=count;a.info=info;a.defaultOutput=defaultOutput;a.open=open;a.start=start;a.abort=abort;a.close=close;a.time=time;a.active=active;return a;}
 }
@@ -109,6 +112,7 @@ static void pcmTests(){
 static void deviceTests(){SettingsMs settings;settings.SetDevices_Drv("missing radio input","16 bit#16 bit","100","5000","0","0","2","missing radio output","1000");ck(settings.default_in_dev()=="missing radio input"&&settings.default_out_dev()=="missing radio output","unplugged saved radio devices remain selected");CpuSensorHv cpu("cpu0",0);ck(cpu.getCPULoad()>=0,"native CPU counters initialize");waitMs(30);int load=cpu.getCPULoad();ck(load>=0&&load<=100,"native per-core load stays within 0..100");}
 static void modeCancelTests(){Pty tty;int bits=0;QString error;auto control=[&](int,unsigned long op,int*v){if(op==TIOCMGET)*v=bits;else if(op==TIOCMBIC)bits&=~*v;else if(op==TIOCMBIS)bits|=*v;else return -1;return 0;};auto lease=std::make_shared<NativeCw291::SerialLease>([]{},control);ck(lease->attach(tty.slave,0,error),"test keying lease attached");{HvRigControl rig;rig.cwLease291=lease;ck(lease->key(true,error),"test key asserted");rig.SetGetedMode("USB");ck(!(bits&TIOCM_DTR)&&!lease->key(true,error),"leaving CW cancels native keying immediately");}lease->close();auto second=std::make_shared<NativeCw291::SerialLease>([]{},control);ck(second->attach(tty.slave,0,error),"second test keying lease");{HvRigControl rig;rig.cwLease291=second;second->key(true,error);}ck(!(bits&TIOCM_DTR)&&!second->key(true,error),"closing radio control cancels native keying");second->close();}
 static void modemTests(){GenPomFt generator;generator.initGenPomFt();for(int pattern=0;pattern<4;++pattern){bool message[100]{},word[174]{};for(int i=0;i<77;++i)message[i]=pattern==1?i%2:pattern==2?i==0:pattern==3?i==76:false;generator.encode174_91(message,word);QByteArray bits;for(bool b:word)bits.append(b?'1':'0');printf("FT_ENCODE_VECTOR %d %s\n",pattern,QCryptographicHash::hash(bits,QCryptographicHash::Sha256).toHex().constData());bool systematic=true;for(int i=0;i<77;++i)systematic=systematic&&word[i]==message[i];ck(systematic,"FT encode keeps systematic message bits");}}
-static void windowTests(){for(int mode=0;mode<3;++mode){QTemporaryDir data;FtRtty148::Hooks h;h.ownCall="N0CALL";h.ownGrid="AA00";h.monitor=[](bool){};h.frequency=[]{return QString("14074000");};FtRtty148::Window window(h,data.path()+"/mode.ini",nullptr,mode==2,mode==1?31:0);window.setAttribute(Qt::WA_DeleteOnClose,false);window.resize(1100,800);window.show();waitMs(150);auto send=window.findChild<QPushButton*>("rttySend148"),stop=window.findChild<QPushButton*>("rttyStop148");ck(window.isVisible()&&send&&stop&&send->isVisible()&&stop->isVisible(),"native RTTY PSK or CW window opens with Send and Stop visible");window.grab().save(QString("../probe-logs/window-mode-%1.png").arg(mode));window.close();waitMs(30);}}
+static void windowTests(){printf("WINDOW_OBJECT_BYTES %zu\n",sizeof(FtRtty148::Window));for(int mode=0;mode<3;++mode){QTemporaryDir data;FtRtty148::Hooks h;h.ownCall="N0CALL";h.ownGrid="AA00";h.monitor=[](bool){};h.frequency=[]{return QString("14074000");};QPointer<FtRtty148::Window> window=new FtRtty148::Window(h,data.path()+"/mode.ini",nullptr,mode==2,mode==1?31:0);window->resize(1100,800);window->show();waitMs(150);auto send=window->findChild<QPushButton*>("rttySend148"),stop=window->findChild<QPushButton*>("rttyStop148");ck(window->isVisible()&&send&&stop&&send->isVisible()&&stop->isVisible(),"native RTTY PSK or CW window opens with Send and Stop visible");window->grab().save(QString("../probe-logs/window-mode-%1.png").arg(mode));window->close();QCoreApplication::sendPostedEvents(nullptr,QEvent::DeferredDelete);waitMs(30);ck(window.isNull(),"native mode window completes normal delete-on-close lifecycle");if(window)delete window.data();}}
+
 static void complexTests(){const double _Complex z=3.+4.*I;ck(creal(z)==3.&&cimag(z)==4.&&std::abs(cabs(z)-5.)<1e-12,"Darwin C99 complex components and magnitude");auto c=conj(z);ck(creal(c)==3.&&cimag(c)==-4.,"Darwin C99 conjugation");auto e=cexp(I*3.14159265358979323846);ck(std::abs(creal(e)+1.)<1e-12&&std::abs(cimag(e))<1e-12,"Darwin complex exponential");fftw_complex input[16]{},output[16]{};input[0]=1.;auto plan=HvFftwPlanComplex(16,input,output,FFTW_FORWARD,FFTW_ESTIMATE);ck(plan!=nullptr,"native C99 FFTW plan");fftw_execute(plan);bool correct=true;for(auto v:output)correct=correct&&std::abs(creal(v)-1.)<1e-12&&std::abs(cimag(v))<1e-12;ck(correct,"native C99 complex FFT impulse response");HvFftwDestroyPlan(plan);}
-int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();deviceTests();modeCancelTests();modemTests();windowTests();complexTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}
+int main(int argc,char**argv){QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);setbuf(stdout,nullptr);QTimer::singleShot(0,&app,[&]{catTests();audioTests();pcmTests();deviceTests();modeCancelTests();modemTests();windowTests();complexTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);app.exit(failures?1:0);});return app.exec();}

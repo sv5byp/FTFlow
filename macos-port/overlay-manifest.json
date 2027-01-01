@@ -10,7 +10,7 @@
     {
       "path": "MSHV_macOS.pro",
       "base_sha256": "b8dfbf831603ffb50b69eda2ac065d59c40801504d564f397657f945a324fa07",
-      "sha256": "4dd24257b407a3bc1d9d39e65bce448ce5c3c95f80a45d90177edad00cf7715c"
+      "sha256": "271e3dd31e08d79fb6599e10a918359ba97d5457f9beaa73287506fa365ae928"
     },
     {
       "path": "MSHV_x86_64.pro",
@@ -360,7 +360,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "f3d9094264566513e3c2cb98f8bf08760977e865b037387f23b63e14d4b0cb3c"
+      "sha256": "9ccf45a0bad6c1527b3ef7eb821f2fa9cddca3e6ea553a55ef233164b1b8bf62"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",
@@ -371,6 +371,11 @@
       "path": "test_support/mac_port_smoke.pro",
       "base_sha256": null,
       "sha256": "a274e3b96c532e87911f182cd4a12458ec491d7fff0b688170142330f2cab16a"
+    },
+    {
+      "path": "test_support/run_mac_io.py",
+      "base_sha256": null,
+      "sha256": "cd8d8bc92317ed45c25a3a1cef25717fe4d3a18ca15d72fa14368a504a0ed62c"
     },
     {
       "path": "third_party/boost-mac/LICENSE_1_0.txt",
