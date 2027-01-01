@@ -18,6 +18,11 @@
       "sha256": "1f2e90e242d75309bbbe58bbbf5b30bd21caffb1372069733b0ecd302692ab0f"
     },
     {
+      "path": "settings/database/cty.dat",
+      "base_sha256": null,
+      "sha256": "43e0a8700fca086ba5aba4abcfc341ea6471238e3b51c1434d186d7c7d7dc04c"
+    },
+    {
       "path": "src/Clock161/controller.h",
       "base_sha256": "1f54c20d72f973bf9df42fb897b368311675dd5c31386ba9c2738a1f3d6aa7c5",
       "sha256": "01e5266e10325ae795b8cf91be7358dd6a839d3c42a71d8b3dda3bff3d0e1c16"
@@ -60,12 +65,32 @@
     {
       "path": "src/ftflow_paths.h",
       "base_sha256": null,
-      "sha256": "8fc67e1259eef4b7ba461602e1a653e133e6ae5d7b8317bbe6bcd56c943b1451"
+      "sha256": "b6ed53adecabf900105b897bcbcc7a104f0f3c73e18a245da04748d413ab4dc3"
     },
     {
       "path": "src/ftflow_updates138.h",
       "base_sha256": "ff722186cd9c98b97aa41db5e8ddc8bfcc79747abb4c27e7aebe1429e4c7f702",
       "sha256": "ded410673d01c26ddcd68e0ec3ff3996fe3f9225fbc501f3e8dd614fc283dbf8"
+    },
+    {
+      "path": "src/Hv_Lib_fftw/fftw3.h",
+      "base_sha256": "886f1ab57edd26b2c6d356881bea8b991b4e624f813bf8f288fc86a920edad5c",
+      "sha256": "61fe025cf93dba9c824654a7eb9504de5f4582c6febb25dd457347a4224fef68"
+    },
+    {
+      "path": "src/HvDecodeList/hvcty.cpp",
+      "base_sha256": "d44d732518223a1665deb50bf005f2a0f1ee5b1a4ab2fc9a252f17ec5d9b4c44",
+      "sha256": "e7c24e9c3f1820efef802e99dce665952ac6473a34bbfc83742f46c946f653b6"
+    },
+    {
+      "path": "src/HvDecoderMs/decoderms.h",
+      "base_sha256": "04343ca1a7b27ab5f76ffd87cf8c4909c14a969b8c052491dba0e70c1b351b16",
+      "sha256": "20a1b907157b4da4c27e442effcff2d9481b08df15d1d53821821d68c56b026a"
+    },
+    {
+      "path": "src/HvDecoderMs/decoderpom.h",
+      "base_sha256": "dcbe9df477a734448451b3186d6fba68a1d21727b0a4d1e9972d6d55eb307a52",
+      "sha256": "68ffa973f80fcc0cabbfb948232227353ab67c9be807581af24b1e02bc8c4552"
     },
     {
       "path": "src/HvMsCore/macsound_in.cpp",
@@ -193,6 +218,11 @@
       "sha256": "b55a457bdacb911fd824ebbedc6aeab6242426231843e8387a7278577f32f0ff"
     },
     {
+      "path": "src/Mac/complex_compat.h",
+      "base_sha256": null,
+      "sha256": "1249dcc66c6d5c0e31d7d9c9689117ae4de3af9b6c17aba3485f4d7b35d23839"
+    },
+    {
       "path": "src/Mac/mac_pcm.h",
       "base_sha256": null,
       "sha256": "7833dddf2126507db2983b9c95801150ac2ca3f67bc862f6dfb26d5dd4b82ec8"
@@ -200,12 +230,12 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "83a7f9079a788ad3482ae689d3bcc75d0a0ce87ec70b4d0bb55b73a9c85a198d"
+      "sha256": "6944f2967349fcf8e1f8eaf428161d895b164a417b30bd3d9775f6906826c552"
     },
     {
       "path": "src/main_ms.cpp",
       "base_sha256": "2ec40ffd012690d60e76414d0034189e909ba049bcc0e1384ed24f4345d01f11",
-      "sha256": "b0a6007e73956c7f183dbd016150cb1dea91b3cd3defc120cd35647bf7f36f6e"
+      "sha256": "f0155f3dc01b106257d5d868a70a893f606c9791a877599edfb195210af49c22"
     },
     {
       "path": "src/radio_help293.h",
@@ -246,6 +276,11 @@
       "path": "src/Rtty148/E04/core198.h",
       "base_sha256": "b0026006d20e274e06b7769e0621a0eb85227f6e223191f8bae361275b5eb7f9",
       "sha256": "b507f77693e550976636364e2874f67cfb6e9df620d0282df80a3a9fec36fff1"
+    },
+    {
+      "path": "src/Rtty148/modes254.h",
+      "base_sha256": "5cb06adfe9427f875504d6de9e5b2c4d9e8b9261462fc6d5dce7f2cf3ee8ad27",
+      "sha256": "bcaf79300a7d166cc6d6b4b351a495e7898d8ef2d16231b40f3615e61c661497"
     },
     {
       "path": "src/Rtty148/psk_bot266.h",
@@ -325,7 +360,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "ae9b462df003e1b122444cf78574c4afb822c44d3adaf68957793e55a5d64da3"
+      "sha256": "f3d9094264566513e3c2cb98f8bf08760977e865b037387f23b63e14d4b0cb3c"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",

@@ -1,4 +1,5 @@
 #include "ftflow_paths.h"
+#include "HvDecodeList/hvcty.h"
 /* MSHV Main
  * Copyright 2015 Hrisimir Hristov, LZ2HV
  * May be used under the terms of the GNU General Public License (GPL)
@@ -179,7 +180,7 @@ int main(int argc, char ** argv)
     if(qEnvironmentVariableIntValue("FTFLOW_MAC_TEST_AUTOCLOSE_MS")>=5000&&!capture.isEmpty()){
       const QString mode=qEnvironmentVariable("FTFLOW_MAC_TEST_MODE");
       if(mode=="FT8"||mode=="FT4"||mode=="FT2")QTimer::singleShot(1500,&win,[&win,mode]{for(auto action:win.findChildren<QAction*>())if(action->isCheckable()&&action->text()==mode){action->setChecked(true);break;}});
-      QTimer::singleShot(4500,&win,[&win,capture,mode]{win.grab().save(capture,"PNG");QJsonObject report;report["visible"]=win.isVisible();report["title"]=win.windowTitle();report["wanted_mode"]=mode;QString selected;for(auto a:win.findChildren<QAction*>())if(a->isChecked()&&(a->text()=="FT8"||a->text()=="FT4"||a->text()=="FT2"))selected=a->text();report["selected_mode"]=selected;const auto frame=win.frameGeometry();const auto area=win.screen()->availableGeometry();report["frame"]=QString("%1,%2 %3x%4").arg(frame.x()).arg(frame.y()).arg(frame.width()).arg(frame.height());report["screen"]=QString("%1,%2 %3x%4").arg(area.x()).arg(area.y()).arg(area.width()).arg(area.height());report["within_screen"]=area.contains(frame);QFile f(capture+".json");if(f.open(QIODevice::WriteOnly))f.write(QJsonDocument(report).toJson());});
+      QTimer::singleShot(4500,&win,[&win,capture,mode]{win.grab().save(capture,"PNG");QJsonObject report;report["visible"]=win.isVisible();HvCty cty(0);report["countries"]=cty.GetCountries().size();report["us_lookup"]=cty.FindCountry("W1AW",true);report["title"]=win.windowTitle();report["wanted_mode"]=mode;QString selected;for(auto a:win.findChildren<QAction*>())if(a->isChecked()&&(a->text()=="FT8"||a->text()=="FT4"||a->text()=="FT2"))selected=a->text();report["selected_mode"]=selected;const auto frame=win.frameGeometry();const auto area=win.screen()->availableGeometry();report["frame"]=QString("%1,%2 %3x%4").arg(frame.x()).arg(frame.y()).arg(frame.width()).arg(frame.height());report["screen"]=QString("%1,%2 %3x%4").arg(area.x()).arg(area.y()).arg(area.width()).arg(area.height());report["within_screen"]=area.contains(frame);QFile f(capture+".json");if(f.open(QIODevice::WriteOnly))f.write(QJsonDocument(report).toJson());});
     }
 #endif
 #if defined(Q_OS_LINUX) || defined(Q_OS_MAC)

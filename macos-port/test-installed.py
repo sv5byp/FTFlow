@@ -25,6 +25,7 @@ def start(root,tag,mode="FT8"):
  check((root/'settings/ms_settings').is_file(),tag+' personal settings created outside bundle')
  state=json.loads((log/(tag+'.png.json')).read_text());check(state['visible'] and state['selected_mode']==mode,tag+' expected FT mode visible')
  check(state['within_screen'],tag+' complete application frame fits screen')
+ check(state['countries']>200 and 'United States' in state['us_lookup'],tag+' country database and station lookup work')
 start(profile,'installed-first-start')
 memory=profile/'settings/ftflow_psk.ini';memory.write_text('[messages]\nF1=CQ TEST <mycall>\nF1_name=Saved Mac memory\n');adif=profile/'log/test-contact.adi';adif.write_text('<CALL:5>TEST1<MODE:3>FT8<QSO_DATE:8>20261231<EOR>\n');saved={str(p.relative_to(profile)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [memory,adif]}
 start(profile,'installed-reopen')

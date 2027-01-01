@@ -41,6 +41,11 @@ inline bool initialize(QString&error){
     !create("settings/ftflow_waterfall.ini","[waterfall]\nview=3D\nsurface189=true\n")){
   error="Cannot save the first-use FTFlow profile. Check free space and folder permissions.";return false;
  }
+#ifdef Q_OS_MAC
+ // Seed the distributed country database only when no personal copy exists.
+ QFile countries(assets()+"/settings/database/cty.dat");
+ if(!QFileInfo::exists(root+"/settings/database/cty.dat")&&countries.open(QIODevice::ReadOnly)&&!create("settings/database/cty.dat",countries.readAll())){error="Cannot initialize the FTFlow country database.";return false;}
+#endif
  // Read-only installed help remains outside the writable profile. Existing
  // user-owned help copies/links are preserved, as are all settings and QSO logs.
  for(const char*part:{"settings/resources","help"}){

@@ -2053,6 +2053,9 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     auto jttyAction=Mode_m->addAction("JTTY");jttyAction->setObjectName("jttyMode205");connect(jttyAction,&QAction::triggered,this,&Main_Ms::OpenJtty205);
     auto wsprAction=Mode_m->addAction("WSPR");wsprAction->setObjectName("wsprMode237");wsprAction->setToolTip(tr("WSPR propagation beacons: two-minute receive periods, optional beacon transmission and WSPRnet reporting."));connect(wsprAction,&QAction::triggered,this,&Main_Ms::OpenWspr237);
     auto js8Action=Mode_m->addAction("JS8");js8Action->setObjectName("js8Mode212");connect(js8Action,&QAction::triggered,this,&Main_Ms::OpenJs8212);
+#ifdef Q_OS_MAC
+    for(auto action:{jttyAction,wsprAction,js8Action}){action->setEnabled(false);action->setToolTip(tr("Not included in this macOS trial: requires an external decoder."));}
+#endif
     {auto action=Mode_m->addAction("PSK / QPSK");action->setObjectName("pskMode243");action->setToolTip(tr("Open one PSK window, initially PSK31; choose classical BPSK or QPSK inside the window."));connect(action,&QAction::triggered,this,[this]{OpenDigital165(false,31);});}
     {auto action=Mode_m->addAction("Olivia / Contestia");action->setObjectName("mfskMode250");action->setToolTip(tr("Open Olivia / Contestia with a shared mode and tones/bandwidth selector. Manual QSOs; both stations must match."));connect(action,&QAction::triggered,this,[this]{OpenDigital165(false,250);});}
     auto cwAction=Mode_m->addAction("CW");cwAction->setObjectName("cwMode165");connect(cwAction,&QAction::triggered,this,&Main_Ms::OpenCw165);
@@ -6147,6 +6150,9 @@ FtRtty148::Hooks Main_Ms::CreateRttyHooks148()
 
 void Main_Ms::OpenJtty205()
 {
+#ifdef Q_OS_MAC
+ return; // Windows-only external engine is not packaged in this trial.
+#endif
  if(wspr237){FtBotGeometry173::restore(this);FtBotGeometry173::restore(wspr237);return;}
  if(js8212){FtBotGeometry173::restore(this);FtBotGeometry173::restore(js8212);return;}
  if(jtty205){FtBotGeometry173::restore(this);FtBotGeometry173::restore(jtty205);return;}
@@ -6165,6 +6171,9 @@ void Main_Ms::OpenJtty205()
 
 void Main_Ms::OpenJs8212()
 {
+#ifdef Q_OS_MAC
+ return; // Windows-only external engine is not packaged in this trial.
+#endif
  if(wspr237){FtBotGeometry173::restore(this);FtBotGeometry173::restore(wspr237);return;}
  if(js8212){FtBotGeometry173::restore(this);FtBotGeometry173::restore(js8212);return;}
  if(jtty205){FtBotGeometry173::restore(this);FtBotGeometry173::restore(jtty205);return;}
@@ -6182,6 +6191,9 @@ void Main_Ms::OpenJs8212()
 }
 void Main_Ms::OpenWspr237()
 {
+#ifdef Q_OS_MAC
+ return; // Windows-only external engine is not packaged in this trial.
+#endif
  if(wspr237){FtBotGeometry173::restore(this);FtBotGeometry173::restore(wspr237);return;}
  if(js8212){FtBotGeometry173::restore(this);FtBotGeometry173::restore(js8212);return;}
  if(jtty205){FtBotGeometry173::restore(this);FtBotGeometry173::restore(jtty205);return;}
@@ -6199,6 +6211,9 @@ void Main_Ms::OpenWspr237()
 }
 
 void Main_Ms::SwitchAddedMode254(QWidget*old,const QString&target){
+#ifdef Q_OS_MAC
+ if(!Modes254::availableMac(target))return;
+#endif
  if(!old||f_tx_busy||f_tune||(rtty148&&rtty148->transmitting())||(jtty205&&jtty205->transmitting())||(js8212&&js8212->transmitting())||(wspr237&&wspr237->transmitting()))return;
  if(!QStringList{"cw","rtty","jtty","js8","wspr","psk","mfsk","ft"}.contains(target))return;
  if(!old->close())return;

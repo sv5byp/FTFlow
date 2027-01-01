@@ -47,6 +47,7 @@ for iteration in range(8):
     if dep!=new:run('install_name_tool','-change',dep,new,p);changed=True
  if not changed:break
 else:raise RuntimeError('Dependency closure did not settle')
+copy(src/'settings/database/cty.dat',res/'settings/database/cty.dat')
 for n in ['model.onnx','model.onnx.json','LICENSE']:
  p=src/'decoders/e04'/n
  if p.is_file():copy(p,res/'decoders/e04'/n)
