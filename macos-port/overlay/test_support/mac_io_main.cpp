@@ -1,0 +1,90 @@
+// macOS integration tests: real native transports, virtual audio and PTYs only.
+#include <QApplication>
+#include <QTemporaryDir>
+#include <QSettings>
+#include <QElapsedTimer>
+#include <QProcess>
+#include <QEventLoop>
+#include <QTimer>
+#include <QtWidgets>
+#include <cstdio>
+#include <cstdlib>
+#include <thread>
+#include <vector>
+#include <iostream>
+#include <util.h>
+#include <poll.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include "../src/Rtty148/cw_keying291.h"
+#include "../src/Rtty148/audio_macos.h"
+#ifndef FTFLOW_TRANSPORT_FAST
+#define private public
+#define protected public
+#include "../src/HvRigControl/hvrigcontrol.h"
+#undef private
+#undef protected
+#endif
+static int checks=0,failures=0;
+static void ck(bool yes,const char*name){++checks;if(!yes)++failures;printf("%s %s\n",yes?"PASS":"FAIL",name);fflush(stdout);}
+static void waitMs(int ms){QElapsedTimer t;t.start();while(t.elapsed()<ms){QCoreApplication::processEvents(QEventLoop::AllEvents,5);QThread::msleep(1);}}
+static QByteArray collect(int fd,int ms=100){QByteArray out;QElapsedTimer t;t.start();while(t.elapsed()<ms){char b[4096];int n=int(::read(fd,b,sizeof(b)));if(n>0)out.append(b,n);waitMs(1);}return out;}
+struct Pty {int master=-1,slave=-1;char name[256]{};Pty(){ck(openpty(&master,&slave,name,nullptr,nullptr)==0,"private PTY created");fcntl(master,F_SETFL,O_NONBLOCK);}~Pty(){if(slave>=0)::close(slave);if(master>=0)::close(master);}};
+#ifndef FTFLOW_TRANSPORT_FAST
+static void catTests(){
+ for(const QString model:{QString("FT-710"),QString("FT-DX10"),QString("IC-7300")}){
+  Pty tty;::close(tty.slave);tty.slave=-1;HvRigControl rig;QStringList errors;
+  QObject::connect(&rig,&HvRigControl::RadioModeError292,[&](QString s){errors<<s;});
+  QString profile;for(auto combo:rig.THvRigCat->findChildren<QComboBox*>())for(int i=0;i<combo->count();++i)if(combo->itemText(i).endsWith(model))profile=combo->itemText(i);
+  ck(!profile.isEmpty(),"actual radio profile found");rig.SetRigName(profile);rig.THvRigCat->StartStopPollingTimer(false);
+  rig.net_active=false;rig.omnirig_active=false;rig.f_static_tx=false;rig.f_static_tx_active=false;rig.f_qrg_tx=false;rig.f_qso7tx=false;
+  rig.rb_cat->setChecked(true);rig.rb_dtr2->setAutoExclusive(false);rig.rb_dtr2->setChecked(false);rig.rb_rts2->setAutoExclusive(false);rig.rb_rts2->setChecked(false);
+  rig.port->setPortName(QString::fromLocal8Bit(tty.name));rig.port->setBaudRate(BAUD38400);rig.port->setFlowControl(FLOW_OFF);ck(rig.port->open(QIODevice::ReadWrite),"production serial transport opens PTY");
+  ck(rig.port->nativeHandle291()>=0,"native macOS descriptor exposed");collect(tty.master,20);
+  rig.THvRigCat->StartStopPollingTimer(true);rig.THvRigCat->polling_timer->stop();
+  rig.SetMode(11);rig.SetPtt(true,0);auto on=collect(tty.master);rig.SetPtt(false,0);auto off=collect(tty.master);printf("CAT %s ON=%s OFF=%s\n",model.toUtf8().constData(),on.toHex().constData(),off.toHex().constData());
+  if(model.startsWith("FT-")){ck(on.contains("TX1;")||on.contains("TX2;"),"Yaesu CAT PTT ON emitted over serial");ck(off.contains("TX0;"),"Yaesu CAT PTT OFF emitted over serial");}
+  else{ck(on.contains(QByteArray::fromHex("1c0001")),"Icom CI-V PTT ON emitted over serial");ck(off.contains(QByteArray::fromHex("1c0000")),"Icom CI-V PTT OFF emitted over serial");}
+  rig.THvRigCat->get_freq();collect(tty.master);QByteArray reply=model.startsWith("FT-")?QByteArray("FA014070000;"):QByteArray::fromHex("fefee094030000071400fd");ck(::write(tty.master,reply.data(),reply.size())==reply.size(),"virtual radio returns frequency");waitMs(100);ck(rig.curr_rig_tx_frq==14070000,"production CAT parser follows received frequency");
+  rig.THvRigCat->get_mode();collect(tty.master);reply=model.startsWith("FT-")?QByteArray("MD03;"):QByteArray::fromHex("fefee0942600030001fd");::write(tty.master,reply.data(),reply.size());waitMs(100);ck(RadioMode292::cw(rig.cwMode291),"production CAT parser confirms CW readback");
+  QTemporaryDir tmp;const QString settings=tmp.path()+"/cw.ini";QSettings pref(settings,QSettings::IniFormat);pref.setValue("cw/key_configured291",true);pref.setValue("cw/key_port291",1);pref.sync();
+  ck(!rig.RequestRadioMode292(true,settings),"native CW cannot start with a closed keying port");ck(!rig.radioMode292.active,"failed CW preparation does not latch FT PTT");
+  rig.RequestRadioMode292(false,settings);collect(tty.master,10);ck(rig.SetRttyPtt148(true),"ordinary audio CAT PTT remains usable after failed CW preparation");rig.SetRttyPtt148(false);collect(tty.master);
+  rig.port->close();QString error;ck(!rig.CwOutput291(1,0,error),"closed or unprepared native CW rejected");
+ }
+ Pty tty;NativeCw291::SerialLease unsupported([]{});QString error;ck(!unsupported.attach(tty.slave,0,error),"PTY without modem lines is rejected rather than pretending to key");
+ int bits=TIOCM_RTS,releases=0;auto ioctlFake=[&](int,unsigned long op,int*v){if(op==TIOCMGET)*v=bits;else if(op==TIOCMBIC)bits&=~*v;else if(op==TIOCMBIS)bits|=*v;else return -1;return 0;};
+ NativeCw291::SerialLease lease([&]{++releases;},ioctlFake);ck(lease.attach(tty.slave,0,error),"CW lease duplicates real configured descriptor");ck(lease.key(true,error)&&(bits&TIOCM_DTR),"DTR key assertion");ck(bits&TIOCM_RTS,"DTR operation preserves unrelated RTS bit");lease.cancel();ck(!(bits&TIOCM_DTR)&&!lease.key(true,error),"cancel clears key and prevents later assertion");lease.close();lease.close();ck(releases==1,"lease release callback runs exactly once");
+ termios attr{};tcgetattr(tty.slave,&attr);attr.c_cflag|=CRTSCTS;tcsetattr(tty.slave,TCSANOW,&attr);NativeCw291::SerialLease busy([]{},ioctlFake);ck(!busy.attach(tty.slave,1,error),"CW rejects RTS reserved for hardware flow control");
+ qint64 now=0;bool keyed=false;int released=0;NativeCw291::Sink timing([&](bool on,QString&){keyed=on;return true;},[&]{++released;},[&]{return now;},[&](unsigned long us){now+=qint64(us)*1000;});
+ std::atomic_bool stop{false};std::vector<std::int16_t>key(4800,32767);ck(timing.open(QString(),error)&&!keyed,"CW timing starts with key released");ck(timing.write(key.data(),key.size(),stop,error)&&now>=100000000,"CW timing preserves sample duration");ck(timing.drain(stop,error)&&!keyed,"CW drain releases the key");stop=true;ck(!timing.write(key.data(),key.size(),stop,error),"CW cancellation prevents further keying");timing.close();timing.close();ck(!keyed&&released==1,"CW close is idempotent and releases key ownership");
+}
+#endif
+
+namespace FakePA {
+static PaStreamCallback*callback=nullptr;static void*user=nullptr;static std::atomic_bool running{false};static std::atomic<double>clock{0};static std::thread playback;static std::vector<short>captured;static PaDeviceInfo device{};
+static PaError init(){device.name="FTFlow test output";device.maxOutputChannels=2;device.defaultLowOutputLatency=.02;return paNoError;}
+static PaError term(){return paNoError;}
+static PaDeviceIndex count(){return 1;}
+static const PaDeviceInfo*info(PaDeviceIndex i){return i==0?&device:nullptr;}
+static PaDeviceIndex defaultOutput(){return 0;}
+static PaError open(PaStream**s,const PaStreamParameters*,const PaStreamParameters*out,double rate,unsigned long frames,PaStreamFlags,PaStreamCallback*cb,void*u){
+ if(!out||out->device!=0||out->channelCount!=1||out->sampleFormat!=paInt16||rate!=48000||frames!=480)return paInvalidSampleRate;
+ callback=cb;user=u;*s=reinterpret_cast<PaStream*>(1);clock=0;captured.clear();return paNoError;
+}
+static PaError start(PaStream*){running=true;playback=std::thread([]{while(running){short out[480];PaStreamCallbackTimeInfo t{};t.currentTime=clock.load();t.outputBufferDacTime=t.currentTime+.01;callback(nullptr,out,480,&t,0,user);captured.insert(captured.end(),out,out+480);QThread::msleep(10);clock=clock.load()+.01;}});return paNoError;}
+static PaError abort(PaStream*){running=false;if(playback.joinable())playback.join();return paNoError;}
+static PaError close(PaStream*){return paNoError;}
+static PaTime time(PaStream*){return clock.load();}
+static PaError active(PaStream*){return running?1:0;}
+static FtRtty148::MacAudioApi api(){FtRtty148::MacAudioApi a;a.initialize=init;a.terminate=term;a.count=count;a.info=info;a.defaultOutput=defaultOutput;a.open=open;a.start=start;a.abort=abort;a.close=close;a.time=time;a.active=active;return a;}
+}
+static void audioTests(){
+ std::atomic_bool stop{false};QString error;FtRtty148::MacAudioSink sink(FakePA::api());std::vector<short>tone(12000,1234);qint64 played=0;
+ ck(sink.open("FTFlow test output",error),"selected macOS output opens with exact 48k mono S16 format");sink.onPlayed([&](qint64 n){ck(n>=played,"played frames monotonic");played=n;});ck(sink.write(tone.data(),tone.size(),stop,error)&&sink.drain(stop,error),"callback drains complete PCM before completion");ck(played==12000,"last DAC frame acknowledged");sink.close();
+ ck(std::count(FakePA::captured.begin(),FakePA::captured.end(),short(1234))==12000,"callback emits every submitted sample once");
+ error.clear();ck(!sink.open("missing radio",error)&&!error.isEmpty(),"missing selected radio audio fails without default fallback");
+ ck(sink.open("default",error),"explicit default reopens after failure");std::vector<short>longTone(96000,111);std::thread cancel([&]{QThread::msleep(30);stop=true;});QElapsedTimer elapsed;elapsed.start();ck(!sink.write(longTone.data(),longTone.size(),stop,error),"cancel interrupts a queued write");sink.close();cancel.join();ck(elapsed.elapsed()<1000,"cancel/close bounded");stop=false;
+ for(int mode=0;mode<3;++mode){FtRtty148::Options o;o.sampleRate=48000;o.center=1000;o.cw=mode==2;if(mode==1){o.psk243=31;o.baud=31.25;}FtRtty148::TxPlan plan;std::string why;ck(FtRtty148::encode("TEST",o,plan,why),"actual modem message prepared");FtRtty148::Audio audio(o,plan,"default",.3,[]{return std::unique_ptr<FtRtty148::AudioSink>(new FtRtty148::MacAudioSink(FakePA::api()));});QEventLoop loop;bool finished=false,good=false;QObject::connect(&audio,&FtRtty148::Audio::prepared,&loop,[&]{ck(audio.reserve()&&audio.authorize(),"explicit TX handshake authorizes callback audio");});QObject::connect(&audio,&FtRtty148::Audio::completed,&loop,[&](QString e,bool stopped){if(!e.isEmpty())std::cerr<<e.toStdString()<<std::endl;finished=true;good=e.isEmpty()&&!stopped;loop.quit();});QTimer::singleShot(20000,&loop,[&]{audio.cancel();loop.quit();});audio.start();loop.exec();audio.wait(4000);ck(finished&&good,"complete RTTY PSK or Audio-CW message reaches macOS callback");}
+}
+int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}

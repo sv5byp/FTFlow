@@ -1,0 +1,56 @@
+name: FTFlow macOS local test packages
+on:
+  push:
+    branches: [macos-port-r301]
+    paths: [.github/workflows/macos-probe.yml, macos-port/**]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: macos-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x86_64
+          - runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 70
+    env:
+      FTFLOW_ARCH: ${{ matrix.arch }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Fetch only the isolated macOS build recipes
+        run: |
+          mkdir -p macos-port probe-logs
+          for file in build.sh apply-overlay.py prepare-deps.py dependencies.json package-mac.py test-installed.py README-MAC-TEST.txt; do
+            curl --fail --location --retry 3 --output "macos-port/$file" "https://raw.githubusercontent.com/sv5byp/FTFlow/${GITHUB_SHA}/macos-port/$file"
+          done
+      - name: Compile test and package native macOS
+        run: bash macos-port/build.sh
+      - name: Retain private-review packages and source
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-mac-test1-${{ matrix.arch }}
+          path: |
+            FTFlow-r301-Mac-test1-*.dmg
+            FTFlow-r301-Mac-test1-*.sha256
+            FTFlow-r301-Mac-test1-*.zip
+            README-MAC-TEST.txt
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-r301-mac-logs-${{ matrix.arch }}
+          path: probe-logs/
+          retention-days: 14
+          if-no-files-found: warn
+# Branch-only candidate artifacts. No release, merge, or updater modification.

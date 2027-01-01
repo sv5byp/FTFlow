@@ -1,0 +1,22 @@
+[
+  {
+    "name": "ort-macos.tgz",
+    "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-osx-universal2-1.20.1.tgz",
+    "sha256": "da4349e01a7e997f5034563183c7183d069caadc1d95f499b560961787813efd",
+    "size": 16678080,
+    "library_sha256": "b7b762db4fe82fbc681e7c738bc9dfb686f61f7da5d1c903f0bdba1a62641c5c",
+    "library_name": "onnxruntime-osx-universal2-1.20.1/lib/libonnxruntime.1.20.1.dylib"
+  },
+  {
+    "name": "portaudio.tgz",
+    "url": "https://codeload.github.com/PortAudio/portaudio/tar.gz/refs/tags/v19.7.0",
+    "sha256": "5af29ba58bbdbb7bbcefaaecc77ec8fc413f0db6f4c4e286c40c3e1b83174fa0",
+    "size": 1462961
+  },
+  {
+    "name": "fftw.tar.gz",
+    "url": "https://www.fftw.org/fftw-3.3.10.tar.gz",
+    "sha256": "56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467",
+    "size": 4144100
+  }
+]
