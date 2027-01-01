@@ -1,0 +1,72 @@
+name: Publish reviewed Mac test1 only
+on:
+  push:
+    branches: [macos-port-r301]
+    paths: ['macos-release/test1/manifest.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ftflow-macos-test1-publication
+  cancel-in-progress: false
+jobs:
+  publish-mac:
+    if: github.repository == 'sv5byp/FTFlow' && github.ref == 'refs/heads/macos-port-r301'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    steps:
+      - name: Download exact tested Intel files without rebuilding
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: 18395980387
+          run-id: 53121212114
+          github-token: ${{ github.token }}
+          path: reviewed/ftflow-r301-mac-test1-x86_64
+      - name: Download exact tested Apple Silicon files without rebuilding
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: 18394741133
+          run-id: 53121212114
+          github-token: ${{ github.token }}
+          path: reviewed/ftflow-r301-mac-test1-arm64
+      - name: Verify reviewed publication files
+        env:
+          MANIFEST_SHA: 3cd6de50cb360ec1d7ebc9326c08680bca8d4f946c0cca7a1c3eaa9126d1b42e
+          SCRIPT_SHA: 67519134c4d84471636b61c0032cb99f8614e479cab1d16a8e06833ec6ccf6b0
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import os,hashlib,urllib.request,json,time,urllib.error
+          commit=os.environ['GITHUB_SHA'];assert len(commit)==40 and all(c in '0123456789abcdef' for c in commit)
+          base='https://raw.githubusercontent.com/sv5byp/FTFlow/'+commit+'/macos-release/test1/'
+          def get(name):
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=60) as response:data=response.read(1000001)
+                      assert len(data)<=1000000
+                      return data
+                  except urllib.error.HTTPError as error:
+                      if error.code not in (404,429,500,502,503,504) or attempt==4:raise
+                      time.sleep(2**attempt)
+          data=get('manifest.json');assert hashlib.sha256(data).hexdigest()==os.environ['MANIFEST_SHA']
+          Path('manifest.json').write_bytes(data);m=json.loads(data)
+          script=get('publish.py');assert hashlib.sha256(script).hexdigest()==os.environ['SCRIPT_SHA'];Path('publish.py').write_bytes(script)
+          root=Path('release-files');root.mkdir()
+          notes=get('release-notes.md');assert hashlib.sha256(notes).hexdigest()==m['release_notes_sha256'];(root/'release-notes.md').write_bytes(notes)
+          for a in m['assets']:
+              if a['origin']!='repository':continue
+              assert '/' not in a['input'] and '..' not in a['input']
+              body=get(a['input']);assert len(body)==a['size'] and hashlib.sha256(body).hexdigest()==a['sha256'];(root/a['input']).write_bytes(body)
+          PY
+      - name: Publish Mac prerelease and verify Windows and Linux remain unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 publish.py
+      - name: Preserve publication receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftflow-macos-test1-publication-receipt
+          path: publication/
+          retention-days: 30
+          if-no-files-found: warn

@@ -1,0 +1,17 @@
+FTFlow r301 - Mac trial 1
+
+Initial native macOS trial, supplied separately for Intel (x86_64) and Apple
+Silicon (arm64), for macOS 15 Sequoia or newer.
+Minimum display: 1440 x 900 (1440 x 790 available desktop).
+
+- Self-contained .dmg with drag-to-Applications installation.
+- Native CoreAudio input/output and serial CAT/PTT support.
+- FT8, FT4, FT2, RTTY, classical PSK/QPSK, Olivia/Contestia and CW with DeepCW.
+- Existing maps, spectrum, waterfalls and FT display options retained.
+- Personal settings, message memories and logs kept outside the application.
+- Native macOS clock status; clock correction remains managed by macOS.
+
+This trial is ad-hoc signed, without Apple notarization or an automatic updater.
+JTTY, JS8, WSPR and the external GR_SV1AZL companion are not included.
+Physical radio and USB audio testing by Mac operators remains necessary.
+Windows and Linux editions are unchanged. This Mac trial is published as a separate prerelease.

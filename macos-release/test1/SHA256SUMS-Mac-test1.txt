@@ -1,0 +1,10 @@
+4a3da7da035dfbe0cd5640ca7767bd8a9a0dca666cc8f4effd754514e7e2518b  FTFlow-r301-Mac-test1-x86_64.dmg
+20bdf3c06bea236faa3616bab8f26f16b4421093d867a3d9be29dd5163ffb575  FTFlow-r301-Mac-test1-x86_64.dmg.sha256
+297f1126533e08c968cf736d35abd1a5138bcb3d10dce044743c167c00428267  FTFlow-r301-Mac-test1-x86_64-source-overlay.zip
+a6db9ee575ebcda1d1b339daa68de289f0fec78feac10e06ff720468779c3420  FTFlow-r301-Mac-test1-x86_64-source-overlay.zip.sha256
+2cdfa1502da5ebe1ecf321cbc4d0e0075f81644973d7399e64f6a6a8923c5fdd  FTFlow-r301-Mac-test1-arm64.dmg
+309d5e7708be3822fdb9fe94541bd0718c51570f017b8fb2bcd2719222807654  FTFlow-r301-Mac-test1-arm64.dmg.sha256
+e690f9b84610d15e12b556608801bb63344301f360f57a542ff6659ec5f655e1  FTFlow-r301-Mac-test1-arm64-source-overlay.zip
+9722d5e5aba818d97c2db0a772fe2c7d3912887237c80b6ca6c34149f68cf236  FTFlow-r301-Mac-test1-arm64-source-overlay.zip.sha256
+0f5f199a0b8e30e217659cf82c779c21384feaf78386948cf46cb8d3a603b624  FTFlow-Mac-test1-README-EN.txt
+af4b318908b2d4d3bba2fc7116104a54b09f3dfdb328ac289f29511e9a7f12ba  FTFlow-Mac-test1-WHATS-NEW.txt

@@ -1,0 +1,2162 @@
+{
+  "repository": "sv5byp/FTFlow",
+  "tag": "macos-r301-test1",
+  "title": "FTFlow Mac - r301 test 1 (Intel and Apple Silicon)",
+  "built_commit": "c87f30a6878fe21a8481868cd83b55e8a9d07ff1",
+  "build_run": 53121212114,
+  "prerelease": true,
+  "make_latest": false,
+  "assets": [
+    {
+      "name": "FTFlow-r301-Mac-test1-x86_64.dmg",
+      "input": "FTFlow-r301-Mac-test1-x86_64.dmg",
+      "origin": "artifact",
+      "arch": "x86_64",
+      "size": 98901033,
+      "sha256": "4a3da7da035dfbe0cd5640ca7767bd8a9a0dca666cc8f4effd754514e7e2518b"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-x86_64.dmg.sha256",
+      "input": "FTFlow-r301-Mac-test1-x86_64.dmg.sha256",
+      "origin": "artifact",
+      "arch": "x86_64",
+      "size": 99,
+      "sha256": "20bdf3c06bea236faa3616bab8f26f16b4421093d867a3d9be29dd5163ffb575"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-x86_64-source-overlay.zip",
+      "input": "FTFlow-r301-Mac-test1-x86_64-source-overlay.zip",
+      "origin": "artifact",
+      "arch": "x86_64",
+      "size": 564783,
+      "sha256": "297f1126533e08c968cf736d35abd1a5138bcb3d10dce044743c167c00428267"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-x86_64-source-overlay.zip.sha256",
+      "input": "FTFlow-r301-Mac-test1-x86_64-source-overlay.zip.sha256",
+      "origin": "artifact",
+      "arch": "x86_64",
+      "size": 114,
+      "sha256": "a6db9ee575ebcda1d1b339daa68de289f0fec78feac10e06ff720468779c3420"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-arm64.dmg",
+      "input": "FTFlow-r301-Mac-test1-arm64.dmg",
+      "origin": "artifact",
+      "arch": "arm64",
+      "size": 104380403,
+      "sha256": "2cdfa1502da5ebe1ecf321cbc4d0e0075f81644973d7399e64f6a6a8923c5fdd"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-arm64.dmg.sha256",
+      "input": "FTFlow-r301-Mac-test1-arm64.dmg.sha256",
+      "origin": "artifact",
+      "arch": "arm64",
+      "size": 98,
+      "sha256": "309d5e7708be3822fdb9fe94541bd0718c51570f017b8fb2bcd2719222807654"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-arm64-source-overlay.zip",
+      "input": "FTFlow-r301-Mac-test1-arm64-source-overlay.zip",
+      "origin": "artifact",
+      "arch": "arm64",
+      "size": 564783,
+      "sha256": "e690f9b84610d15e12b556608801bb63344301f360f57a542ff6659ec5f655e1"
+    },
+    {
+      "name": "FTFlow-r301-Mac-test1-arm64-source-overlay.zip.sha256",
+      "input": "FTFlow-r301-Mac-test1-arm64-source-overlay.zip.sha256",
+      "origin": "artifact",
+      "arch": "arm64",
+      "size": 113,
+      "sha256": "9722d5e5aba818d97c2db0a772fe2c7d3912887237c80b6ca6c34149f68cf236"
+    },
+    {
+      "name": "FTFlow-Mac-test1-README-EN.txt",
+      "input": "FTFlow-Mac-test1-README-EN.txt",
+      "origin": "repository",
+      "size": 2859,
+      "sha256": "0f5f199a0b8e30e217659cf82c779c21384feaf78386948cf46cb8d3a603b624"
+    },
+    {
+      "name": "FTFlow-Mac-test1-WHATS-NEW.txt",
+      "input": "FTFlow-Mac-test1-WHATS-NEW.txt",
+      "origin": "repository",
+      "size": 957,
+      "sha256": "af4b318908b2d4d3bba2fc7116104a54b09f3dfdb328ac289f29511e9a7f12ba"
+    },
+    {
+      "name": "SHA256SUMS-Mac-test1.txt",
+      "input": "SHA256SUMS-Mac-test1.txt",
+      "origin": "repository",
+      "size": 1070,
+      "sha256": "5d6125472f201ec7eaab5a05e5e31c6e5df057d3fce405c903512304aaa4307d"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18395980387,
+      "name": "ftflow-r301-mac-test1-x86_64",
+      "digest": "sha256:3b6c27cdc0a53396c75f1048b1f69e83f51e21d6e088dd40a2b93a7d02d93db3",
+      "size_in_bytes": 192223580
+    },
+    {
+      "id": 18394741133,
+      "name": "ftflow-r301-mac-test1-arm64",
+      "digest": "sha256:5aaf8e56c684d4e6698d200c7767812c6a25575b8edeb9eace9bf4b314ddbdde",
+      "size_in_bytes": 202855447
+    }
+  ],
+  "protected_before": {
+    "main_sha": "510dd347ab27c823bbe70b2138cd8d4269e90341",
+    "linux_sha": "d7724ff0bab863685a911eb86233ee2f960e150f",
+    "releases": [
+      {
+        "id": 451123865,
+        "tag": "r139",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "main",
+        "name": "FT Flow r139 - Portable Windows x64",
+        "created_at": "2026-11-19T09:18:32Z",
+        "published_at": "2026-11-19T09:32:24Z",
+        "body": "FT Flow r139 is **portable Windows x64 software for weak-signal digital communication on the amateur radio bands**, based on MSHV.\r\n\r\n### Download and run\r\nDownload **FTFlow-SV5BYP-r139-Windows-x64-portable.zip**, extract the complete archive into a folder on your hard disk, and run **FTFlow.exe**. **No setup or installer is needed.** You can also extract it to a **USB stick** and run it from there. Keep all files and subfolders together.\r\n\r\n### New in r139\r\n- Change the 2D/3D waterfall height by dragging the thin grip below its controls.\r\n- Reduce it down to 80 pixels, giving more space to decoded messages and the map.\r\n- The height is remembered; double-click the grip to restore the original size.\r\n- No additional height setting in the Features menu.\r\n- The portable executable is named **FTFlow.exe**.\r\n\r\nIncludes the r138 branding, original MSHV credits, Country/Dist defaults for FT2/FT4/FT8, one or two selectable TX slots, and confirmed signed updates that preserve settings and logs.\r\n\r\n### Existing users\r\nClose the old FT Flow. Copy **FTFlow.exe** and **FTFlow-Update.exe** into its permanent folder while keeping your settings and logbook. Retain a backup of your old installation.\r\n\r\nThe **source ZIP** is for developers. The **FTFlow-update.bin** and **FTFlow-update.sig** assets are used by the built-in updater; users should download the **portable ZIP**.\r\n\r\n**Validation:** 3,629 offline software assertions passed, including waterfall height, restart persistence, compact layout, FT8/FT4 QSO behavior, all 17 UI languages, and signed updater transactions. Live-radio and individual computer acceptance remain separate from these software checks.\r\n\r\nFT Flow is based on MSHV, developed by Hrisimir Hristov, LZ2HV. Original credits and GNU GPL license are retained.",
+        "assets": []
+      },
+      {
+        "id": 451138630,
+        "tag": "r140",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "main",
+        "name": "FTflow r140 - Portable Windows x64",
+        "created_at": "2026-11-19T09:18:32Z",
+        "published_at": "2026-11-19T09:47:32Z",
+        "body": "**FTflow** is portable Windows x64 software for weak-signal digital communication on the amateur radio bands, based on MSHV.\r\n\r\n### Download and run - no setup required\r\nDownload **FTflow-SV5BYP-r140-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk, and run **FTflow.exe**. **There is no setup program or installer.** You can also extract the complete package to a **USB stick** and run it from there. Keep all supplied files and folders together; do not run from inside the ZIP.\r\n\r\n### New in this release\r\n- Consistent **FTflow** name in the program, About and update dialogs.\r\n- Change the 2D/3D waterfall height by dragging the thin grip below its controls.\r\n- Reduce the waterfall down to 80 pixels, leaving more space for decoded messages and the map.\r\n- Your selected height is remembered. Double-click the grip to restore the original size.\r\n- No extra height option is added to the Features menu.\r\n\r\nIncludes Country/Dist defaults for FT2/FT4/FT8, one or two selectable TX slots, station maps and confirmed signed updates that preserve settings and contacts.\r\n\r\n### Existing users\r\nClose the old program and copy **FTflow.exe** and **FTFlow-Update.exe** into its permanent folder, keeping your settings and logbook. Keep a backup of the old installation.\r\n\r\nThe **source ZIP** is for developers. **FTFlow-update.bin** and **FTFlow-update.sig** are used by the built-in updater. Ordinary users should download the **Windows x64 portable ZIP**.\r\n\r\nFTflow is based on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits and GNU GPL license are retained.",
+        "assets": [
+          {
+            "id": 767102926,
+            "name": "FTflow-SV5BYP-r140-source.zip",
+            "size": 31715358,
+            "updated_at": "2026-11-19T09:45:47Z",
+            "digest": "sha256:366a3c6835bad86d1ab4f8453a14d42212901c9f0695d065afce8a397947837c"
+          },
+          {
+            "id": 767099748,
+            "name": "FTflow-SV5BYP-r140-Windows-x64-portable.zip",
+            "size": 43652259,
+            "updated_at": "2026-11-19T09:44:39Z",
+            "digest": "sha256:f967edaf65cc65fc007fbb8d4021dc4db0c7bc06a2e23aad1383778748cc3fb4"
+          },
+          {
+            "id": 767104395,
+            "name": "FTFlow-update.bin",
+            "size": 31611467,
+            "updated_at": "2026-11-19T09:46:21Z",
+            "digest": "sha256:a85df93555f98ef9551703a8d946b0cfa2712540c9019e01236f35d894b8ed12"
+          },
+          {
+            "id": 767106922,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-19T09:47:08Z",
+            "digest": "sha256:7e94e5fbb457c97aadb2cfedaf112429f2c99937f3a3ac6100ade9f177c031a3"
+          }
+        ]
+      },
+      {
+        "id": 451398809,
+        "tag": "r142",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "main",
+        "name": "FTflow r142 - Portable Windows x64",
+        "created_at": "2026-11-19T09:51:37Z",
+        "published_at": "2026-11-19T13:44:41Z",
+        "body": "FTflow r142 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\r\n\r\nDownload **FTflow-SV5BYP-r142-Windows-x64-portable.zip**, extract the complete ZIP to a folder on your hard disk and run **FTflow.exe**. **No setup or installer is needed.** It can also run from a USB stick. Keep all included files and subfolders together.\r\n\r\nFor an existing installation, close FTflow and copy **FTflow.exe** and **FTFlow-Update.exe** into the existing permanent folder, keeping settings and logs. Retain a backup of the old installation.\r\n\r\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\r\n\r\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits and the GNU GPL license are retained.",
+        "assets": [
+          {
+            "id": 769036784,
+            "name": "FTflow-SV5BYP-r142-source.zip",
+            "size": 31718283,
+            "updated_at": "2026-11-19T19:49:50Z",
+            "digest": "sha256:66471e8fa883a56a6d4d46de1cefbdc83ca4a1a38e1e69245ebfb6d93117ea29"
+          },
+          {
+            "id": 769037427,
+            "name": "FTflow-SV5BYP-r142-Windows-x64-portable.zip",
+            "size": 43653276,
+            "updated_at": "2026-11-19T19:50:29Z",
+            "digest": "sha256:db7e5ddee17acaeaa0531ff936de63952de93ba5541cc4a6eeae978cf505d4c5"
+          },
+          {
+            "id": 767845980,
+            "name": "FTFlow-update.bin",
+            "size": 31618635,
+            "updated_at": "2026-11-19T13:42:42Z",
+            "digest": "sha256:da34b084ac2866cfcfe0ee4059fc01abce490bdf5cb5059c6781ed221bd46517"
+          },
+          {
+            "id": 767849919,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-19T13:43:58Z",
+            "digest": "sha256:514fc33f5f7093dd33a048debe2ad18ebb99c25734702cef53f6e5e8edf298af"
+          }
+        ]
+      },
+      {
+        "id": 453197958,
+        "tag": "r144",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "9a3822492aeae9af0154ddcc237355c0c9e8326f",
+        "name": "FTflow r144 - Portable Windows x64",
+        "created_at": "2026-11-20T21:30:44Z",
+        "published_at": "2026-11-20T21:31:05Z",
+        "body": "FTflow r144 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r144-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 773411874,
+            "name": "FTflow-SV5BYP-r144-source.zip",
+            "size": 31722176,
+            "updated_at": "2026-11-20T21:31:00Z",
+            "digest": "sha256:4a465a4b8fb6d60e89f3448abe3081ac62504ea41f7c1fe5d0f041b3a8e5fdee"
+          },
+          {
+            "id": 773411969,
+            "name": "FTflow-SV5BYP-r144-Windows-x64-portable.zip",
+            "size": 43652419,
+            "updated_at": "2026-11-20T21:31:02Z",
+            "digest": "sha256:3def93db6a1f8b55f09951cf55dc349ad64682029304909b51083fe21baa2368"
+          },
+          {
+            "id": 773412059,
+            "name": "FTFlow-update.bin",
+            "size": 31618635,
+            "updated_at": "2026-11-20T21:31:04Z",
+            "digest": "sha256:64fa2566b646d22f5aaadc6c20827095fa1e84f7713d2ed5eb3d04a0d0bbce6b"
+          },
+          {
+            "id": 773412116,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-20T21:31:04Z",
+            "digest": "sha256:d3e45d3f2758d8639afe6eff39400b09d4d3e16c10717d9f55ee57b816068ef3"
+          }
+        ]
+      },
+      {
+        "id": 453542067,
+        "tag": "r147",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "09934489a03caf1c751056f29cfbfb92b060b21c",
+        "name": "FTflow r147 - Portable Windows x64",
+        "created_at": "2026-11-21T08:17:15Z",
+        "published_at": "2026-11-21T08:17:38Z",
+        "body": "FTflow r147 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r147-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 774904637,
+            "name": "FTflow-SV5BYP-r147-source.zip",
+            "size": 31775690,
+            "updated_at": "2026-11-21T08:17:33Z",
+            "digest": "sha256:e666d1a914437a291d5750fce97b7c9cbb98b250699fd95f179fdd0294b8f621"
+          },
+          {
+            "id": 774904713,
+            "name": "FTflow-SV5BYP-r147-Windows-x64-portable.zip",
+            "size": 43690908,
+            "updated_at": "2026-11-21T08:17:35Z",
+            "digest": "sha256:20c3c3c8225beccba90ad79bbee556c60153986e60ba1b0a822434619af31c4c"
+          },
+          {
+            "id": 774904776,
+            "name": "FTFlow-update.bin",
+            "size": 31733835,
+            "updated_at": "2026-11-21T08:17:37Z",
+            "digest": "sha256:62f5549a8e2ec2efe9ba80fae3146ad7acf849d181f0b72c10f4083e7164a35a"
+          },
+          {
+            "id": 774904855,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-21T08:17:37Z",
+            "digest": "sha256:06b06fcb75284907f5437992978d708340b09e35a29f0a715e79d7d569743017"
+          }
+        ]
+      },
+      {
+        "id": 454026502,
+        "tag": "r148",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "d25a29ea989e61ea8434977f26520cc0b56fd0d0",
+        "name": "FTflow r148 - Portable Windows x64",
+        "created_at": "2026-11-21T22:24:28Z",
+        "published_at": "2026-11-21T22:24:48Z",
+        "body": "FTflow r148 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r148-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 777055710,
+            "name": "FTflow-SV5BYP-r148-source.zip",
+            "size": 31776300,
+            "updated_at": "2026-11-21T22:24:43Z",
+            "digest": "sha256:b7c8250231664130d57ac4da7c1b832a9cf9c472b5d61c7673b677273ea3683f"
+          },
+          {
+            "id": 777055787,
+            "name": "FTflow-SV5BYP-r148-Windows-x64-portable.zip",
+            "size": 43683311,
+            "updated_at": "2026-11-21T22:24:45Z",
+            "digest": "sha256:4bc40073250b438fa9ed253ffbb39d97070fd1fc82dbe56a91d6be7b6514c5d1"
+          },
+          {
+            "id": 777055904,
+            "name": "FTFlow-update.bin",
+            "size": 31733835,
+            "updated_at": "2026-11-21T22:24:46Z",
+            "digest": "sha256:d970d69886bfe5c241f352649cd63c723b6e943d8a4cdf7955e9fb8a4550df79"
+          },
+          {
+            "id": 777055987,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-21T22:24:47Z",
+            "digest": "sha256:2b2466042b9ec4b2389e5224264fe5521e5279fea6c958a95947190093ba1957"
+          }
+        ]
+      },
+      {
+        "id": 454248727,
+        "tag": "r149",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "9f89d3a0f1d3669781febfcc9aea514bb82188e1",
+        "name": "FTflow r149 - Portable Windows x64",
+        "created_at": "2026-11-22T06:24:02Z",
+        "published_at": "2026-11-22T06:24:22Z",
+        "body": "FTflow r149 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r149-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 778110081,
+            "name": "FTflow-SV5BYP-r149-source.zip",
+            "size": 31776525,
+            "updated_at": "2026-11-22T06:24:18Z",
+            "digest": "sha256:be179560fcc532b61f177569fae0dd44c34018701e2718cea311df77cafc2aba"
+          },
+          {
+            "id": 778110129,
+            "name": "FTflow-SV5BYP-r149-Windows-x64-portable.zip",
+            "size": 43685844,
+            "updated_at": "2026-11-22T06:24:20Z",
+            "digest": "sha256:84e5ae1a4927c153fee4ce35ff9b95fa423bb354fe7e46f512e91d1e732a7862"
+          },
+          {
+            "id": 778110238,
+            "name": "FTFlow-update.bin",
+            "size": 31738443,
+            "updated_at": "2026-11-22T06:24:21Z",
+            "digest": "sha256:78a3fabf145e50bb8f229c6b1beb52b7f3ab1cb3a642171078b9e56abaf39a53"
+          },
+          {
+            "id": 778110309,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-22T06:24:22Z",
+            "digest": "sha256:a63a371cd00c8e777ecc840b1da88839756f1d1d97392b32ca3857cb3628643f"
+          }
+        ]
+      },
+      {
+        "id": 454433209,
+        "tag": "r150",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "2a65a570539685800b5f96a44ea8b7635ff4d728",
+        "name": "FTflow r150 - Portable Windows x64",
+        "created_at": "2026-11-22T12:29:53Z",
+        "published_at": "2026-11-22T12:30:17Z",
+        "body": "FTflow r150 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r150-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 779001547,
+            "name": "FTflow-SV5BYP-r150-source.zip",
+            "size": 31776588,
+            "updated_at": "2026-11-22T12:30:11Z",
+            "digest": "sha256:2257d4edece37345eee1ba377fb49031da3514dd93a47fd54a6550d3e7d0ffea"
+          },
+          {
+            "id": 779001650,
+            "name": "FTflow-SV5BYP-r150-Windows-x64-portable.zip",
+            "size": 43685830,
+            "updated_at": "2026-11-22T12:30:13Z",
+            "digest": "sha256:5b3a7b4af55f1803cf39fa48b0db78ff3e3cd160d72cda6e5fe3ee8c0317a116"
+          },
+          {
+            "id": 779001766,
+            "name": "FTFlow-update.bin",
+            "size": 31738443,
+            "updated_at": "2026-11-22T12:30:16Z",
+            "digest": "sha256:20a6b8c5da523798ce4c5a84badbbd0bb39701e6b291c5bf0006c936ce3b6516"
+          },
+          {
+            "id": 779001878,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-22T12:30:16Z",
+            "digest": "sha256:49ecc6fe1e8cb8a2d0bdddce3af0578a84f0816a2e1cf4d2a6b6ccb9406195be"
+          }
+        ]
+      },
+      {
+        "id": 454576905,
+        "tag": "r152",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "44e0e6b10dc228993db012cfa41e4232c6b69272",
+        "name": "FTflow r152 - Portable Windows x64",
+        "created_at": "2026-11-22T16:19:43Z",
+        "published_at": "2026-11-22T16:20:07Z",
+        "body": "FTflow r152 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nDownload **FTflow-SV5BYP-r152-Windows-x64-portable.zip**, extract the complete ZIP into a folder on your hard disk and run **FTFlow.exe**. **No setup or installer is required.** It can also run from a USB stick. Keep all included files and subfolders together.\n\nFor an existing installation, use **Help > Check for updates**. For a manual upgrade, close FTflow, retain a backup and copy **FTFlow.exe** and **FTFlow-Update.exe** into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should download the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 779654235,
+            "name": "FTflow-SV5BYP-r152-source.zip",
+            "size": 31777494,
+            "updated_at": "2026-11-22T16:20:02Z",
+            "digest": "sha256:fe2a92dea8a68b9b182391add368b56f87ac7e7fc150db4ceabc508646f10fda"
+          },
+          {
+            "id": 779654341,
+            "name": "FTflow-SV5BYP-r152-Windows-x64-portable.zip",
+            "size": 43686677,
+            "updated_at": "2026-11-22T16:20:04Z",
+            "digest": "sha256:1807e45ec3eb5ba43347ec24ab319a53572f1a77898808c5a72f715dc3a99f24"
+          },
+          {
+            "id": 779654461,
+            "name": "FTFlow-update.bin",
+            "size": 31739979,
+            "updated_at": "2026-11-22T16:20:06Z",
+            "digest": "sha256:78a9fdb1d7a25eb74bbe6f4cbbd171e6cb378ed1a03ab51ce111fc3ab248f592"
+          },
+          {
+            "id": 779654530,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-22T16:20:06Z",
+            "digest": "sha256:5f5cf5d924f53e24a93134692157a5544feb6cb07dcbce017ed0d29febb476db"
+          }
+        ]
+      },
+      {
+        "id": 454674124,
+        "tag": "r155",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "bf6ca58ad5225858a317d155e43283b9a511420c",
+        "name": "FTflow r155 - Portable Windows x64",
+        "created_at": "2026-11-22T18:56:35Z",
+        "published_at": "2026-11-22T18:57:03Z",
+        "body": "FTflow r155 is portable Windows x64 software for weak-signal digital communication on amateur radio bands, based on MSHV.\n\nFor an existing installation, use Help > Check for updates, or accept the startup update notification. The signed update automatically includes the clock synchronization companion, including when upgrading from an older updater. No separate download or manual file copying is required. Settings and contacts are kept.\n\nFor a first installation, download FTflow-SV5BYP-r155-Windows-x64-portable.zip, extract the complete ZIP into a folder on your hard disk and run FTFlow.exe. No setup or installer is required. Keep all included files and subfolders together.\n\nFor a manual upgrade, close FTflow and retain a backup, then copy FTFlow.exe, FTFlow-Update.exe and FTFlow-Time.exe into the existing permanent folder. Keep your settings and logs.\n\nThe source ZIP is for developers. FTFlow-update.bin and FTFlow-update.sig are used by the built-in updater. Ordinary users should use the in-program update or the Windows x64 portable ZIP.\n\nBased on MSHV, developed by Hrisimir Hristov, LZ2HV. Original contributor credits, map attribution and the GNU GPL license are retained.\n",
+        "assets": [
+          {
+            "id": 780110314,
+            "name": "FTflow-SV5BYP-r155-source.zip",
+            "size": 31963464,
+            "updated_at": "2026-11-22T18:56:59Z",
+            "digest": "sha256:baa6c5415f45f05dbc08a39a9890b67c928d5b23b19ac6640160b2f050d3035d"
+          },
+          {
+            "id": 780110439,
+            "name": "FTflow-SV5BYP-r155-Windows-x64-portable.zip",
+            "size": 44041311,
+            "updated_at": "2026-11-22T18:57:00Z",
+            "digest": "sha256:2b4ebe66c31e8487c3784e9406ce1264708336e53d78f76f2eeeee08ba6d1de9"
+          },
+          {
+            "id": 780110558,
+            "name": "FTFlow-update.bin",
+            "size": 31943755,
+            "updated_at": "2026-11-22T18:57:02Z",
+            "digest": "sha256:c6f44a8d91f8f5324648953448dd9c3cdb52f13a0e7114d13e66c4f24c050361"
+          },
+          {
+            "id": 780110684,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-22T18:57:02Z",
+            "digest": "sha256:0e8a9198e914b647d3dd06a9fae597c951149b973a032092b6995ed932cf0103"
+          }
+        ]
+      },
+      {
+        "id": 456429577,
+        "tag": "r171",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "ba6a02944cf778e77bd94ef265fdf6069fdd9c6a",
+        "name": "FTflow r171 - Full upgrade with RTTY and CW Bot",
+        "created_at": "2026-11-24T07:27:00Z",
+        "published_at": "2026-11-24T07:29:33Z",
+        "body": "FTflow r171 is the full-package continuation of FTFlow, including the existing weak-signal modes plus RTTY Bot and CW Bot. Older releases remain available.\n\n### Download and migrate\nDownload **FTflow-SV5BYP-r171-Windows-x64-portable.zip**, extract the **complete ZIP** to a new folder and run **FTFlow.exe**. No setup/installer is required; disk and USB use are supported. Close the old instance, retain a backup of settings/logs and configure the radio/audio devices for your computer.\n\n**This is a full-package migration. Use the ZIP download, not the older program-only automatic updater.** The complete package includes the updated FTFlow-Time.exe, the local DeepCW model and automation runtime. Replacing only an EXE is insufficient. The older updater channel is retained for legacy releases while this full-package release is downloaded manually.\n\n### Included\n- RTTY Bot and CW Bot with editable F1-F12 messages, contest exchanges, ADIF/UDP logging and selected-station automatic QSO.\n- CW DSP, automatic/manual WPM, adjustable receive AFC and optional parallel multichannel text with decoded sender/recipient. A callsign click selects without transmitting.\n- Verified clock synchronization with independent before/after measurements and transmission guarding. **Automatic synchronization defaults OFF in a fresh profile; the user's ON/OFF choice is saved.** Windows10/11 and built-in Windows PowerShell5.1 are required for this optional feature. First activation may request Windows permission once.\n- DF tolerance asks once per continuous adjustment session; using another control/window/application starts a new confirmation session.\n\n309 automated software checks passed for r171. Validation used simulated clock correction and radio routes plus read-only NTP measurements. Actual privileged clock correction/task installation and physical radio/audio/CAT/PTT acceptance were not exercised during development.\n\nBased on MSHV by Hrisimir Hristov, LZ2HV; original credits, map attribution and GNU GPL license are retained. The DeepCW model by VE3NEA is MIT-licensed with attribution included; no proprietary CW Skimmer decoder is included. The source ZIP provides the corresponding source. SHA256SUMS.txt contains archive checksums.\n",
+        "assets": [
+          {
+            "id": 786163464,
+            "name": "FTflow-SV5BYP-r171-source.zip",
+            "size": 35675628,
+            "updated_at": "2026-11-24T07:29:32Z",
+            "digest": "sha256:92619561adcabce3793adf9130ba965a1bdc6bce2df9cce2109b4c4330b72d4c"
+          },
+          {
+            "id": 786163294,
+            "name": "FTflow-SV5BYP-r171-Windows-x64-portable.zip",
+            "size": 50988107,
+            "updated_at": "2026-11-24T07:29:30Z",
+            "digest": "sha256:85a893f8547c9a9c73c5123d2ddbab43efd5f82d6002f0d23a85b3404c80a13a"
+          },
+          {
+            "id": 786163557,
+            "name": "SHA256SUMS.txt",
+            "size": 208,
+            "updated_at": "2026-11-24T07:29:32Z",
+            "digest": "sha256:60af0a9261857c2c0aa31521fdd396f1baffdc7b6af2bf8f7f39471aeadc5f7a"
+          }
+        ]
+      },
+      {
+        "id": 456482969,
+        "tag": "r172",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "2a77182bec853f614cfcabc76155a4de844ca8c9",
+        "name": "FTflow r172 - Complete signed automatic upgrade with RTTY and CW Bot",
+        "created_at": "2026-11-24T08:30:28Z",
+        "published_at": "2026-11-24T08:31:03Z",
+        "body": "FTflow r172 continues the complete FTFlow line, including the existing weak-signal modes, RTTY Bot and CW Bot.\n\nAUTOMATIC UPGRADE\nOlder FTFlow releases that already support signed automatic updates can upgrade through Help > Check for updates. Accept the update and let the program restart. The signed update includes the clock helper, CW model and automation runtime; no separate ZIP extraction or file copying is required. Settings, activation records, contacts and logs are retained. Subsequent update checks are available in this version too.\n\nThe program waits for transmission/automatic QSO to stop before installing. Companion files are verified and staged before installation; existing managed files are backed up under update-backups. An interrupted companion transaction is recovered before radio initialization. If a file is locked or the folder cannot be written, close other FTFlow tools and restart to retry. Keep update-backups for recovery assistance. Program-file backups from the legacy updater are also retained. Settings and logs are excluded from both transactions.\n\nFULL PORTABLE DOWNLOAD\nFor a fresh installation, or for r171 (which has no updater menu), extract the complete portable ZIP into a new folder and run FTFlow.exe. Keep all included files together. Older releases without the signed updater also require the full download once.\n\nCLOCK\nAutomatic clock synchronization defaults OFF in a new profile. The user's saved ON/OFF choice is preserved. First activation of the updated helper may request Windows permission once. Optional clock synchronization requires Windows 10/11 and Windows PowerShell 5.1. No clock task is installed or run merely by extracting this package with synchronization OFF.\n\nExisting decoder/DSP/AFC, F1-F12, multichannel CW, 90-day access levels and radio/audio/CAT backends are unchanged. Based on MSHV by LZ2HV, GNU GPL; DeepCW model by VE3NEA, MIT. Original licenses and attribution are included. No proprietary CW Skimmer code is included.\n\nValidation uses isolated profiles, simulated radio routes, file-lock/crash recovery and signed legacy-updater transactions. No physical radio/CAT/PTT/audio operation or actual clock correction/task installation was exercised. Actual operator acceptance remains necessary.\n\n366 automated software assertions passed, plus a native legacy-updater arm/commit/restart migration verifying all 71 companions, and final portable startup/icon checks.\n\n",
+        "assets": [
+          {
+            "id": 786340063,
+            "name": "FTflow-SV5BYP-r172-source.zip",
+            "size": 43108064,
+            "updated_at": "2026-11-24T08:30:55Z",
+            "digest": "sha256:90ab5bf7377511e6588a7a50147f50c6a9f398446fdf96892cd40f1582600cf3"
+          },
+          {
+            "id": 786340185,
+            "name": "FTflow-SV5BYP-r172-Windows-x64-portable.zip",
+            "size": 58385453,
+            "updated_at": "2026-11-24T08:30:58Z",
+            "digest": "sha256:834d3a9a34fe21c1aad340a5889c8dde07b631505773b72b21fffcca963994a9"
+          },
+          {
+            "id": 786340370,
+            "name": "FTFlow-update.bin",
+            "size": 44229707,
+            "updated_at": "2026-11-24T08:31:01Z",
+            "digest": "sha256:27512f45ef3aae4bdfb8acad5f22816b28700acdeef64fbc0bd54d3cb967d60f"
+          },
+          {
+            "id": 786340493,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-24T08:31:01Z",
+            "digest": "sha256:f2b29478aedac3ae9a0c7da3b81e9860e0f660cf8d284c81cb8c3ca07781b519"
+          },
+          {
+            "id": 786340522,
+            "name": "SHA256SUMS.txt",
+            "size": 378,
+            "updated_at": "2026-11-24T08:31:02Z",
+            "digest": "sha256:809be9b26623b66bdaf001c91809d9806f24ae5c9e9d7a17c1168879dcf0857d"
+          }
+        ]
+      },
+      {
+        "id": 458420425,
+        "tag": "r182",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "de4a2cfe47b19a33e1b945dabfcf9436cd89b231",
+        "name": "FTflow r182 - Persistent CQ/Call selection and CW improvements",
+        "created_at": "2026-11-25T17:23:52Z",
+        "published_at": "2026-11-25T17:24:28Z",
+        "body": "FTflow r182 continues the complete FTFlow line, including the existing weak-signal modes, RTTY Bot and CW Bot.\n\nChanges since the public r172\n- CQ<->Call is a persistent checkbox. Auto CQ, Auto Call, Normal, temporary pauses and restart keep the operator's choice. Only explicitly ticking/unticking changes it; default ON for a missing preference, saved OFF respected. Normal pauses alternation without clearing the selection. Restoring a selection does not start PTT.\n- DF tolerance changes require the operator's explicit Apply. Pending edits are separate; waterfall actions cannot change active or pending DF. Each mode remembers its last applied value. The animated green RX progress line was removed; red TX progress remains.\n- CW selected RX AFC can search within +/-200Hz of the chosen RX with TX fixed, retaining competing-signal/noise/hold guards. Optional word spacing handles additional unambiguous CQ/DE/callsign and 73 combinations by inserting spaces only. It does not correct wrong decoded characters or guarantee CW Skimmer accuracy.\n- Up to eight simultaneous CW receivers, more stable rows for small frequency drift, and row cleanup after60seconds without a nearby carrier. Double-clicking a decoded row/station moves RX and TX together without transmitting; the active automatic-QSO partner remains protected.\n- CW waterfall Time span0.50-3.00seconds in finer steps; adjustable waterfall height in both Bots. RTTY AFC speed is adjustable. Received-text selection remains usable while new text arrives; Callsign/RST/QTH/Name/Locator assignment menus, Copy/Clear, decoded-station history clearing and slashed zero improve operation. Manual CW/RTTY remain public; code-granted automation/slot rights retain their expiry behavior.\n- Clock synchronization defaults OFF for new profiles and saves the user's choice. When enabled, the interval is30minutes. The updated helper recognizes fresh completed Windows tasks and retains after-synchronization verification; errors are not hidden. The menu shows measured milliseconds and time since the last verified synchronization.\n\nUpdate existing FTFlow\nUse Help > Check for updates in versions that support signed automatic updates. Accept and allow restart after transmission/automatic QSO has stopped. The signed update and embedded verified companions deliver the clock helper, CW model and automation runtime. Settings, activation records, contacts and logs are retained. Existing startup-check preferences remain respected. r171 and other builds without an updater menu require the full portable download once.\n\nNew installation\nExtract the ENTIRE FTflow-SV5BYP-r182-Windows-x64-portable.zip into a new folder and run FTFlow.exe. Keep every included file/subfolder together. Configure your own callsign, audio devices and radio/PTT connection. No separate installer is required. For manual installation, do not copy only an EXE.\n\nOptional clock synchronization requires Windows10/11 and Windows PowerShell5.1; first explicit activation may request Windows permission. No task is installed/run merely by extracting the package with synchronization OFF. Program and companion updates are separate recoverable transactions; backups are retained under update-backups. If companion deployment is blocked by locked files or folder permissions, close interfering tools and restart to retry.\n\nValidation\nThe r182 application passed344 fresh software checks, including persistent ON/OFF choice, quick buttons, restart without PTT, inherited DF and CW checks. Prior r181 also passed2980 checks for CW spacing/capture and regressions. Generated signals and existing recordings do not establish universal on-air accuracy. No physical radio/audio/CAT/PTT operation or privileged clock correction/task installation was performed during development. Corresponding source accompanies this release.\n\nCredits\nBased on MSHV by Hrisimir Hristov, LZ2HV (GNU GPL). DeepCW model by VE3NEA (MIT). Original licenses, credits and map attribution are retained. No proprietary CW Skimmer code is included. SHA256SUMS.txt lists release asset checksums.\n",
+        "assets": [
+          {
+            "id": 792445615,
+            "name": "FTflow-SV5BYP-r182-source.zip",
+            "size": 44034045,
+            "updated_at": "2026-11-25T17:24:21Z",
+            "digest": "sha256:9e9a54a167aa65d6ca9b35ba68de9b2d30c420701f6e9bc83ab55902d2cbbd19"
+          },
+          {
+            "id": 792445697,
+            "name": "FTflow-SV5BYP-r182-Windows-x64-portable.zip",
+            "size": 59142849,
+            "updated_at": "2026-11-25T17:24:23Z",
+            "digest": "sha256:894bab51e41a7a8926a3f8d34522f8ac39b871473f7409fb389e8475a8282d93"
+          },
+          {
+            "id": 792445805,
+            "name": "FTFlow-update.bin",
+            "size": 44689483,
+            "updated_at": "2026-11-25T17:24:26Z",
+            "digest": "sha256:df8dacc6311dedae08372d75b93a4d0c083d17306a3331a14cb19882c585882e"
+          },
+          {
+            "id": 792445887,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-25T17:24:26Z",
+            "digest": "sha256:1acc0af51c6bc46e1d23b2d7101b87169b1cc28da0da37b8d8f539f04f312599"
+          },
+          {
+            "id": 792445904,
+            "name": "SHA256SUMS.txt",
+            "size": 378,
+            "updated_at": "2026-11-25T17:24:27Z",
+            "digest": "sha256:e6c8890dd6ae6935c73f4579b7a14e6b3d48722e2ae88f548048e832997bda72"
+          }
+        ]
+      },
+      {
+        "id": 461138234,
+        "tag": "r189",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "749fa0d04f7d8c3922a3e3648249bf16f7772c22",
+        "name": "FTflow r189 - New 3D waterfall and selectable colours",
+        "created_at": "2026-11-27T22:58:41Z",
+        "published_at": "2026-11-27T22:59:05Z",
+        "body": "FTFlow r189 - New 3D waterfall with two saved colour palettes\n\nFTFlow r189 continues the full FTFlow line, including FT8/FT4/FT2, RTTY Bot and CW Bot.\n\nChanges since the public r182\n- New dense 3D surface with fine contours and blue-green-white colours, based on actual received spectra.\n- Alternative yellow/red peak palette with the same signal relief, frequency/time picking and motion. Choose Features > Waterfall > 3D appearance / colours. The choice is saved.\n- Classic r188 presentation remains available. Classic and new surface remember their own viewing angles. Existing 2D choice is retained.\n- Adaptive contour filtering keeps the surface clean even with a short waterfall panel. Existing RX/TX markers are retained.\n- Optional silent caricature animation in Features, default ON for new profiles and saved ON/OFF. Radio amateur through20December2026; Santa from21December; New Year greeting from1January2027. Uses your configured operator callsign. First appearance after5minutes when idle; later appearances require at least1hour, an explicit operator PTT OFF selection and no active QSO/queue/TX/Tune. Busy operation defers the animation; activity cancels it. No transmission is initiated by the animation.\n- Preference saving runs in the background to improve button responsiveness.\n\nExisting r182 operation is retained, including persistent CQ<->Call selection, explicit DF Apply isolated from waterfall tuning, CW/RTTY automation access, eight CW channels, optional verified clock synchronization every30minutes (default OFF, saved choice), and companion deployment. No decoder accuracy improvement is claimed for this visual release.\n\nUpdating\nUse Help > Check for updates in versions with the signed updater, accept and allow restart after transmitting/automatic QSO has stopped. Profiles, activation records, contacts and logs are retained. The full verified companion bundle is included. Existing startup-check preference is respected. Versions without an updater menu require the full portable ZIP once.\n\nNew portable installation\nExtract the ENTIRE FTflow-SV5BYP-r189-Windows-x64-portable.zip into a new folder and run FTFlow.exe. Keep every file/subfolder together. Configure your callsign, audio and radio/PTT connection. Do not copy only an EXE.\n\nOptional clock synchronization requires Windows10/11 and Windows PowerShell5.1; first explicit activation may request Windows permission. No clock task is installed or run simply by extracting the package with synchronization OFF.\n\nValidation\n617 fresh accepted software checks cover final rendering, both palettes with identical picking, classic pixel equivalence, real Main menus/persistence/restart, 2D/DF isolation and stream/picking regressions. Earlier development mesh candidates are excluded. This is not a live-radio decoding benchmark. No physical radio/audio/CAT/PTT, privileged clock correction, task installation or live program installation was performed during development. Signed legacy update transactions are checked separately before publication.\n\nCredits\nBased on MSHV by Hrisimir Hristov, LZ2HV (GNU GPL). DeepCW model by VE3NEA (MIT). Original licenses, credits and map attribution are retained. The new visual renderer is original code; no proprietary third-party decoder code was copied. Corresponding source and SHA256SUMS.txt accompany this release.\n",
+        "assets": [
+          {
+            "id": 802366769,
+            "name": "FTflow-SV5BYP-r189-source.zip",
+            "size": 65434186,
+            "updated_at": "2026-11-27T22:58:58Z",
+            "digest": "sha256:62313ef1ec383fc63be0b79a2f5aca00c514c10476996b83c0fb14867a2779a6"
+          },
+          {
+            "id": 802366817,
+            "name": "FTflow-SV5BYP-r189-Windows-x64-portable.zip",
+            "size": 80465246,
+            "updated_at": "2026-11-27T22:59:01Z",
+            "digest": "sha256:83f8368e8d729d7867484c537569f8b8116a9c65af9d55c6aa8c576115c604ad"
+          },
+          {
+            "id": 802366953,
+            "name": "FTFlow-update.bin",
+            "size": 66222667,
+            "updated_at": "2026-11-27T22:59:03Z",
+            "digest": "sha256:aa1fbd3c6742f868a85d208eaed778c87a1ac65f72aaab507108f646b142cb08"
+          },
+          {
+            "id": 802367039,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-11-27T22:59:04Z",
+            "digest": "sha256:ed6875e445285de10ec69cca6b7dec6f09ecdb76c0191c541dd4e2e0e9c53b91"
+          },
+          {
+            "id": 802367074,
+            "name": "SHA256SUMS.txt",
+            "size": 378,
+            "updated_at": "2026-11-27T22:59:04Z",
+            "digest": "sha256:603ace3277c7450f49e8b1016981d4b03d793a45a598fe8ee3b8af213a8bdc23"
+          }
+        ]
+      },
+      {
+        "id": 466074686,
+        "tag": "r214",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "a464248d30c43bf7e7043b22a6f86862ff2aaeb9",
+        "name": "FTflow r214 - Live TX Level and strict caricature timing",
+        "created_at": "2026-12-02T09:32:10Z",
+        "published_at": "2026-12-02T09:33:00Z",
+        "body": "FTFlow r214 \u2014 live TX Level and strict caricature timing\n\nTX Level now adjusts outgoing audio DURING the same transmission in CW, RTTY, JTTY and JS8. The control remains editable, saves the percentage and changes newly queued samples through a short smooth transition. Existing soundcard buffers finish first. 0% means silent audio; Stop releases PTT. Watch your radio ALC while adjusting. This is audio amplitude, not direct RF power or ALC telemetry.\n\nThe caricature now claims an application-wide two-hour deadline before appearing, using Windows uptime independently of the clock correction and render timer. First appearance remains after five minutes. Mode transitions, cancelled appearances, preference toggles and overlay recreation cannot reset the deadline. Idle/PTT OFF gating remains. Timing-only log: log/ftflow-seasonal.log. The reported short recurrence was not independently reproduced on the operator computer; the stricter cadence is verified in software and needs operator acceptance.\n\nThis release continues the full FTFlow line, including FT8/FT4/FT2. Since public r189:\n- Manual RTTY and CW, configurable messages, My/His fields, QSO details on the left, RX/TX panes on the right, Band presets and common compact controls.\n- CW offers DeepCW v2 in its original text form and DeepCW VE3NEA with fixed 1.5-second review and display word repair. AFC/DSP controls remain available. No decoder accuracy superiority is claimed.\n- Native JTTY transmission/reception with current transmitted message/history and an independent next-message draft.\n- Manual JS8 with Normal, Fast, JS8 40, Slow and JS8 60 speeds (one selected TX/RX speed at a time), framed messages and ADIF logging. This is not the full JS8Call interface: no automatic heartbeat, relay or inbox.\n- Hover help after three seconds; memory buttons show their message text. <CL> clears preceding TX display when playback reaches the command; it is not transmitted.\n- Empty weak-signal transmissions are blocked before PTT. TX editing, contact clearing, window restore and decoder startup fixes are retained.\n- The signed legacy updater carries current models, runtimes and licences as verified companions. User settings, access records and logs are preserved.\n\nDownload FTflow-SV5BYP-r214-Windows-x64-portable.zip, extract the ENTIRE ZIP into a new folder and run FTFlow.exe. Do not copy the EXE alone. Existing users with the signed updater can use Help > Check for updates and allow restart when idle. Older versions without that menu need the full portable ZIP once. Setup installation is being prepared separately.\n\nOptional clock correction is OFF for new profiles, saves the choice and runs every 30 minutes when enabled. No clock task or radio transmission starts merely by extracting this package.\n\nValidation: 184 fresh accepted checks for r214, with the 687 accepted r213 baseline checks retained for unchanged audio/decoder/upgrade components, plus signed legacy update checks documented with this release. Tests use synthetic/file input and fake audio/PTT; physical radio ALC acceptance remains for the operator. No real radio, audio device, CAT/PTT, microphone or Windows clock change was used during development.\n\nBased on MSHV by Hrisimir Hristov LZ2HV (GNU GPL). DeepCW VE3NEA (MIT), e04 DeepCW model/runtime licences, JTTY and JS8Call 3.0.3 corresponding source and original notices are included. Corresponding FTFlow source and SHA256SUMS.txt accompany this release.\n",
+        "assets": [
+          {
+            "id": 821541408,
+            "name": "FTflow-SV5BYP-r214-source.zip",
+            "size": 185076188,
+            "updated_at": "2026-12-02T09:32:45Z",
+            "digest": "sha256:14917170669090ccccf4de77bf5e45238d48aa3857cd7d2b41c48a8b96f92b34"
+          },
+          {
+            "id": 821541733,
+            "name": "FTflow-SV5BYP-r214-Windows-x64-portable.zip",
+            "size": 202546411,
+            "updated_at": "2026-12-02T09:32:53Z",
+            "digest": "sha256:5d768b4885837ebff7fdda95290db50d659047f234e2e3b415e0e92f8e478ad9"
+          },
+          {
+            "id": 821542089,
+            "name": "FTFlow-update.bin",
+            "size": 123136587,
+            "updated_at": "2026-12-02T09:32:58Z",
+            "digest": "sha256:906eb324b0110694bce290036d7bab31e61985b4b313e71dbb64e149083b4700"
+          },
+          {
+            "id": 821542328,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-02T09:32:58Z",
+            "digest": "sha256:6cce0d92665bd581fa5313c57b838912b65f2f4b85429d901a781335803a34f1"
+          },
+          {
+            "id": 821542355,
+            "name": "SHA256SUMS.txt",
+            "size": 378,
+            "updated_at": "2026-12-02T09:32:59Z",
+            "digest": "sha256:b0279380ddb2e2d88ed4a7c153446ad6c88d6b174d7d1d95a99d8987b175c4c1"
+          }
+        ]
+      },
+      {
+        "id": 467475964,
+        "tag": "r218",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "f61f7d5ddbadc1f138d9cc76d1f553d8f6eea7ec",
+        "name": "FTflow r218 - Windows Setup, contact history and logQso",
+        "created_at": "2026-12-03T08:58:59Z",
+        "published_at": "2026-12-03T08:59:56Z",
+        "body": "FTFlow SV5BYP Edition r218\n\nWindows x64 Setup installs per user, without administrator rights, in LocalAppData/Programs/FTFlow. Start-menu shortcut and optional desktop shortcut are provided. Existing settings and ADIF logs at the installation target are retained during upgrades and uninstall. Setup does not start FTFlow or run the clock helper. Existing portable users can continue with the signed in-place updater; Setup does not search for or move arbitrary portable folders.\n\nF-message command <logQso> is available in CW, RTTY, JTTY and JS8. It is not transmitted. When playback reaches it, the captured contact is stored after transmission ends. Repeated commands in the same contact do not duplicate the log. Stop before the command does not log. A command-only message logs without PTT. Storage errors retain the protected contact for retry. <CL> retains its existing playback-position display-clear behavior.\n\nCW and RTTY start and reset sent/received RST to 599. The remote Call turns yellow if the logbook contains that call on the same band and in the same mode. The latest available Name, QTH and Locator from that mode can be recalled across bands. These details remain normally colored and editable. Missing historical data is left blank.\n\nIncludes the independent CWDXCall decoder by SV1AZL, alongside DeepCW v2 and DeepCW VE3NEA. The original CWDXCall archive and attribution are retained. The FTFlow operator confirmed permission to publish the supplied code. Windows host compatibility adaptations are documented in third_party/CWDXCall217. This is not a claim of bit-identical browser audio or superior RF decoding.\n\nRetains the r215 automatic RTTY fixes: the same callsign received twice, including across replies, locks the partner until the operator changes it. Automatic CQ uses saved F12, highlighted when automatic-QSO access is unlocked. Completed QSOs proceed through 73 and logging before the next CQ. JTTY has QSO details on the left.\n\nRetains FT8/FT4/FT2, RTTY, CW, JTTY and manual JS8; live TX audio level; guarded empty FT transmissions; strict caricature cadence; original decoder models; optional saved clock correction (OFF by default, every 30 minutes when enabled). JS8 is a manual five-speed implementation, one selected receive speed, without automatic heartbeat, relay or inbox. PACTOR is excluded.\n\nCorresponding source, original upstream archives and licences are supplied. Based on MSHV by Hrisimir Hristov LZ2HV, GNU GPL. DeepCW, JTTY, JS8Call and CWDXCall retain their original credits and notices.\n\nValidation uses synthetic/file input, fake audio and fake PTT. No physical radio, microphone, audio device or Windows clock change was used. Radio-operation acceptance remains with the operator.\n\nDownload the Windows-x64-Setup.exe for a normal installation. Source and SHA256 checksums are provided separately. Existing signed-updater users can check for updates in FTFlow; the complete companion migration preserves profiles and logs.\n",
+        "assets": [
+          {
+            "id": 826376886,
+            "name": "FTflow-SV5BYP-r218-source.zip",
+            "size": 198374549,
+            "updated_at": "2026-12-03T08:59:43Z",
+            "digest": "sha256:d600b44b66e207944e5111b0b2a27955b348bff6da420ea18ac338c607a78afe"
+          },
+          {
+            "id": 826377291,
+            "name": "FTflow-SV5BYP-r218-Windows-x64-Setup.exe",
+            "size": 201817880,
+            "updated_at": "2026-12-03T08:59:50Z",
+            "digest": "sha256:93305edc37d99ef237765f951f3a84d2d5d5e0d221a7e0f37dda25f87287da51"
+          },
+          {
+            "id": 826377622,
+            "name": "FTFlow-update.bin",
+            "size": 129804363,
+            "updated_at": "2026-12-03T08:59:54Z",
+            "digest": "sha256:8fcaa8969c64c9422b34e6556173d2b35378ce31e5dc0d4b5faa5a2b50343066"
+          },
+          {
+            "id": 826377883,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-03T08:59:55Z",
+            "digest": "sha256:e70db153e5accd1bc32590756e3a5a686e44d4c883f610a79c87fcd141324fc0"
+          },
+          {
+            "id": 826377929,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-03T08:59:56Z",
+            "digest": "sha256:36ad7ab6a0501a4b7149dc49f2ecc17867fc3bfb3351ec410737633763473368"
+          }
+        ]
+      },
+      {
+        "id": 468783253,
+        "tag": "r220",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "4adefd05e74dc0b7bb1cbbb9d9786430f062fd4f",
+        "name": "FTflow r220 - FT2 maps, waterfall callsigns and directed callers",
+        "created_at": "2026-12-04T06:42:35Z",
+        "published_at": "2026-12-04T06:43:28Z",
+        "body": "FTFlow r220\n\nFT2 now uses the same offline maps, map styles, layers, zoom, grayline and separate map window as FT4/FT8. Decoded and active stations are shown with FT2 context. Manual station selection validates FT2 3.75-second receive periods, current band/mode and existing queue protections.\n\nIncludes r219 waterfall callsigns and addressed-caller queue reserve. No decoder or hardware settings changed.\n\nPublished after operator acceptance.\n\nDownload the Windows-x64-Setup.exe for a normal installation. Source and SHA256 checksums are provided separately. Existing signed-updater users can check for updates in FTFlow; the complete companion migration preserves profiles and logs.\n",
+        "assets": [
+          {
+            "id": 830865034,
+            "name": "FTflow-SV5BYP-r220-source.zip",
+            "size": 198375777,
+            "updated_at": "2026-12-04T06:43:10Z",
+            "digest": "sha256:2042082812cd5d9cd92ac9fe2cc042d846944ce3a3e0dc5757b4b5288c9740b5"
+          },
+          {
+            "id": 830865368,
+            "name": "FTflow-SV5BYP-r220-Windows-x64-Setup.exe",
+            "size": 201801940,
+            "updated_at": "2026-12-04T06:43:20Z",
+            "digest": "sha256:16f0c1e147a577e882c165f0869849a85f260e4a42e3e49a0550c7ebde9463d0"
+          },
+          {
+            "id": 830865903,
+            "name": "FTFlow-update.bin",
+            "size": 129806411,
+            "updated_at": "2026-12-04T06:43:26Z",
+            "digest": "sha256:9cdc30542b8df1ca8c491ad83e1618b91e06f463d8cd620a798090bc5d29a044"
+          },
+          {
+            "id": 830866233,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T06:43:27Z",
+            "digest": "sha256:4b7baa24f13e7fa5f5e60636588882e3f05daf486d1846b55566b6ff8b4e1ba4"
+          },
+          {
+            "id": 830866269,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T06:43:27Z",
+            "digest": "sha256:0626889e0384877cd2bc423dc4a46b30e1e1e2625dcdb013ae6a1d85d3979b4d"
+          }
+        ]
+      },
+      {
+        "id": 468941716,
+        "tag": "r223",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "b6a7e83aa807a3f1de7383b280195105738b11ad",
+        "name": "FTflow r223 - Voice Alerts, hover help and current-mode matching",
+        "created_at": "2026-12-04T09:33:49Z",
+        "published_at": "2026-12-04T09:34:27Z",
+        "body": "FTFlow r223\n\nOnly CQ/73 and Clear moved below the PC-speaker/voice/Test row. Alerts log spans the reclaimed area and has a larger minimum height. All Alerts criteria, current-mode history, voices Dimitris/Dikaia, green tab and 3-second/5-second hover help retained. No decoder, audio routing, QSO automation or voice data changes.\n\nEvery Alerts option has an explanatory popup after three seconds for up to five seconds. Only CQ/73 and Clear are below the audio controls, leaving more room for station callsigns.\nDownload the Windows-x64-Setup.exe for a normal installation. Source and SHA256 checksums are provided separately. Existing signed-updater users can check for updates in FTFlow; the complete companion migration preserves profiles and logs.\n",
+        "assets": [
+          {
+            "id": 831440638,
+            "name": "FTflow-SV5BYP-r223-source.zip",
+            "size": 200300812,
+            "updated_at": "2026-12-04T09:34:16Z",
+            "digest": "sha256:6174db648b1ca769764c066e37342192992900c24769740cf209a09cd0a2027d"
+          },
+          {
+            "id": 831441022,
+            "name": "FTflow-SV5BYP-r223-Windows-x64-Setup.exe",
+            "size": 203402622,
+            "updated_at": "2026-12-04T09:34:21Z",
+            "digest": "sha256:d1b9f4468baf6e6f5a7ca0e18fca4f9c479d2ff812f180aae1e2581bc0d54a6d"
+          },
+          {
+            "id": 831441402,
+            "name": "FTFlow-update.bin",
+            "size": 132543051,
+            "updated_at": "2026-12-04T09:34:25Z",
+            "digest": "sha256:2c130edc6b66a3b7512bf772af43506be5eb64ea829dfa77d751235c7c33e715"
+          },
+          {
+            "id": 831441639,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T09:34:26Z",
+            "digest": "sha256:6c543111b63f76f7699af5a6c96d0c57980ca2799fb49271aebacfa47b5a5d3b"
+          },
+          {
+            "id": 831441684,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T09:34:26Z",
+            "digest": "sha256:1462137fd24ad8376df8bfe576a886927d7cb628190720f364cd173ab80df7e3"
+          }
+        ]
+      },
+      {
+        "id": 469024811,
+        "tag": "r224",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "14499f8367e02b10fc3c82458c0ec38ee7e35fcf",
+        "name": "FTflow r224 - Readable compact Alerts layout",
+        "created_at": "2026-12-04T10:45:54Z",
+        "published_at": "2026-12-04T10:46:54Z",
+        "body": "FTFlow r224\n\nRemoved the routine Voice ready/off and ADIF QSO-count status row from Alerts to free vertical space. Criteria keep readable sizes, with scrolling only where needed; New/New on band stack in very narrow panels. PC speaker selection moves to its own line in narrow panels. Existing actionable errors, 3-second/5-second hover help, voices, alert criteria and logbook behavior retained.\n\nEvery Alerts option has an explanatory popup after three seconds for up to five seconds. Only CQ/73 and Clear are below the audio controls, leaving more room for station callsigns.\nDownload the Windows-x64-Setup.exe for a normal installation. Source and SHA256 checksums are provided separately. Existing signed-updater users can check for updates in FTFlow; the complete companion migration preserves profiles and logs.\n",
+        "assets": [
+          {
+            "id": 831706262,
+            "name": "FTflow-SV5BYP-r224-source.zip",
+            "size": 200301822,
+            "updated_at": "2026-12-04T10:46:37Z",
+            "digest": "sha256:d924f0f253f1cb76b4b64568ecc00d78c6999cbddad71b87f5d6c466d719b0d1"
+          },
+          {
+            "id": 831706795,
+            "name": "FTflow-SV5BYP-r224-Windows-x64-Setup.exe",
+            "size": 203389928,
+            "updated_at": "2026-12-04T10:46:45Z",
+            "digest": "sha256:7e621e0445e4542902b53fc2591638a051fdc7e18913fbbcb60fb80b15bd20fe"
+          },
+          {
+            "id": 831707421,
+            "name": "FTFlow-update.bin",
+            "size": 132544075,
+            "updated_at": "2026-12-04T10:46:52Z",
+            "digest": "sha256:dca1263874b836262b451ff7ccd153efccbf816d02bc715a2290b27e92ad5669"
+          },
+          {
+            "id": 831707930,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T10:46:53Z",
+            "digest": "sha256:47728227f3c62835e3a518e196d05f0d4bd57d9ba5a44a34d87f9721de770d42"
+          },
+          {
+            "id": 831707970,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T10:46:53Z",
+            "digest": "sha256:7e3017c505ba10a9e7774fa44e19b63fd880f80b5a1d08afbaed8fdaa43170df"
+          }
+        ]
+      },
+      {
+        "id": 469215744,
+        "tag": "r226",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "52fc0e8688851613c30129686523782a2dd132a6",
+        "name": "FTflow r226 - Roomier controls and persistent hover help",
+        "created_at": "2026-12-04T13:42:12Z",
+        "published_at": "2026-12-04T13:43:03Z",
+        "body": "FTFlow r226 - Roomier controls and persistent hover help\n\nThe central Auto CQ/Auto Call/PTT controls now have more space on both sides, preserving their button sizes and internal spacing. The readable Alerts layout from r225 provides more room for written callsign announcements, with smaller labels and no routine status/count row.\n\nHover explanations appear after two seconds, remain while the pointer stays on the control, and switch immediately between help targets. Stored-message buttons preview their saved message text.\n\nDownload Windows-x64-Setup.exe for normal Windows installation. Close FTFlow before upgrading. Existing signed-updater users can use Help > Check for updates. Settings and logs are retained. The optional saved clock correction defaults OFF. Source and SHA256 checksums are included.\n",
+        "assets": [
+          {
+            "id": 832339017,
+            "name": "FTflow-SV5BYP-r226-source.zip",
+            "size": 200302828,
+            "updated_at": "2026-12-04T13:42:49Z",
+            "digest": "sha256:e33ad720eebffd4ae54795c0891bd4f1549ef69a9c58c5f096b079381ee5385c"
+          },
+          {
+            "id": 832339370,
+            "name": "FTflow-SV5BYP-r226-Windows-x64-Setup.exe",
+            "size": 203363545,
+            "updated_at": "2026-12-04T13:42:57Z",
+            "digest": "sha256:91ae7be384084750a19f8b3c473129f78a4219668bf22a7d19a406ae8b31b699"
+          },
+          {
+            "id": 832339876,
+            "name": "FTFlow-update.bin",
+            "size": 132447819,
+            "updated_at": "2026-12-04T13:43:00Z",
+            "digest": "sha256:14567402d5900678f6c4cd7ade3d3cba41951d134cbc64c8259dcf0a76a497de"
+          },
+          {
+            "id": 832340105,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T13:43:01Z",
+            "digest": "sha256:826593197790ab52d4ed0ba28c20708678fb3cfe1c3689ffb9af0cb8d715efd0"
+          },
+          {
+            "id": 832340150,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T13:43:02Z",
+            "digest": "sha256:14914cb4fdec415fdd33ec174837e748f1a4791e4e2643dc389cb8e7fd0db764"
+          }
+        ]
+      },
+      {
+        "id": 469625120,
+        "tag": "r232",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "af563f25f6d7fb79d502606aebb06dc3d6d21727",
+        "name": "FTflow r232 - Accurate Alerts using the complete logbook",
+        "created_at": "2026-12-04T19:34:09Z",
+        "published_at": "2026-12-04T19:34:55Z",
+        "body": "FTFlow r232 \u2014 Accurate Alerts using the complete logbook\n\nAlerts now compare received stations against the full native FTFlow logbook together with ADIF history, rather than only an optional partial ADIF export. This corrects false New DXCC, callsign, continent, grid and CQ/ITU zone notifications, including New on band. Comparisons retain the current FT8/FT4/FT2 mode and the selected band scope.\n\nHistory is read in the background. Missing, malformed or changing history cannot fabricate New alerts. Valid QSOs without band information remain useful; uncertain band comparisons are conservative. Custom alerts and voice settings are retained.\n\nAlso includes the recent first-startup waterfall/control fix, safe mode selection during reception, resizable saved operating panes, combined Queue/Now tab, message-field improvements, and three-second/five-second help.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into the existing folder. Settings and logs are retained. Existing signed-updater users can check for updates; the complete companion migration preserves profiles and logs. Source, original licences and checksums are provided separately.\n",
+        "assets": [
+          {
+            "id": 833652029,
+            "name": "FTflow-SV5BYP-r232-source.zip",
+            "size": 200310862,
+            "updated_at": "2026-12-04T19:34:41Z",
+            "digest": "sha256:3f132833fa93d836f4ac43ad0ebcedd838efa51fe31eda32d179ee4fe936860f"
+          },
+          {
+            "id": 833652297,
+            "name": "FTflow-SV5BYP-r232-Windows-x64-Setup.exe",
+            "size": 203389563,
+            "updated_at": "2026-12-04T19:34:48Z",
+            "digest": "sha256:f68abfeee243f204f951cd59c1506c43b1d122ed59d563e6ef8881df28ee3c29"
+          },
+          {
+            "id": 833652668,
+            "name": "FTFlow-update.bin",
+            "size": 132469835,
+            "updated_at": "2026-12-04T19:34:53Z",
+            "digest": "sha256:78c2f504328bdf20425401c9671ed8e0af1c40c76889fa57e72b9d0ddd47d3f1"
+          },
+          {
+            "id": 833652948,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T19:34:54Z",
+            "digest": "sha256:99e83c687052b028326b393511db4e15f28cb27706279641e4abf5c2528ff23e"
+          },
+          {
+            "id": 833652980,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T19:34:55Z",
+            "digest": "sha256:8f23dbf0a4eb5a3cd10122c129023cd868d643a908028854c8f46111fda474ea"
+          }
+        ]
+      },
+      {
+        "id": 469750939,
+        "tag": "r233",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "ac2f186a500cefcecdc9caec055dcad9f4db86ea",
+        "name": "FTflow r233 - Priority station selection and immediate calling",
+        "created_at": "2026-12-04T21:42:55Z",
+        "published_at": "2026-12-04T21:43:45Z",
+        "body": "FTFlow r233 \u2014 Priority station selection and immediate calling\n\nDouble-click a station in the map, Alerts or left receive list to give it manual priority. While idle, FTFlow selects the correct TX period. If the valid start window is still open, it calls in the current cycle; otherwise it waits for the next correct cycle. An accepted explicit double-click enables PTT ON even if it was OFF.\n\nWhen Now is empty, selecting a station in the opposite period clears the old Queue and selects that station. An active opposite-period QSO remains protected. With a full Queue, a manual selection replaces a lower-priority queued station without removing active Now contacts. Cancelling a previous-QSO confirmation preserves the Queue and period.\n\nManual targets receive at least five actual calling attempts, or the higher configured limit, even if the remote station is working another caller. A genuine reply proceeds normally; PTT OFF/Stop cancels the manual targets.\n\nHover help appears after three stationary seconds, stays for up to ten seconds, and closes immediately when the pointer moves. Message buttons preview only their saved text. Includes r232 complete native-log/ADIF Alerts history and recent startup, mode switching and resizable-pane fixes.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into the existing folder. Settings and logs are retained. Existing signed-updater users can check for updates. Source, original licences and checksums are provided separately. Validated with isolated software tests; no physical-radio transmission was used for validation.\n",
+        "assets": [
+          {
+            "id": 834088917,
+            "name": "FTflow-SV5BYP-r233-source.zip",
+            "size": 200314660,
+            "updated_at": "2026-12-04T21:43:33Z",
+            "digest": "sha256:beba22f9cacb36169f76625ef7da6de84cb01034234c1fffd6003e544212f871"
+          },
+          {
+            "id": 834089276,
+            "name": "FTflow-SV5BYP-r233-Windows-x64-Setup.exe",
+            "size": 203357181,
+            "updated_at": "2026-12-04T21:43:39Z",
+            "digest": "sha256:82923462a18b99c74f8fe79ef08cb1a78c78f9b91bd4b32a635a8c522fdc7ad5"
+          },
+          {
+            "id": 834089582,
+            "name": "FTFlow-update.bin",
+            "size": 132485707,
+            "updated_at": "2026-12-04T21:43:43Z",
+            "digest": "sha256:61ebb48ca2903e5b95390bc888c52757a0b2d14da96ba977a8c63bfe2ac1574c"
+          },
+          {
+            "id": 834089808,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-04T21:43:43Z",
+            "digest": "sha256:3bee1bd38eaac2b1097c911987d203676c1bcf4fa86a513d25ea559b1336fecd"
+          },
+          {
+            "id": 834089832,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-04T21:43:44Z",
+            "digest": "sha256:146c2bc5af56162d9ac2b16f3f48d150bd9f565df7e2c555e08bc1c840133e30"
+          }
+        ]
+      },
+      {
+        "id": 470131058,
+        "tag": "r234",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "d6bc90484c76b0f516f6e586cc14553fe4381f75",
+        "name": "FTflow r234 - Priority station selection and immediate calling",
+        "created_at": "2026-12-05T07:52:59Z",
+        "published_at": "2026-12-05T07:53:56Z",
+        "body": "FTFlow r234 \u2014 Double-click station selection fixes\n\nDouble-click a callsign in the received messages, map or Alerts to select it with manual priority. A locator is no longer required. Alerts use the newest known reception on the same band and in the same mode when available; explicit selections can also use recorded last-heard reception data.\n\nPortable callsigns such as SV5/IK1TH are selected and recognized as complete calls, including both sides of the slash. Opening the receive editor does not itself call its initially selected whole line.\n\nWhen a CQ transmission is already in progress and Now is empty, FTFlow retains the selected target, completes the current waveform, and then selects the required TX period. Stop/PTT OFF cancels the pending selection. Active opposite-period QSOs remain protected. Manual priority and at least five actual calling attempts (or a higher configured limit) are retained from r233.\n\nThe operator tested this release successfully. Software validation passed 1,959 main-window checks and 578 Setup checks, plus complete-package startup and companion tests. Native decoders, audio routing and clock settings are unchanged.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source, original licences and checksums are included.\n",
+        "assets": [
+          {
+            "id": 835782322,
+            "name": "FTflow-SV5BYP-r234-source.zip",
+            "size": 200316569,
+            "updated_at": "2026-12-05T07:53:41Z",
+            "digest": "sha256:598a9e1327c2849ddf4ab9834fccfe4a3027e76ec8cd34a7c0ae376128e469be"
+          },
+          {
+            "id": 835782777,
+            "name": "FTflow-SV5BYP-r234-Windows-x64-Setup.exe",
+            "size": 203412218,
+            "updated_at": "2026-12-05T07:53:48Z",
+            "digest": "sha256:cf5bbb84104fb327c991dbb7b6d0d7aafcb3c42d5a6813bb6f0b86dcba709acb"
+          },
+          {
+            "id": 835783129,
+            "name": "FTFlow-update.bin",
+            "size": 132491339,
+            "updated_at": "2026-12-05T07:53:54Z",
+            "digest": "sha256:fceef53855da485c496c6d72ac77c23132e6beeed24e4c8db741249c8bc94727"
+          },
+          {
+            "id": 835783286,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-05T07:53:55Z",
+            "digest": "sha256:dae07fc63ece580abec1b7c6a43adbf4d2f9347f0a3f8f68a0b72a79f674488f"
+          },
+          {
+            "id": 835783299,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-05T07:53:55Z",
+            "digest": "sha256:80f01f214066408a6be297a04c0290dbab92c87130eb8d854b3285966d1eafbc"
+          }
+        ]
+      },
+      {
+        "id": 470498934,
+        "tag": "r236",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "a75a750fc865cefaa773b42eca2d04b2f7c4848a",
+        "name": "FTflow r236 - Installation and update diagnostics",
+        "created_at": "2026-12-05T17:07:37Z",
+        "published_at": "2026-12-05T17:08:27Z",
+        "body": "FTFlow r236 \u2014 Installation and update diagnostics\n\nNew read-only installation checks are available from the end of Setup, Features > Installation and update checks, and a Start-menu shortcut. The diagnostic entry opens before radio/audio initialization. Network requests start only when Run checks is selected.\n\nChecks distinguish missing helpers, helper startup failures, timeouts, invalid responses, update-server access, clock authorization and internet time measurement. They do not download/install an update, correct the clock, request clock authorization, or add antivirus exclusions/firewall rules. Clock synchronization remains optional, defaults OFF, and existing saved preferences are preserved.\n\nThe installer explains Windows and optional PowerShell/.NET prerequisites. Windows 7 SP1, Windows 8/8.1, Windows 10 and Windows 11 are considered by these checks. Full legacy-Windows compatibility has not been certified; some bundled modes need newer Windows. WMF 5.1 is available for Windows 7 SP1 and Windows 8.1, not Windows 8.0. The optional clock helper was designed for Windows 10/11. Recognized Authenticode signing remains pending a publisher certificate; signed-update verification is a separate mechanism.\n\nIncludes the local r235 improvements: Now is above Queue with the existing adjustable divider, and repeat text/voice Alerts for the same callsign, band and mode are suppressed for a fixed ten minutes. Repeated receptions do not extend the interval. Clear and preference changes do not reset it.\n\nValidated with 2,144 software checks and 583 Setup checks, complete-package startup, diagnostic-entry and installer-page inspection, and companion checks. Tests used file/synthetic input and fake helpers; no physical-radio or real clock correction was used. Native decoders, QSO sequencing, models and clock correction algorithms are unchanged.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source, original licences and checksums are included.\n",
+        "assets": [
+          {
+            "id": 837503325,
+            "name": "FTflow-SV5BYP-r236-source.zip",
+            "size": 200326373,
+            "updated_at": "2026-12-05T17:08:14Z",
+            "digest": "sha256:43ed33e4a17c78be4e494db56b3717c931b0e4532893de9fe4fe25c15461efb4"
+          },
+          {
+            "id": 837503680,
+            "name": "FTflow-SV5BYP-r236-Windows-x64-Setup.exe",
+            "size": 203390592,
+            "updated_at": "2026-12-05T17:08:21Z",
+            "digest": "sha256:d5feb5a00532b5921a2c25288e34579ef29b9f8bef10b6ce8ba994e055e4c2f8"
+          },
+          {
+            "id": 837504231,
+            "name": "FTFlow-update.bin",
+            "size": 132512843,
+            "updated_at": "2026-12-05T17:08:24Z",
+            "digest": "sha256:aafbcc7dbbb1c31a22a8270916196fd9bad5b5b5205ea59142adafbe868f8842"
+          },
+          {
+            "id": 837504494,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-05T17:08:25Z",
+            "digest": "sha256:7371da24820b68f3f7088dd17ebd8b4c05afc240ca64eb538f2ac59d2d2c46d9"
+          },
+          {
+            "id": 837504529,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-05T17:08:26Z",
+            "digest": "sha256:7b573143ee194e042aa3dafc5089f7ab3eaa34e219f6b2d54cfc0a95caef7e0f"
+          }
+        ]
+      },
+      {
+        "id": 470940677,
+        "tag": "r239",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "c8809b0bcaffc48c9b92cf5302f042b8cf7a3983",
+        "name": "FTflow r239 - CW_GR calls database and WSPR",
+        "created_at": "2026-12-06T05:54:53Z",
+        "published_at": "2026-12-06T05:55:54Z",
+        "body": "FTFlow r239 \u2014 CW_GR calls database and WSPR\n\nCWTest is now CW_GR. CW offers two decoder choices: original DeepCW v2 (e04) and the independent CW_GR engine. The retired VE3NEA 1.5-second selection migrates to DeepCW v2. DeepCW v2 starts a new receive line after five seconds without CW activity; this display separator does not change its character decisions.\n\nCW_GR Calls contains a searchable reference database and recent decoder suggestions. Import ADIF adds unique callsigns from complete MODE=CW QSOs without changing the source log. Remove selected supports multiple rows; Remove all requires confirmation in the selected interface language. Cancel or closing that confirmation preserves the list. Personal additions, exclusions and the empty-list choice are saved across restarts and upgrades. A CWops roster supplement contains 3,471 unique callsigns, adding 77 to the previous database. Database matches remain hints, not proof of the sender; speculative repairs never become automatic-QSO evidence. The supplied original decoder core and its source attribution remain unchanged.\n\nThis public upgrade also includes WSPR from the local r237/r238 builds: original WSJT-X decoding/encoding in a separate workspace, band presets, waterfall, maps and optional WSPRnet reporting. Upload to WSPRnet defaults ON only when no saved preference exists; explicit OFF remains OFF. PTT starts one transmission in the next full UTC cycle and then returns to RX. Lock TX repeats according to the saved TX percentage; PTT always opens OFF. RX/TX history shows UTC and frequency, with blue RX and red TX markers. Progress is elapsed seconds /120 for RX and actual playback seconds /110.6 for TX. Standard callsigns are supported for TX; compound-call reception is supported. Wave-file replay is not uploaded.\n\nNew controls use delayed hover help. CW_GR database confirmations and action labels follow the selected application language. Validation includes 113 focused final-configuration/worker/state checks, earlier decoder regression checks, 677 Setup checks, complete-package startup, companion repair, JS8 and WSPR file/synthetic tests. No physical radio or real clock correction was used for validation. Optional clock synchronization still defaults OFF and preserves the user's choice. Legacy Windows compatibility has not been certified; some bundled modes need newer Windows. Trusted Authenticode signing remains pending a publisher certificate; signed-updater verification is separate.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source, original licences, attribution and checksums are included.\n",
+        "assets": [
+          {
+            "id": 839695351,
+            "name": "FTflow-SV5BYP-r239-source.zip",
+            "size": 201809746,
+            "updated_at": "2026-12-06T05:55:39Z",
+            "digest": "sha256:e94554c123738740ed345cac50cf937c87dfdf3d15cce06eb11c1799ec20fd75"
+          },
+          {
+            "id": 839695630,
+            "name": "FTflow-SV5BYP-r239-Windows-x64-Setup.exe",
+            "size": 202586603,
+            "updated_at": "2026-12-06T05:55:46Z",
+            "digest": "sha256:bc39a93610507d2119030ba4dfd51c736e21d38f03bb55fc0428ba3b225d586d"
+          },
+          {
+            "id": 839695926,
+            "name": "FTFlow-update.bin",
+            "size": 132816971,
+            "updated_at": "2026-12-06T05:55:52Z",
+            "digest": "sha256:33ee58e1f7822d05e75dba817b21d66cf2bb5d138624c8781de1cb06b5b4f9b7"
+          },
+          {
+            "id": 839696107,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-06T05:55:52Z",
+            "digest": "sha256:66e3901cbf353fa2212dec8f0d254d809bf4b204a7eee516c34c3ae714fcb9ba"
+          },
+          {
+            "id": 839696134,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-06T05:55:53Z",
+            "digest": "sha256:6cdefc18958edde407b32feba3f52049f6b96a90b49b235fd7b168077c453082"
+          }
+        ]
+      },
+      {
+        "id": 471018042,
+        "tag": "r240",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "9ff83878a684911147489ef46e4ca660c1412260",
+        "name": "FTflow r240 - message commands and same-band mode presets",
+        "created_at": "2026-12-06T08:24:58Z",
+        "published_at": "2026-12-06T08:26:02Z",
+        "body": "FTFlow r240 - Message commands and same-band mode presets\n\nSent/received contest exchanges accept letters and digits, retaining leading zeroes. Sent exchange persists across QSO clearing and reopening; saving a QSO no longer advances the entered value.\n\nNew message commands, case insensitive and never transmitted:\n- `<qso+>` increases a numeric Sent exchange once at its playback position.\n- `<qso->` decreases it, retaining leading zeroes; zero stays zero. Text/mixed exchanges stay unchanged.\n- `<erase>` aliases `<CL>`: clear preceding TX display text at this point, preserving what follows.\n- `<erase-rx>` clears the receive display while reception continues, including the original CW_GR clear operation.\nPreviewing, editing or saving a memory does not execute commands. Stop before a command leaves it unexecuted. Command-only messages act on explicit Send without keying the radio. Field substitutions are resolved when the message is loaded; serial commands change the stored exchange for subsequent messages.\n\nOpening CW, RTTY, JTTY, JS8 or WSPR selects that mode's existing preset in the current live radio band through the existing guarded CAT path. Unknown/unsupported bands leave the radio unchanged. Opening a workspace does not arm PTT. Memory editors now have only the Close X, without minimize/maximize/question-mark controls; default title-bar question marks are disabled throughout the application. Delayed hover help remains available.\n\nValidation: 169 focused command/UI checks, 680 Setup checks, complete-package startup, companion repair, JS8 and WSPR file/synthetic tests. Actual radio/audio/clock correction was not used for validation. Original decoder/model/worker/helper binaries and the 235 companion files are unchanged from r239. This release continues the full FTFlow line including WSPR and CW_GR personal database management. Optional clock synchronization still defaults OFF and preserves the user's choice. Legacy Windows compatibility has not been certified; some bundled modes need newer Windows. Trusted Authenticode signing remains pending a publisher certificate; signed-updater verification is separate.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source, original licences, attribution and checksums are included.\n",
+        "assets": [
+          {
+            "id": 840108861,
+            "name": "FTflow-SV5BYP-r240-source.zip",
+            "size": 201814605,
+            "updated_at": "2026-12-06T08:25:50Z",
+            "digest": "sha256:50ccc9032aa5f04f5392bcac4cf172c89f481c7f6b07833694ff3ed4bd36fbfc"
+          },
+          {
+            "id": 840109098,
+            "name": "FTflow-SV5BYP-r240-Windows-x64-Setup.exe",
+            "size": 202569202,
+            "updated_at": "2026-12-06T08:25:55Z",
+            "digest": "sha256:e3939c0277617bc86635ce9340711d4f9b0fb567517c95d681947f5801c8fedc"
+          },
+          {
+            "id": 840109289,
+            "name": "FTFlow-update.bin",
+            "size": 132749899,
+            "updated_at": "2026-12-06T08:25:59Z",
+            "digest": "sha256:3a0eb9637976f8cb0d5c4dae701b2435c403e2c8a7711779805c9e793649f644"
+          },
+          {
+            "id": 840109507,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-06T08:26:00Z",
+            "digest": "sha256:61317ff8b14f56dd28bee97ae78e3204581ecb225959483b20143f312fd1685c"
+          },
+          {
+            "id": 840109529,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-06T08:26:01Z",
+            "digest": "sha256:07f6db5f01714ec9c7e292b7305646c9ea16c0808e2a88a2d95e8b5b79c566b0"
+          }
+        ]
+      },
+      {
+        "id": 471194362,
+        "tag": "r241",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "f1233a426873767adead6defda9747d3e6924f83",
+        "name": "FTflow r241 - Normal Alerts and live CW speed",
+        "created_at": "2026-12-06T13:07:13Z",
+        "published_at": "2026-12-06T13:08:26Z",
+        "body": "FTFlow r241 - Normal Alerts and live CW speed\n\nNormal operation now offers Messages and Alerts tabs. The original Alerts engine continues working while either tab is displayed; selecting an alerted station stays in Normal and respects the existing normal double-click PTT preference. Automatic queue/filter behaviour is preserved in automatic modes. The selected Normal tab is saved.\n\nAlerts announce each callsign on its first three qualifying receptions in distinct RX periods, independently per band and mode. After the third announcement, subsequent announcements are limited to once every ten minutes. The initial three-announcement burst does not repeat after each interval. Both text and recorded voice follow the same session rule; Clear, voice/rule and view changes do not reset it.\n\nCW Manual WPM and the manual/detected TX source can be changed during transmission. Speed changes apply from the next uncommitted character, preserving the character already queued. Progress and playback commands follow the actual changing speed; future text remains editable and duration limits remain enforced.\n\nValidation: 211 focused software checks, 683 Setup checks, complete-package startup, companion repair, JS8 and WSPR file/synthetic tests. Actual radio/audio/clock correction was not used for validation. Original receiver decoder/model/worker/helper binaries and the 235 companion files are unchanged. This release continues the full FTFlow line including WSPR, CW_GR database management and r240 message commands. Optional clock synchronization still defaults OFF and preserves the user's choice. Legacy Windows compatibility has not been certified; some bundled modes need newer Windows. Trusted Authenticode signing remains pending a publisher certificate; signed-updater verification is separate.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source, original licences, attribution and checksums are included.\n",
+        "assets": [
+          {
+            "id": 840978273,
+            "name": "FTflow-SV5BYP-r241-source.zip",
+            "size": 201819084,
+            "updated_at": "2026-12-06T13:08:06Z",
+            "digest": "sha256:35c7c7155d2fa4aaf71add36ef97c5c9ce89e750c61def4f5a281f424558d4c6"
+          },
+          {
+            "id": 840978679,
+            "name": "FTflow-SV5BYP-r241-Windows-x64-Setup.exe",
+            "size": 202579101,
+            "updated_at": "2026-12-06T13:08:18Z",
+            "digest": "sha256:574cfe2a93b3b4db72c5e577398179f01fd4cc3795140bec4e5b555f5b26e062"
+          },
+          {
+            "id": 840979337,
+            "name": "FTFlow-update.bin",
+            "size": 132763211,
+            "updated_at": "2026-12-06T13:08:23Z",
+            "digest": "sha256:76e26920ba108948328850ca2b37b364344fae1c118ca732bdefd92037cee498"
+          },
+          {
+            "id": 840979586,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-06T13:08:24Z",
+            "digest": "sha256:5faf64351f937dab1c816d2c84a41e24f58ce2719276805ea4e764b004d44399"
+          },
+          {
+            "id": 840979630,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-06T13:08:25Z",
+            "digest": "sha256:156db128d7a7ce3531f37ddc2a9e30bf2841830144d699784ec2aae52e50b367"
+          }
+        ]
+      },
+      {
+        "id": 472824416,
+        "tag": "r247",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "15a8865e869e8211018757d899ccb0693ba32dc3",
+        "name": "FTflow r247 - PSK31/PSK63 and message controls",
+        "created_at": "2026-12-07T20:06:47Z",
+        "published_at": "2026-12-07T20:07:52Z",
+        "body": "FTFlow r247 - PSK31/PSK63 and message controls\n\nAdds one shared PSK31/PSK63 window with an adapted fldigi BPSK core, shared QSO details and F-message editor. PSK31 is the initial selection; PSK63 is available in the same window. Case, literal line breaks and initial spaces are retained. RTTY/PSK manual transmission can remain on idle until Stop or <stop>.\n\nF messages support insertion at the TX cursor, including while transmitting, or append when the TX editor is not focused. Commands execute at their playback positions and are hidden from the operating TX display. The canonical TX-clear command is <erase-tx>; legacy <erase> and <CL> remain compatible. The F editor retains Send immediately, Autostop, Start on new line and Erase TX window. The redundant Enabled control was removed; nonempty saved memories remain available. Common My/His fields, empty exchange placeholders, IOTA/POTA/Remarks, appended remarks and PSK Age-to-Remarks are included.\n\nPSK AFC correction and tracking were improved and tested with signed frequency offsets and long synthetic QSOs. Optional <rsid> at the beginning of a PSK transmission identifies PSK31 or PSK63. Received supported RSIDs appear as clickable notices; clicking selects RX mode/frequency manually, without automatic transmission. CW/PSK waterfall Time span is 0.50 to 4.00 seconds, default 3.00 seconds, with saved user choices.\n\nAdded modes receive automatically on opening and after transmission; the redundant Monitor checkbox is removed. CW is manual/normal only, without automatic QSO. RTTY automation is retained. Shared TX Level follows the existing FT8 per-band setting. Includes saved WSPR map position/zoom, Now / Queue caption, Help release notes and installation/update checks, and the one-time PSK announcement after Setup/upgrade while preserving the caricature OFF preference.\n\nIncludes the full r241 line: Normal Messages/Alerts, first-three then ten-minute alert suppression, live CW WPM, maps, FT8/FT4/FT2, RTTY, CW, JTTY, manual JS8 and WSPR. Existing profiles, memories and logs are retained. Optional clock synchronization remains OFF by default.\n\nValidation: 2,490 software checks, 707 Setup checks, 15 reviewed native UI images, full-package startup, companion repair, JS8 and WSPR file/synthetic checks. Signed legacy-updater migration is checked separately. No physical radio/audio/clock correction was used. Actual Windows legacy-OS matrix testing and trusted Authenticode signing remain pending; some bundled modes need newer Windows. Decoder/model/worker/helper provenance and original GPL licences/source are included; no decoding-superiority claim is made.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding source and checksums are included.\n",
+        "assets": [
+          {
+            "id": 847172603,
+            "name": "FTflow-SV5BYP-r247-source.zip",
+            "size": 202005243,
+            "updated_at": "2026-12-07T20:07:34Z",
+            "digest": "sha256:a9395150aeb856fe50e95aef7b7f80e6fb05b761c2394310da43bec8d66b531f"
+          },
+          {
+            "id": 847173121,
+            "name": "FTflow-SV5BYP-r247-Windows-x64-Setup.exe",
+            "size": 202701796,
+            "updated_at": "2026-12-07T20:07:44Z",
+            "digest": "sha256:0bf05a1437f3d88c0a2680cb867ac3344aca3258450570e4b7455fe11a84a2e3"
+          },
+          {
+            "id": 847173950,
+            "name": "FTFlow-update.bin",
+            "size": 133000779,
+            "updated_at": "2026-12-07T20:07:49Z",
+            "digest": "sha256:7089badf201d94119c02a84f96baa15f59e373a410d056446ed3c9fbbfcdb5f5"
+          },
+          {
+            "id": 847174225,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-07T20:07:50Z",
+            "digest": "sha256:71697badd92562b1c10355b969cb6ddea22d66e0d42a0abd760d28f46c774933"
+          },
+          {
+            "id": 847174264,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-07T20:07:51Z",
+            "digest": "sha256:f3ce46291ef7430ae4c8e6624d564bc522a37b5f3a118b4acfb85202e39b5c92"
+          }
+        ]
+      },
+      {
+        "id": 472980520,
+        "tag": "r249",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "34d38d9718d54d7eef40e21f2ee39e19668da1ad",
+        "name": "FTflow r249 - Combined waterfall and palettes",
+        "created_at": "2026-12-07T22:36:29Z",
+        "published_at": "2026-12-07T22:37:27Z",
+        "body": "FTFlow r249 - Combined waterfall and palettes\n\nThe new combined spectrum/waterfall is now the only view in CW, RTTY, PSK31/PSK63, JTTY, JS8 and WSPR. Rainbow is the default, with five additional palettes: Midnight, Fire, Phosphor, Aurora and Mono. The palette is shared across these windows and saved; existing history changes colour immediately. Optional smoothing is saved per mode, initially OFF for CW and ON for other modes.\n\nRX/TX label boxes were removed from the added-mode plots. Red and green frequency markers, including outer lines, are thicker with dark outlines for visibility against bright signals. The frequency scale includes 100 Hz ticks and faint 500 Hz guides. FT8/FT4/FT2 waterfall presentation is unchanged. Existing decoder, audio, AFC and radio-control paths are retained.\n\nIncludes all r247 features: PSK31/PSK63 in one window, shared QSO details and F-message editor, live message editing, optional PSK RSID, maps, filters, alerts, FT8/FT4/FT2, CW, RTTY, JTTY, manual JS8 and WSPR. CW remains manual/normal only. Settings, memories and logs are retained. Optional clock synchronization remains OFF by default.\n\nValidation: 2,785 software checks, 719 Setup checks, 24 reviewed native UI images, full-package startup, companion repair, JS8 and WSPR file/synthetic checks. Legacy signed-updater migration is verified separately. No physical radio/audio/clock correction was used. Actual legacy Windows testing and trusted Authenticode signing remain pending; some bundled modes need newer Windows. Source, GPL licences and modified-code provenance are included.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder; settings and logs are retained. Existing signed-updater users can check for updates. Corresponding full source and checksums are included.\n",
+        "assets": [
+          {
+            "id": 847673819,
+            "name": "FTflow-SV5BYP-r249-source.zip",
+            "size": 202102601,
+            "updated_at": "2026-12-07T22:37:12Z",
+            "digest": "sha256:c507910e6cd83a05f6c95b26cd5560d91058a43c5eb1bf7d1000d8151bea1418"
+          },
+          {
+            "id": 847674124,
+            "name": "FTflow-SV5BYP-r249-Windows-x64-Setup.exe",
+            "size": 202757033,
+            "updated_at": "2026-12-07T22:37:20Z",
+            "digest": "sha256:c0a5c855a3581c0f3c5d8ce628bfa46e96cc6f735e118513ff07734e34e3f7f9"
+          },
+          {
+            "id": 847674479,
+            "name": "FTFlow-update.bin",
+            "size": 133243979,
+            "updated_at": "2026-12-07T22:37:24Z",
+            "digest": "sha256:69ddd09c093e79e3324df3b051c94defbfbb56ebc50602eb3423641fe8e5a4c6"
+          },
+          {
+            "id": 847674672,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-07T22:37:25Z",
+            "digest": "sha256:b2344ce04ca6084057985a5ec5b3ebfa3a320cf1946a60f1455f9ba3a6b5145d"
+          },
+          {
+            "id": 847674702,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-07T22:37:26Z",
+            "digest": "sha256:90a118f1c3a58c80f1037c4825f166af5d267100f6446ba0373919f7673480b2"
+          }
+        ]
+      },
+      {
+        "id": 474064755,
+        "tag": "r256",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "fbdd2837cb3f39a748ddac67affa1a5c8a12a5a8",
+        "name": "FTflow r256 - Three-column tags, Olivia and FT spectrum",
+        "created_at": "2026-12-08T17:08:13Z",
+        "published_at": "2026-12-08T17:09:23Z",
+        "body": "FTFlow r256 - Three-column message tags, Olivia/Contestia and FT spectrum\n\nThis release includes the reviewed improvements since public r249:\n\n- Olivia / Contestia in one window, with selectable tones/bandwidth, native fldigi decoding and standard RSID transmission for the supported variants.\n- FT8/FT4/FT2 spectrum above both 2D and 3D waterfalls, with saved adjustable height. Frequency numbers remain on the waterfall only.\n- Compact shared upper controls: Modes and Band together, secondary controls in the middle and palette at the right. Direct switching between the added modes.\n- F-message editor with existing My / His / General tags in three adjacent columns. No new tags were added. CW and PSK31/PSK63 video-based message examples use dynamic station fields and retain the four per-memory options. Existing profiles are preserved; select CW r256 or PSK r256 under Message profile to use the new examples. Equipment, weather, age and licence lines are editable examples.\n- F-memory definitions remain editable during transmission. Sent text also appears in RX in yellow strikethrough, without being fed back into the decoder.\n- Saved draggable receive/map divider and localized Reset Window Layout across modes.\n- FT2 Auto Call/CQ-Call eligibility and fractional slot timing repairs; improved fldigi-style PSK acquisition/AFC. Corrected FT4 40m preset to 7.0475 MHz and JS8 160m to 1.8420 MHz.\n\nIncludes FT8/FT4/FT2, CW, RTTY, JTTY, PSK31/PSK63, Olivia/Contestia, manual JS8 and WSPR, maps, filters and voice alerts. CW remains manual/normal. Settings, personal message banks, radio preferences and logs are retained. Optional clock synchronization remains OFF by default.\n\nValidation: 2,037 fresh software checks, 760 Setup checks, 19 reviewed UI images, full-package startup, companion repair and JS8/WSPR file tests. Legacy signed-updater migration is verified separately. Testing used private windows and file/synthetic input; no physical radio/audio/clock correction was used. Actual legacy Windows testing and trusted Authenticode signing remain pending; some bundled modes need newer Windows. Source, GPL licences and original provenance are included.\n\nDownload Windows-x64-Setup.exe for normal installation. Close FTFlow and install into its existing folder. Existing signed-updater users can check for updates. Corresponding full source and checksums are included.\n",
+        "assets": [
+          {
+            "id": 851432611,
+            "name": "FTflow-SV5BYP-r256-source.zip",
+            "size": 202433285,
+            "updated_at": "2026-12-08T17:09:06Z",
+            "digest": "sha256:bb78635a1ec7c36e1572747a1150595854df4b9998cc3db6d101a7e8ebf19b27"
+          },
+          {
+            "id": 851433056,
+            "name": "FTflow-SV5BYP-r256-Windows-x64-Setup.exe",
+            "size": 202882089,
+            "updated_at": "2026-12-08T17:09:14Z",
+            "digest": "sha256:c50f32cae6633db6c6e04675357d74234d0da10b8ce174f3236aa35fc213e355"
+          },
+          {
+            "id": 851433639,
+            "name": "FTFlow-update.bin",
+            "size": 133498443,
+            "updated_at": "2026-12-08T17:09:20Z",
+            "digest": "sha256:81e5afa0f37e5d6767689edd6128fdbb3517a844d81d2f65055dbe2f2d785f9f"
+          },
+          {
+            "id": 851434050,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-08T17:09:21Z",
+            "digest": "sha256:2fd14943efdcf8d0258b0289c9949004b4c7b9bf17cc7f3959002e4956019b5d"
+          },
+          {
+            "id": 851434105,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-08T17:09:22Z",
+            "digest": "sha256:09a17b80631a9bd5514d76790275f3e7a1fca6d92306204ed2b74164e511ba03"
+          }
+        ]
+      },
+      {
+        "id": 474866042,
+        "tag": "r258",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "75efac966b9c4229a8ac85ad4da37f431155dcff",
+        "name": "FTflow r258 - compact RX/TX panes, 3D waterfall and Alerts",
+        "created_at": "2026-12-09T08:18:29Z",
+        "published_at": "2026-12-09T08:19:11Z",
+        "body": "FTFlow r258 \u2014 compact RX/TX panes, 3D waterfall and Alerts\n\n- Fixed oversized blank bands above Receive and Transmit. Text panes now use the available height; captions stay compact and added-mode draggable dividers are 4 pixels wide. Checked from 720\u00d7480 through 1918\u00d71040 across all added modes.\n- Improved 3D Surface lighting, softer noise floor and depth fading. Classic rendering is unchanged.\n- Stronger, colourful FT Spectrum peaks above 2D/3D waterfalls, with smooth display expansion.\n- Clear one-decimal TX/RX audio offsets in a common control group.\n- Fixed Send/Stop TX and F-key area in CW, RTTY, PSK31/63 and Olivia/Contestia; compact, hideable QSO details and complete RTTY automation status.\n- Clean window titles and localized release notes/help.\n- Alerts on qualifying sightings 1, 3 and 5, then once per ten minutes per callsign/band/mode.\n\nWindows x64 Setup, corresponding complete source and signed automatic update included. Settings, logs and personal memories are retained. The installer does not search for or move portable folders.\n\nValidation: 1,800 fresh software checks, 762 Setup checks, full ZIP extraction, private startup/repair, JS8 and WSPR checks. Synthetic/file and fake-I/O tests; physical-radio interoperability and the complete legacy-Windows OS matrix were not tested. Decoder/model/helper/updater/clock paths are preserved. Tested and accepted by the operator before publication.\n",
+        "assets": [
+          {
+            "id": 854427693,
+            "name": "FTflow-SV5BYP-r258-source.zip",
+            "size": 202521335,
+            "updated_at": "2026-12-09T08:18:57Z",
+            "digest": "sha256:9cdb1b5e11280c92d17dca0098af73584af3a857ec54d11f379af4abd6612c9c"
+          },
+          {
+            "id": 854428037,
+            "name": "FTflow-SV5BYP-r258-Windows-x64-Setup.exe",
+            "size": 202906604,
+            "updated_at": "2026-12-09T08:19:04Z",
+            "digest": "sha256:90fa4c778a871daf3b3bd76379f77b034c93c6c0592cde5c3ff8539e65386914"
+          },
+          {
+            "id": 854428382,
+            "name": "FTFlow-update.bin",
+            "size": 133526603,
+            "updated_at": "2026-12-09T08:19:08Z",
+            "digest": "sha256:c0a40bac757a833bd689f453280397d923ac4f527f053305c79921845c6af966"
+          },
+          {
+            "id": 854428635,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-09T08:19:09Z",
+            "digest": "sha256:968b372b5c29297691a81cd18063452d121316775c44c26c471360512e118962"
+          },
+          {
+            "id": 854428663,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-09T08:19:10Z",
+            "digest": "sha256:81e832b8e059ff270a055be059c121563da499067a7ac5e3cc67415dc6d4b2ef"
+          }
+        ]
+      },
+      {
+        "id": 475929107,
+        "tag": "r264",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "54d8dc4508472e5f3cc8d9c3dfd92c0739d68093",
+        "name": "FTflow r264 - RX follow fixes and compact waterfall controls",
+        "created_at": "2026-12-09T22:51:24Z",
+        "published_at": "2026-12-09T22:52:21Z",
+        "body": "FTFlow r264 \u2014 RX follow fixes and compact waterfall controls\n\nInstall the Windows x64 Setup for the complete r264 feature set. Close FTFlow and install into its existing folder; personal settings, message memories and logs are retained.\n\n- Fixed receive auto-scrolling across CW (DeepCW v2 and CW_GR), RTTY, PSK31/63, Olivia/Contestia, JTTY, JS8, WSPR, PACTOR-I RX and the main FT receive lists. The newest complete line stays visible; deliberate history review remains paused and RX Enter resumes following without transmitting. Completed QSO-field word assignments no longer leave reception held by a stale selection.\n- The FT spectrum S control is now a short horizontal slider in the existing header. Original right-edge B/C controls stay vertically stacked, adapting height at constant width. Resize edges remain draggable without a visible grip or added layout gap.\n- Includes direct manual station selection and priority calling improvements, station-attributed signed dB reports in JTTY/JS8, F1\u2013F12 followed by Shift+F1\u2013F4 for their 16 memories, direct receive-table word assignment and adjustable QSO details.\n- Adds experimental PACTOR-I receive-only decoding, with validated packets and WAV/live input. No PACTOR transmission or ARQ connection.\n- Includes the personalized new-mode announcement and all previous r258 features.\n\nUpgrade note: the signed automatic update updates the program and restores the existing embedded companion set. The new external PACTOR-I decoder is supplied by Setup, not by the legacy two-file automatic-update format. Use Setup to obtain PACTOR-I RX. Its bundled Python 3.13 runtime does not support Windows 7; use Windows 10/11 for this experimental mode. No new claim of complete legacy-Windows compatibility is made.\n\nValidation: 1,037 fresh software checks, 996 Setup checks, 18 actual FT layout screenshots, full ZIP extraction, private startup/repair, JS8/WSPR and PACTOR file/synthetic tests. Physical radio/audio/CAT/PTT and the complete OS matrix were not tested. Decoder cores, radio handling, clock helper and updater binaries are unchanged. Tested and accepted locally before publication.\n\nWindows x64 Setup, corresponding complete source, signed program update and SHA-256 checksums are included. Original licences and attribution are retained.\n",
+        "assets": [
+          {
+            "id": 857621700,
+            "name": "FTflow-SV5BYP-r264-source.zip",
+            "size": 269998092,
+            "updated_at": "2026-12-09T22:52:03Z",
+            "digest": "sha256:8ebd3c0e73a7cc2ad3a49b2341c9021f328da41046e1fcb7cc26d2050392ff3e"
+          },
+          {
+            "id": 857622413,
+            "name": "FTflow-SV5BYP-r264-Windows-x64-Setup.exe",
+            "size": 252189287,
+            "updated_at": "2026-12-09T22:52:12Z",
+            "digest": "sha256:48d56dacb23e41970845c67c55128e7237b31ef3640490a842e8748d9a94fc61"
+          },
+          {
+            "id": 857622898,
+            "name": "FTFlow-update.bin",
+            "size": 133738059,
+            "updated_at": "2026-12-09T22:52:18Z",
+            "digest": "sha256:62afc444ef86b0a3fdd61e24efbbda4e66174b5ca9664b4b7758eb4552d65bbc"
+          },
+          {
+            "id": 857623188,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-09T22:52:19Z",
+            "digest": "sha256:ff66b6258ae6eefac648f807977306f093ae7ad5c160cc32711013ce3d20a9dd"
+          },
+          {
+            "id": 857623227,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-09T22:52:20Z",
+            "digest": "sha256:a9108e06b4c35452af3d92e3267ebd7a5afd5bf5781baeb85c0b809f6cf7251f"
+          }
+        ]
+      },
+      {
+        "id": 477924894,
+        "tag": "r272",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "de641eb56816eaed1930e0720fe617d4d025f80f",
+        "name": "FTflow r272 - CW Scope and clearer receive text",
+        "created_at": "2026-12-11T09:04:41Z",
+        "published_at": "2026-12-11T09:05:48Z",
+        "body": "FTFlow r272 \u2014 CW Scope and clearer receive text\n\nInstall the Windows x64 Setup for the complete feature set. Close FTFlow and install into its existing folder; personal settings, message memories and logs are retained.\n\n- DeepCW v2 is the standard CW decoder.\n- New optional CW Scope displays the selected tone envelope with a time scale following WPM. It is an independent visual aid and does not change decoder signal processing.\n- CW receive backgrounds identify callsigns, reports and common Morse keywords with DeepCW v2.\n- RTTY and PSK31/63 include relative confidence colouring and tuning/phase indicators, with clearer compact QSO fields.\n- Updated personalized welcome: `Good news, <callsign>! / New CW Scope / & clearer RX text!` It appears once while idle after upgrading; subsequent appearances keep the existing schedule.\n- Retains the receive-following and compact waterfall controls of r264, and existing maps, message memories and personal settings.\n\nUpgrade note: the signed automatic update updates the program and restores the existing embedded companion set. The external PACTOR-I decoder is supplied by Setup, not by the legacy two-file automatic-update format. Use Setup to obtain PACTOR-I RX. Its bundled Python 3.13 runtime does not support Windows 7; use Windows 10/11 for this experimental mode. The full operating-system matrix has not been tested.\n\nValidation: 658 fresh software checks and 1100 private Setup checks; corresponding full ZIP/startup/repair and JS8/WSPR/PACTOR checks. Physical radio/audio/CAT/PTT were not used. Original decoder cores, waterfall geometry, radio handling, clock helper and updater binaries are retained.\n\nWindows x64 Setup, corresponding complete source, signed program update and SHA-256 checksums are included. Original licences and attribution are retained.\n",
+        "assets": [
+          {
+            "id": 864575872,
+            "name": "FTflow-SV5BYP-r272-source.zip",
+            "size": 270052591,
+            "updated_at": "2026-12-11T09:05:29Z",
+            "digest": "sha256:865ccc79c723624b27c0a82265673d509994a4beddcb17f122b5aa0102e54f56"
+          },
+          {
+            "id": 864576388,
+            "name": "FTflow-SV5BYP-r272-Windows-x64-Setup.exe",
+            "size": 252260450,
+            "updated_at": "2026-12-11T09:05:38Z",
+            "digest": "sha256:49b3ca632b07957330f0853b00b2d4a4ec906c9c91d0a699942e3b9d13dfc68b"
+          },
+          {
+            "id": 864576877,
+            "name": "FTFlow-update.bin",
+            "size": 133891147,
+            "updated_at": "2026-12-11T09:05:45Z",
+            "digest": "sha256:0a96f286fcff5e1069cd8c56d5b1efe61b8c03f418998dd7e6a7787fda90896f"
+          },
+          {
+            "id": 864577430,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-11T09:05:46Z",
+            "digest": "sha256:ffd956c850a593556f058bfa511b292d3120d4fb2abe60b1be8fd892d688d7cd"
+          },
+          {
+            "id": 864577493,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-11T09:05:47Z",
+            "digest": "sha256:d959a5814990d13734d015f1332e0ac04ae6212ff4bee30944a1e7d563722dda"
+          }
+        ]
+      },
+      {
+        "id": 478991967,
+        "tag": "r276",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "718534397c9c0b2cc47b927ecb632e8ecbed94ad",
+        "name": "FTflow r276 - CW Scope and clearer receive text",
+        "created_at": "2026-12-11T23:44:29Z",
+        "published_at": "2026-12-11T23:45:33Z",
+        "body": "FTFlow r276 \u2014 more PSK modes, readable text and Autostop\n\nClose FTFlow and install the Windows x64 Setup into its existing folder. Saved settings, message memories, profiles and logs are retained.\n\n- One PSK window now offers BPSK31/63/125/250/500/1000 and QPSK31/63/125/250/500. PSKR, 8PSK and multicarrier variants are not included.\n- New Autostop button beside Stop TX completes queued PSK text, including additions made before the queue ends, and returns to receive. Ordinary Send and immediate Stop remain available.\n- Uncertain RTTY/PSK characters and provisional CW text remain readable, with dotted/italic styling where appropriate.\n- Message tags insert local/UTC date and time, SNR and idle IMD. Signal estimates are available only for valid recent selected BPSK31 signals; unavailable values stay blank.\n- Neutral factory PSK messages use operator tags. Existing saved texts and options are never replaced, even if they match old defaults. Use Default message explicitly to adopt a new template.\n- DeepCW v2 remains the standard CW decoder. CW_GR and its existing access rules remain. The experimental third decoder, its source and model are excluded from this release.\n- Welcome announcement: Good news, <callsign>! / New PSK modes! Existing animation preferences and timing are retained.\n\nUpgrade note: the signed automatic update updates the program and restores the existing embedded companion set. The external PACTOR-I decoder is supplied by Setup, not by the legacy two-file automatic-update format. Its bundled Python 3.13 runtime does not support Windows 7; use Windows 10/11 for this experimental mode. The full operating-system matrix has not been tested. Setup also removes obsolete third-decoder companion files from earlier local evaluations.\n\nValidation: 1000 software checks and 1113 disposable Setup checks; full ZIP/startup/repair and packaged JS8/WSPR/PACTOR checks. No physical radio/audio/CAT/PTT tests were performed. Existing two CW decoder cores, radio handling, audio settings, clock helper and updater are retained.\n\nIncludes Windows x64 Setup, matching complete source, signed program update and SHA-256 checksums. Original licences and attribution are retained.\n",
+        "assets": [
+          {
+            "id": 867778666,
+            "name": "FTflow-SV5BYP-r276-source.zip",
+            "size": 270107213,
+            "updated_at": "2026-12-11T23:45:15Z",
+            "digest": "sha256:c99f9876d8236b184046cc748e5e3f7ca34be18eb15ef8c8d4b266e136082125"
+          },
+          {
+            "id": 867779248,
+            "name": "FTflow-SV5BYP-r276-Windows-x64-Setup.exe",
+            "size": 252242117,
+            "updated_at": "2026-12-11T23:45:24Z",
+            "digest": "sha256:a3af157177f35319fbeb84c5deab22d8feb34e95a11f6b07bcdaa5510928d0c7"
+          },
+          {
+            "id": 867779699,
+            "name": "FTFlow-update.bin",
+            "size": 133932619,
+            "updated_at": "2026-12-11T23:45:30Z",
+            "digest": "sha256:ddf16c7245628952eef8061372ab199ea8c312d27869b8abaa17d33e124ff16e"
+          },
+          {
+            "id": 867779999,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-11T23:45:31Z",
+            "digest": "sha256:0840890d4fc0872bef067e4997c60db987e2895ae0b4ad7a1ff3f086086a885c"
+          },
+          {
+            "id": 867780029,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-11T23:45:32Z",
+            "digest": "sha256:0f46220c8033c7315cffca4cbe158df94bec9a9d807faf5a871935260121904b"
+          }
+        ]
+      },
+      {
+        "id": 481176925,
+        "tag": "r281",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "af4a122fff799905c96504bc815c8298d33dac0a",
+        "name": "FTflow r281 - Seasonal greetings and reception fixes",
+        "created_at": "2026-12-14T06:05:15Z",
+        "published_at": "2026-12-14T06:06:17Z",
+        "body": "FTFlow r281 \u2014 seasonal greetings and reception fixes\n\nClose FTFlow and install the Windows x64 Setup into its existing folder. Saved settings, personal message memories, profiles and logs are retained.\n\n- Removed the initial new-mode announcement. Ordinary caricatures first appear after about five minutes while idle. Existing two-hour/manual PTT OFF recurrence and visibility guards remain; OFF/ON restarts the five-minute timer.\n- Santa appears from 21 December through 5 January inclusive: Christmas greetings in December and New Year greetings on 1\u20135 January. The radio amateur and DX greeting appear on other dates.\n- RTTY AFC waits for credible signals and holds its position on noise or signal loss. Exchange recognition and reply handling have been refined.\n- FT8/FT4/FT2 Auto Call can change transmit sequence when both Now and Queue are completely empty; active contacts remain protected.\n- The second CW decoder is available as GR_SV1AZL without an activation code. DeepCW v2 remains the default; existing decoder cores are retained.\n- Existing classical BPSK/QPSK modes, readable text, PSK Autostop, message fields, maps, alerts and saved layouts are retained.\n\nUpgrade note: the signed automatic update updates the program and restores existing embedded companions. The external PACTOR-I runtime is supplied by Setup, not by the legacy two-file automatic-update format. Its bundled Python 3.13 runtime does not support Windows 7; use Windows 10/11 for this experimental receive-only mode. The full operating-system matrix has not been tested.\n\nValidation: 6890 software checks and 1117 disposable Setup checks; matching ZIP, private startup/repair and packaged JS8/WSPR/PACTOR checks. No physical radio/audio/CAT/PTT tests were performed. Original licences and source attribution are retained.\n\nIncludes Windows x64 Setup, matching complete source, signed program update and SHA-256 checksums.\n",
+        "assets": [
+          {
+            "id": 878117297,
+            "name": "FTflow-SV5BYP-r281-source.zip",
+            "size": 270121521,
+            "updated_at": "2026-12-14T06:05:58Z",
+            "digest": "sha256:891c9d0fdef119b5feefaccf043ef1ce7ddaf52135e3dc201fa06e4d4af3f2eb"
+          },
+          {
+            "id": 878117706,
+            "name": "FTflow-SV5BYP-r281-Windows-x64-Setup.exe",
+            "size": 252290002,
+            "updated_at": "2026-12-14T06:06:09Z",
+            "digest": "sha256:afe2b62ff7b2ef96c41a9dd98286e5b234d73737c9794c52ab1f540b593c922d"
+          },
+          {
+            "id": 878118275,
+            "name": "FTFlow-update.bin",
+            "size": 133989963,
+            "updated_at": "2026-12-14T06:06:14Z",
+            "digest": "sha256:a06b65f954a392463cf7dfa43006aa1494699b7db704ca864291369401eec91d"
+          },
+          {
+            "id": 878118546,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-14T06:06:15Z",
+            "digest": "sha256:29abe80f5dffb283df8f78ca081885295b9dd8c10df56d3525f0846f95ea2575"
+          },
+          {
+            "id": 878118595,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-14T06:06:16Z",
+            "digest": "sha256:c286b50108b3b08bb54a446d95b44aa458a2c9521f8dfdad6f4a3f42fd7477b3"
+          }
+        ]
+      },
+      {
+        "id": 487126532,
+        "tag": "r284",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "6bbeb8e4b04c81dc0042eafc8877d6e996a34d6e",
+        "name": "FTflow r284 - Map indicators and PSK Reporter defaults",
+        "created_at": "2026-12-17T22:38:41Z",
+        "published_at": "2026-12-17T22:39:34Z",
+        "body": "FTFlow r284 \u2014 Map indicators and PSK Reporter defaults\n\n- PSK Reporter Spotting is enabled by default when no preference has been saved. Existing explicit ON/OFF choices are retained. Set your callsign and locator and receive valid stations to send reception reports.\n- After the first addressed reply, active FT8/FT4/FT2 QSO paths repeat inward throughout reception; transmission remains outward. Completed or removed QSO paths disappear immediately. New callers leave no stale static lines.\n- Existing personal settings, message memories, radio operation and seasonal greetings are retained.\n\nDownload the Windows x64 Setup for the complete package. Corresponding source, SHA-256 checksums and the signed automatic program update are included.\n\nPACTOR-I is receive-only and its external runtime is supplied by Setup, not by the legacy two-file automatic program update. That runtime does not support Windows 7. The full operating-system matrix has not been tested. Existing signed-update users retain their settings and logs; install Setup if the PACTOR companion is missing.\n",
+        "assets": [
+          {
+            "id": 898184891,
+            "name": "FTflow-SV5BYP-r284-source.zip",
+            "size": 270127653,
+            "updated_at": "2026-12-17T22:39:16Z",
+            "digest": "sha256:07693e076d99663a3b4920343a5de35725f700d61514bf1765f6efe095a68539"
+          },
+          {
+            "id": 898185472,
+            "name": "FTflow-SV5BYP-r284-Windows-x64-Setup.exe",
+            "size": 252290108,
+            "updated_at": "2026-12-17T22:39:26Z",
+            "digest": "sha256:7d953147dca97d3736ad52178bf79d8683339c4c09efb10720f76e35aafbb6e3"
+          },
+          {
+            "id": 898186104,
+            "name": "FTFlow-update.bin",
+            "size": 133988939,
+            "updated_at": "2026-12-17T22:39:31Z",
+            "digest": "sha256:6a950c90df87910473840e6d40b582fc173ef801ede8c7f68e2fb4772dfb7b02"
+          },
+          {
+            "id": 898186435,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-17T22:39:32Z",
+            "digest": "sha256:c96c07df454acab2b3f8044ba89bee5a05bb828c15e17c1915496f57cff5c824"
+          },
+          {
+            "id": 898186488,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-17T22:39:33Z",
+            "digest": "sha256:ba380b1d04cdb7db968c8b32ffdf99dcf133944a7e3343bfc3cab8f56941afbb"
+          }
+        ]
+      },
+      {
+        "id": 488450988,
+        "tag": "r285",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "aadea72a93fd858753f716c8f9939720fcbcd0a2",
+        "name": "FTflow r285 - Auto Call station exclusions",
+        "created_at": "2026-12-18T20:41:09Z",
+        "published_at": "2026-12-18T20:42:11Z",
+        "body": "FTFlow r285 \u2014 Auto Call station exclusions\n\n- New independent Auto Call exclusions for DXCC entities and individual callsigns. Open Filter2 \u2192 Auto Call exclusions\u2026, select countries or enter callsigns, and press OK. No exclusions are enabled by default.\n- Excluded stations cannot enter Auto Call through priorities, directed replies or manual selection. Entries are checked before admission and transmission; excluded active/queued stations are removed before the next transmission. Stop transmission before editing the list.\n- A base callsign exclusion also covers its portable forms. A full portable entry matches that exact call. Country identification uses the installed CTY database.\n- Exclusion lists persist across restarts. Normal and Auto CQ behavior, personal settings, message memories, radio operation and previous map/PSK Reporter improvements are retained.\n\nDownload the Windows x64 Setup for the complete package. Corresponding source, SHA-256 checksums and the signed automatic program update are included.\n\nPACTOR-I is receive-only and its external runtime is supplied by Setup, not by the legacy two-file automatic program update. That runtime does not support Windows 7. The full operating-system matrix has not been tested. Existing signed-update users retain their settings and logs; install Setup if the PACTOR companion is missing.\n",
+        "assets": [
+          {
+            "id": 902925510,
+            "name": "FTflow-SV5BYP-r285-source.zip",
+            "size": 270132546,
+            "updated_at": "2026-12-18T20:41:55Z",
+            "digest": "sha256:05055730f38ff8e3a61889679e571fc2b1307fa4a1ad6518c49ac9305d409758"
+          },
+          {
+            "id": 902926184,
+            "name": "FTflow-SV5BYP-r285-Windows-x64-Setup.exe",
+            "size": 252283929,
+            "updated_at": "2026-12-18T20:42:03Z",
+            "digest": "sha256:b9a9c87e4c0702862a96aa0775fb612479e7c22a9693483db290fc8381fabe0d"
+          },
+          {
+            "id": 902926653,
+            "name": "FTFlow-update.bin",
+            "size": 134004811,
+            "updated_at": "2026-12-18T20:42:08Z",
+            "digest": "sha256:3aaeec088b84441e8c6633c3e6e0a6f6505551bf32d5e0b31f4136ce8dd830ee"
+          },
+          {
+            "id": 902926960,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-18T20:42:10Z",
+            "digest": "sha256:189f13b6671063b0b43521b85223352a364ee78b4505cdc5c2cece3dccbeb6f4"
+          },
+          {
+            "id": 902926991,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-18T20:42:10Z",
+            "digest": "sha256:0b2bbad56a5e530ff47374a2d8a0335e1f15546a2b521ef876c75995afe92849"
+          }
+        ]
+      },
+      {
+        "id": 488528646,
+        "tag": "r286",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "8423dbe64b41ad25a6942035410be4585ff07c9c",
+        "name": "FTflow r286 - Reliable update downloads",
+        "created_at": "2026-12-18T22:04:12Z",
+        "published_at": "2026-12-18T22:05:09Z",
+        "body": "FTFlow r286 \u2014 Reliable update downloads\n\n- Corrected automatic update downloads that could time out after 60 seconds even while data was arriving. Downloads now allow up to 30 minutes overall, with separate response and inactivity limits.\n- The update window remains responsive and cancellation remains available. Download errors distinguish timeouts, interruptions and incomplete files.\n- HTTPS certificate checks, approved download hosts, signed-package verification, size limits and rollback protections are retained.\n- Radio operation, decoders, layouts, personal settings, message memories and existing Auto Call exclusions are unchanged.\n\nIf an older installation reports \u201cUpdate download timed out\u201d, download and install this Windows x64 Setup manually once. The older installed updater cannot gain this fix until installation succeeds. Subsequent updates use the corrected updater.\n\nThe complete Setup, corresponding source, SHA-256 checksums and signed automatic program update are included.\n\nPACTOR-I is receive-only and its external runtime is supplied by Setup, not by the legacy two-file automatic program update. That runtime does not support Windows 7. The full operating-system matrix has not been tested. Existing signed-update users retain their settings and logs; install Setup if the PACTOR companion is missing.\n",
+        "assets": [
+          {
+            "id": 903228857,
+            "name": "FTflow-SV5BYP-r286-source.zip",
+            "size": 270137205,
+            "updated_at": "2026-12-18T22:04:51Z",
+            "digest": "sha256:d8fa136912e3cee12dbb6d25fdad6c36b7e6ecc2a4b5eb9879b0baeaae718b61"
+          },
+          {
+            "id": 903229334,
+            "name": "FTflow-SV5BYP-r286-Windows-x64-Setup.exe",
+            "size": 252278532,
+            "updated_at": "2026-12-18T22:05:01Z",
+            "digest": "sha256:903bd0a311cda7c5e788809cebc10b2d6c4b71d2532320ed1c51bfba07dd06da"
+          },
+          {
+            "id": 903229830,
+            "name": "FTFlow-update.bin",
+            "size": 134013003,
+            "updated_at": "2026-12-18T22:05:06Z",
+            "digest": "sha256:2411f9542eb20947795c03b29f7885ebf584a4b5907a0b64f03543f51b50c56f"
+          },
+          {
+            "id": 903230173,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-18T22:05:07Z",
+            "digest": "sha256:6484795b85264f11e74943d7ac4d45d2ad7b4f0460ffbd8248a4da6ae6957fff"
+          },
+          {
+            "id": 903230240,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-18T22:05:08Z",
+            "digest": "sha256:5326952afff5269a4e45a02cb2989535e37baf6dd073059d6a64f40f4c997e9d"
+          }
+        ]
+      },
+      {
+        "id": 493078466,
+        "tag": "r289",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "f2894e3718063897870bd7c8701b16eb41fa1c60",
+        "name": "FTflow r289 - Country flags and smaller Setup",
+        "created_at": "2026-12-22T15:30:03Z",
+        "published_at": "2026-12-22T15:31:07Z",
+        "body": "FTFlow r289 \u2014 Country flags and smaller Setup\n\n- Added country flags to FT8, FT4 and FT2 receive tables, between B4 and Country. Features > Flags (FT8 / FT4 / FT2) shows or hides them. The default is ON and your saved choice is retained.\n- Removed PACTOR-I RX and its runtime, reducing the Setup to about 204.0 MB. Existing personal settings and logs are preserved.\n- Includes improved recognition of repeated RTTY exchanges amid unrelated decoded noise, selected-device audio capture fallbacks and non-blocking repeated runtime notices from the intervening local version.\n- All remaining modes, existing update-download protections, layouts and message memories are retained.\n\nFlags are bundled for offline use and follow the existing CTY identification. Unknown stations or entities without a selected flag remain blank. Flag artwork: flag-icons v7.9.0, MIT; full notice included in source and installation.\n\nThe exact Windows x64 Setup, corresponding source and SHA-256 checksums are included. Install r289 manually using Setup: the main executable still exceeds the existing updater\u2019s 128 MiB package limit. The automatic-update channel deliberately remains on r286 so existing installations are not offered an update they cannot install. Close FTFlow and install this Setup into the existing folder; saved settings and logs are retained.\n\nThe full operating-system and physical radio/audio hardware matrix has not been tested. Existing successful-device settings remain unchanged; hardware-specific capture compatibility depends on the device and driver.\n",
+        "assets": [
+          {
+            "id": 922384067,
+            "name": "FTflow-SV5BYP-r289-source.zip",
+            "size": 204155263,
+            "updated_at": "2026-12-22T15:30:57Z",
+            "digest": "sha256:e9a89300959a5344c1f3a78a7eb5032df76ba005b511275e75dda2cea594d85b"
+          },
+          {
+            "id": 922384590,
+            "name": "FTflow-SV5BYP-r289-Windows-x64-Setup.exe",
+            "size": 204013794,
+            "updated_at": "2026-12-22T15:31:05Z",
+            "digest": "sha256:5a2d7b1d0de4593cd669edd843210cff61b10916ab89e5139faaf89d87f7c2f9"
+          },
+          {
+            "id": 922385236,
+            "name": "SHA256SUMS.txt",
+            "size": 205,
+            "updated_at": "2026-12-22T15:31:06Z",
+            "digest": "sha256:48b38733c2e732c1c50164d4d2962a3150a32d4845587bcfe5e803fdd97890e6"
+          }
+        ]
+      },
+      {
+        "id": 493228138,
+        "tag": "r290",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "864f6a6c6df888a3715f0b713e6add327f7e4c21",
+        "name": "FTflow r290 - Automatic updates restored",
+        "created_at": "2026-12-22T17:09:39Z",
+        "published_at": "2026-12-22T17:12:50Z",
+        "body": "FTFlow r290 \u2014 Automatic updates restored\n\n- Automatic updates are available again to existing installations, including r289, using Help > Check for updates. No manual Setup is needed for this version\u2019s normal update path.\n- Identical embedded companion files are stored once. All 235 original filenames and contents are preserved; no decoder or operating feature is removed.\n- The signed two-file update format remains compatible with existing updaters and fits their unchanged 128 MiB package limit. Signature, HTTPS, path validation and rollback protections are retained.\n- Country flags, saved preferences, message memories, contacts and the removal of PACTOR remain unchanged.\n\nWindows x64 Setup, corresponding source, SHA-256 checksums and the signed automatic update are included. Close FTFlow before using Setup if you choose manual installation. Existing settings and logs are retained.\n",
+        "assets": [
+          {
+            "id": 922871056,
+            "name": "FTflow-SV5BYP-r290-source.zip",
+            "size": 204156998,
+            "updated_at": "2026-12-22T17:12:36Z",
+            "digest": "sha256:796f3fde2a7a473e2ec5f09731c29bc91e170822a6e04b3f53b0dd057766220e"
+          },
+          {
+            "id": 922871514,
+            "name": "FTflow-SV5BYP-r290-Windows-x64-Setup.exe",
+            "size": 199411580,
+            "updated_at": "2026-12-22T17:12:42Z",
+            "digest": "sha256:2e0e0274a44f82c4fd2cce52019154af68ac13ccb743af67ea709563a50b1bbc"
+          },
+          {
+            "id": 922871986,
+            "name": "FTFlow-update.bin",
+            "size": 128097355,
+            "updated_at": "2026-12-22T17:12:48Z",
+            "digest": "sha256:53cc35dc58aee22f6e844d6abc6b44a6dd81882c83b9ca7bbc8989e982d28736"
+          },
+          {
+            "id": 922872336,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-22T17:12:48Z",
+            "digest": "sha256:1cc5659fc181eba885282629b4667cad59604f1bc77b26e98f428d4730cd5b3b"
+          },
+          {
+            "id": 922872387,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-22T17:12:49Z",
+            "digest": "sha256:9b03a01b7a43639aa3b360c3fc9aae655e904f52f5bf172670f6ec5ffc5b072a"
+          }
+        ]
+      },
+      {
+        "id": 493774619,
+        "tag": "r292",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "62307743d53ff07cbce32fe64b4382f1a5402fc6",
+        "name": "FTflow r292 - Automatic CW and digital mode switching",
+        "created_at": "2026-12-23T00:11:31Z",
+        "published_at": "2026-12-23T00:12:28Z",
+        "body": "FTFlow r292 \u2014 Automatic CW and digital mode switching\n\n- Added optional Radio CW output over an explicitly configured USB DTR/RTS line. Audio CW remains the default and the existing receive decoders are retained.\n- With direct serial CAT on Yaesu FTDX10, FT-710 and Icom IC-7300, entering a saved Radio CW workspace selects the remembered CW/CW-R mode. Choosing Audio CW or leaving for a soundcard mode restores digital USB (DATA-U/DIG-U or USB-D).\n- The last confirmed CW side is remembered per radio model. Mode changes occur only while idle; transmission waits for a matching fresh CAT reply. Delayed or missing replies do not start a transmission.\n- Configure the radio's USB CW keying and break-in manually in advance. The physical key/paddle can be used between software messages or after Stop; automatic paddle priority is not implemented. Other models/connections retain manual CW mode selection.\n- Software tests cover actual CAT command/reply codecs, transitions, CW timing, unchanged PCM, installer and legacy update migration. Physical-radio validation is still pending; native keying and automatic CW transitions are optional trial features.\n- Other modes, personal settings, message memories, contacts and the compatible signed automatic update format are retained.\n\nWindows x64 Setup, corresponding source, checksums and signed automatic update are included. Close FTFlow before using Setup. Existing settings and logs are retained.\n",
+        "assets": [
+          {
+            "id": 924715335,
+            "name": "FTflow-SV5BYP-r292-source.zip",
+            "size": 204166485,
+            "updated_at": "2026-12-23T00:12:12Z",
+            "digest": "sha256:7ac67a9a07dd626454f2e2584c5531e9c8db3613cb8e83d83f0d0ac64370be8d"
+          },
+          {
+            "id": 924715812,
+            "name": "FTflow-SV5BYP-r292-Windows-x64-Setup.exe",
+            "size": 199414812,
+            "updated_at": "2026-12-23T00:12:20Z",
+            "digest": "sha256:f6ed22f10c41f7f3589c001eb149f5f2073a871c503ef3c63053c71929c75680"
+          },
+          {
+            "id": 924716370,
+            "name": "FTFlow-update.bin",
+            "size": 128166987,
+            "updated_at": "2026-12-23T00:12:26Z",
+            "digest": "sha256:56b4ea56c30e64b755c25c0149bc0bcc6023c62dc880b611d3ba65f36f7da5d4"
+          },
+          {
+            "id": 924716722,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-23T00:12:26Z",
+            "digest": "sha256:813500e2992c5c4b61be7e50a1dd07f646f0254bfb44da1c89e5cd7886d5616c"
+          },
+          {
+            "id": 924716768,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-23T00:12:27Z",
+            "digest": "sha256:d61343649672beb908fc311985886410e8c0f21a8678e1e323399fe59dbccf17"
+          }
+        ]
+      },
+      {
+        "id": 495232630,
+        "tag": "r294",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "eb391c0a3826e7d033020515ea1f69839e5ddf85",
+        "name": "FTflow r294 - Radio CW through Ham Radio Deluxe",
+        "created_at": "2026-12-23T21:05:17Z",
+        "published_at": "2026-12-23T21:06:56Z",
+        "body": "FTFlow r294 \u2014 Radio CW through Ham Radio Deluxe\n\n- Radio CW now supports Ham Radio Deluxe for advertised Yaesu FT-DX10, FT-710 and Icom IC-7300 models. Mode choices are discovered from HRD rather than guessed from fixed dropdown indices. CW and digital USB aliases are recognized.\n- Changing frequency preserves Radio CW. Leaving CW for FT8, PSK or another soundcard mode restores digital USB. Transmission requires a fresh confirmed CW mode; disconnects invalidate old mode information. After reconnecting HRD, retry CW setup or reselect Radio CW.\n- HRD TCP replies are assembled correctly when fragmented or coalesced, with bounded input parsing. Existing serial CAT codecs, CW keying core, decoders, audio, user settings and logs are retained.\n- Includes r293 improvements: visible update-download progress, closable CW connection notices, live CAT frequency display in additional modes, and detailed Greek/English Radio CW help for FT-DX10 and IC-7300.\n- The operator has confirmed Radio CW operation on his own Yaesu FT-DX10 installation. This is a user report, not a general hardware certification. IC-7300 and FT-710 physical-radio operation have not been independently tested here.\n- Configure the radio USB CW keying line and break-in manually; use a separate open serial keying port when CAT is handled by HRD. PTT Test alone is not a Morse keying test. RX Hz must match the CW pitch. Audio CW remains available. Automatic paddle priority is not implemented.\n- 15,346 native CW/HRD checks and 1,174 disposable Setup checks passed. The signed automatic-update format and its security protections are unchanged.\n\nWindows x64 Setup, corresponding source, checksums and signed automatic update are included. Existing settings and contacts are retained. Close FTFlow before using Setup.\n",
+        "assets": [
+          {
+            "id": 930458172,
+            "name": "FTflow-SV5BYP-r294-source.zip",
+            "size": 204185873,
+            "updated_at": "2026-12-23T21:06:40Z",
+            "digest": "sha256:27ac51955f55bc56f9a26aeecd23a1e8bcf4204f73b3639c4960a3d50c5d014d"
+          },
+          {
+            "id": 930458632,
+            "name": "FTflow-SV5BYP-r294-Windows-x64-Setup.exe",
+            "size": 199318839,
+            "updated_at": "2026-12-23T21:06:48Z",
+            "digest": "sha256:332db082f0e9badf1d01cde32b331dd9fa5187b93f0190ae19ac736893361ad8"
+          },
+          {
+            "id": 930459104,
+            "name": "FTFlow-update.bin",
+            "size": 127999563,
+            "updated_at": "2026-12-23T21:06:53Z",
+            "digest": "sha256:56e4a8855c8cbf63676943c417e4ff37d9552d3e124550c3604fb16d89a72ffb"
+          },
+          {
+            "id": 930459486,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-23T21:06:54Z",
+            "digest": "sha256:389ca491b02e5ab5eb72ab7dd420a6ffd4727a42ff44e74c5d82735e1f89f591"
+          },
+          {
+            "id": 930459532,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-23T21:06:55Z",
+            "digest": "sha256:80600b04e8099336363ce9815d1ae6c73a56261e34c3daa38d57bb71bdab64c2"
+          }
+        ]
+      },
+      {
+        "id": 496677897,
+        "tag": "r296",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "664bc18edc0efde4bd39501c382d4a1c4ff1d8e7",
+        "name": "FTflow r296 - FT closing messages and log persistence",
+        "created_at": "2026-12-24T22:34:06Z",
+        "published_at": "2026-12-24T22:35:17Z",
+        "body": "FTFlow r296 \u2014 FT closing messages and log persistence\n\n- FT8, FT4 and FT2 retain an accepted closing RR73 if a delayed earlier-stage report arrives later. The pending final 73 can complete instead of reverting to a report exchange. The existing TX confirmation preference is retained.\n- Newly created or empty native logs receive their required header so saved contacts reload correctly. Non-empty existing logs retain their append behavior. This does not automatically repair historical malformed log files.\n- Includes r295 serial diagnostics: Windows error details when opening a COM port, an explicit reconnect-only retry for the secondary port, and correct Audio CW / Radio CW status. Retry does not start PTT or seize a port held by another application.\n- Existing settings, contacts, message memories, decoders, audio, CAT/PTT, Radio CW behavior, waterfall and automatic-update security protections are retained.\n- 1,473 offline sequencing/persistence checks and 1,176 disposable Setup checks passed. Physical-radio validation is not claimed. FT-710 PTT feedback is still under investigation; this release does not claim a fix for it.\n\nWindows x64 Setup, corresponding source, checksums and signed automatic update are included. Close FTFlow before using Setup.\n",
+        "assets": [
+          {
+            "id": 937111092,
+            "name": "FTflow-SV5BYP-r296-source.zip",
+            "size": 204197828,
+            "updated_at": "2026-12-24T22:34:47Z",
+            "digest": "sha256:f2b59a1a43c64f34139d563b78fd15474e0d3f3f6ed52fb1b576226f464c6722"
+          },
+          {
+            "id": 937111599,
+            "name": "FTflow-SV5BYP-r296-Windows-x64-Setup.exe",
+            "size": 199375097,
+            "updated_at": "2026-12-24T22:34:56Z",
+            "digest": "sha256:06ee4b2f7e4706f6878566d46c8576faa6579fd006fb1aa41028389a193131c1"
+          },
+          {
+            "id": 937112203,
+            "name": "FTFlow-update.bin",
+            "size": 128030283,
+            "updated_at": "2026-12-24T22:35:14Z",
+            "digest": "sha256:f8e0d6bc0dce2f4443a5ffbee7774b4f300ca1b1f90a246adf54cdd40c10806b"
+          },
+          {
+            "id": 937113296,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-24T22:35:15Z",
+            "digest": "sha256:66b0a5022d8202ebcb63b35620bc0b039fbf07f4dbe70d08134afa798e471f90"
+          },
+          {
+            "id": 937113349,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-24T22:35:16Z",
+            "digest": "sha256:841a5a94cad9e115945e7ef6a3501c1903320949b18687492da976c153ef5bc7"
+          }
+        ]
+      },
+      {
+        "id": 499196236,
+        "tag": "r301",
+        "draft": false,
+        "prerelease": false,
+        "target_commitish": "510dd347ab27c823bbe70b2138cd8d4269e90341",
+        "name": "FTflow r301 - FT display choices and compact direction column",
+        "created_at": "2026-12-27T05:02:40Z",
+        "published_at": "2026-12-27T05:03:57Z",
+        "body": "FTFlow r301 \u2014 FT display choices and compact direction column\n\n- Features, directly below Flags, now has independent saved choices for waterfall callsigns, B4 and direction degrees in FT8, FT4 and FT2. All three default to enabled. Callsign visibility applies to both 2D and 3D waterfalls; hiding B4 does not change duplicate checks.\n- The compact direction column beside B4 shows 0\u2013360 from valid station locators. Its degree-symbol heading saves space, and the width includes the actual FTFlow cell margins so three-digit values such as 360 appear without ellipses across the tested fonts. Unknown positions remain blank.\n- Normal keeps the selected station and messages when PTT stops. Auto CQ, Auto Call and explicit Reset QSO retain their existing behavior.\n- Failed Radio CW preparation before a mode transition no longer leaves ordinary FT/audio PTT blocked. Actual CW transitions retain confirmed digital restoration and fresh CAT protection before native CW keying.\n- Includes the r296 FT closing-message and log-header corrections. Existing settings, contacts, message memories, decoders, audio, serial/CAT and automatic-update security protections are retained.\n- 615 actual Qt rendering/layout checks and 1,181 disposable Setup checks passed. Earlier unchanged core checks are inherited, not recounted. The local candidate was accepted by the operator; physical-radio compatibility is not independently claimed by the agent.\n\nWindows x64 Setup, corresponding source, checksums and signed automatic update are included. Close FTFlow before using Setup. Existing users can use Help > Check for updates.\n",
+        "assets": [
+          {
+            "id": 950414171,
+            "name": "FTflow-SV5BYP-r301-source.zip",
+            "size": 204219561,
+            "updated_at": "2026-12-27T05:03:37Z",
+            "digest": "sha256:d2c51400d28adbc83cf5bb9851c003a6c4e28e944285143731fe2ba115870ea5"
+          },
+          {
+            "id": 950415287,
+            "name": "FTflow-SV5BYP-r301-Windows-x64-Setup.exe",
+            "size": 199395839,
+            "updated_at": "2026-12-27T05:03:49Z",
+            "digest": "sha256:039d2fbc92a4466d5537f6842ff5f2617359316b1ebbd605d871b58757c39074"
+          },
+          {
+            "id": 950416030,
+            "name": "FTFlow-update.bin",
+            "size": 128081483,
+            "updated_at": "2026-12-27T05:03:55Z",
+            "digest": "sha256:6f877fc5dca413c2a06876ce52fe9a0bcf209a534c41ab92ebecacec1010f344"
+          },
+          {
+            "id": 950416448,
+            "name": "FTFlow-update.sig",
+            "size": 384,
+            "updated_at": "2026-12-27T05:03:56Z",
+            "digest": "sha256:4f18bb8f360ce45dc5b390422089c676834e9e10268cfd87652a2aa188525800"
+          },
+          {
+            "id": 950416508,
+            "name": "SHA256SUMS.txt",
+            "size": 375,
+            "updated_at": "2026-12-27T05:03:56Z",
+            "digest": "sha256:cfe82f4dd39a7b4fa942c5071fe8a3b34906624828e8ba1dcdaa46fbbfb1e8d9"
+          }
+        ]
+      },
+      {
+        "id": 504988850,
+        "tag": "linux-r301-test4",
+        "draft": false,
+        "prerelease": true,
+        "target_commitish": "36b9e9dd9fd0f7c9b81e3a21d4f78e495b9d92b4",
+        "name": "FTFlow Linux \u2014 r301 test 4 (Ubuntu x86_64)",
+        "created_at": "2026-12-31T05:53:00Z",
+        "published_at": "2026-12-31T06:17:01Z",
+        "body": "## FTFlow for Linux \u2014 test release 4\n\nNative **Linux x86_64 installer**, based on FTFlow r301, for colleagues who would like to help test the Linux edition. This is a **pre-release**, separate from the stable Windows release. Windows downloads and automatic updates remain unchanged.\n\n### Install on Ubuntu 22.04 or 24.04\n\nDownload **FTFlow-r301-Linux-test4-amd64.deb**, open a terminal in its folder and run:\n\n```sh\nsudo apt install ./FTFlow-r301-Linux-test4-amd64.deb\n```\n\nStart **FTFlow** from the applications menu, or run `ftflow` as your normal user. The installer adds the application icon and installs the required system libraries. Internet access may be needed for dependencies.\n\nOn first use, enter your own callsign and locator, then select your radio's sound input/output and CAT/PTT settings. The initial mode is FT8, with monitoring off and no CAT/PTT port selected. Personal settings and logs are stored in `~/.local/share/ftflow/` (or `$XDG_DATA_HOME/ftflow`). Keep a backup of this folder. Reinstallation, upgrade and removal preserve it.\n\n### What has been checked\n\n- Installation, startup, reinstallation, version upgrade, removal and personal-data preservation on **Ubuntu 22.04 and 24.04**, using the same installer.\n- Window placement, separate user profiles, menu/icon installation and read-only program files.\n- DeepCW v2 and Linux clock-status checks; native audio and CAT/PTT tests with virtual audio devices and serial ports.\n\n**Real radio/USB hardware testing is still needed.** Please initially check transmission with RF disabled or a dummy load. Report your Linux version, radio model, sound-device names, serial paths, PTT method and exact error message.\n\nThis package targets Ubuntu 22.04/24.04 x86_64. Other compatible Debian-based distributions need testing. It is not an ARM, 32-bit, RPM or macOS package. Optional external Windows engines, including GR_SV1AZL and external JS8/WSPR engines, are not included. Time synchronization is managed by Linux. No Linux automatic-update channel has been published.\n\nEnglish and Greek instructions and SHA-256 checksums are attached below.\n\n### Source and licences\n\nThe installer includes original licence notices, the Linux changes and the exact ONNX Runtime notices. For corresponding source, apply the attached **FTFlow-r301-Linux-test4-source-overlay.zip** to the [r301 base source](https://github.com/sv5byp/FTFlow/releases/download/r301/FTflow-SV5BYP-r301-source.zip). The base SHA-256 is `d2c51400d28adbc83cf5bb9851c003a6c4e28e944285143731fe2ba115870ea5`.\n\nThe [tested Linux build and installation checks](https://github.com/sv5byp/FTFlow/actions/runs/52911680206) and [Linux source/build workflow](https://github.com/sv5byp/FTFlow/tree/36b9e9dd9fd0f7c9b81e3a21d4f78e495b9d92b4/linux-port) are available for review. FTFlow is GPL-3.0-or-later; original third-party licences apply to their components.\n",
+        "assets": [
+          {
+            "id": 976350729,
+            "name": "FTFlow-Linux-test4-README-EL.txt",
+            "size": 4700,
+            "updated_at": "2026-12-31T06:16:58Z",
+            "digest": "sha256:7bec8d15b45f9a46bd6f56783e410145657dee9220d427ecba4d2521e1c61f84"
+          },
+          {
+            "id": 976350627,
+            "name": "FTFlow-Linux-test4-README-EN.txt",
+            "size": 3705,
+            "updated_at": "2026-12-31T06:16:57Z",
+            "digest": "sha256:14b9ee00626fd6fb4fb40b13bd3ec119bef76bcdec53363e02e797d75ffe28d9"
+          },
+          {
+            "id": 976349531,
+            "name": "FTFlow-r301-Linux-test4-amd64.deb",
+            "size": 69146772,
+            "updated_at": "2026-12-31T06:16:54Z",
+            "digest": "sha256:0a6c1dbf34e1da26c83b1d1a89b40fdfc0e7d8173b4f40cb5349e0d70a9e28a9"
+          },
+          {
+            "id": 976350449,
+            "name": "FTFlow-r301-Linux-test4-amd64.deb.sha256",
+            "size": 100,
+            "updated_at": "2026-12-31T06:16:55Z",
+            "digest": "sha256:66551401429e64b7221cc89f400c419163602fcbcb32bf9f89eef5be7b393b8c"
+          },
+          {
+            "id": 976350531,
+            "name": "FTFlow-r301-Linux-test4-source-overlay.zip",
+            "size": 335180,
+            "updated_at": "2026-12-31T06:16:56Z",
+            "digest": "sha256:0943945d198c7d9a54034754133c4073f33a750723513de9e798327337cc687d"
+          },
+          {
+            "id": 976350808,
+            "name": "SHA256SUMS-Linux-test4.txt",
+            "size": 519,
+            "updated_at": "2026-12-31T06:16:59Z",
+            "digest": "sha256:5cd13d7327d9c08b3980695301e6d5339e8bf98be42131a74dace62c880c4f67"
+          }
+        ]
+      }
+    ]
+  },
+  "latest_stable": {
+    "id": 499196236,
+    "tag": "r301"
+  },
+  "release_notes_sha256": "024aa311a9826f75b8a35bd3017a59b1b761fdac7b7442fb015ea349b7b4d873",
+  "installation_instructions_language": "English"
+}
