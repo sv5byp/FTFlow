@@ -13,6 +13,8 @@
 #include <vector>
 #include <iostream>
 #include <util.h>
+#include "../src/SettingsMs/settings_ms.h"
+#include "../src/CpuWidget/cpusensorhv.h"
 #include "../src/Mac/mac_pcm.h"
 #include <poll.h>
 #include <fcntl.h>
@@ -100,4 +102,5 @@ static void pcmTests(){
  short one=1;ck(!MacPcm::write(&one,1,16,2,1,[](const void*,unsigned long){return paNoError;}),"partial PCM frame rejected");
  ck(!MacPcm::write(&one,2,16,1,1,[](const void*,unsigned long){return paUnanticipatedHostError;}),"CoreAudio write failure propagated");
 }
-int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}
+static void deviceTests(){SettingsMs settings;settings.SetDevices_Drv("missing radio input","16 bit#16 bit","100","5000","0","0","2","missing radio output","1000");ck(settings.default_in_dev()=="missing radio input"&&settings.default_out_dev()=="missing radio output","unplugged saved radio devices remain selected");CpuSensorHv cpu("cpu0",0);ck(cpu.getCPULoad()>=0,"native CPU counters initialize");waitMs(30);int load=cpu.getCPULoad();ck(load>=0&&load<=100,"native per-core load stays within 0..100");}
+int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();deviceTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}

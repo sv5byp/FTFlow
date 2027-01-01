@@ -1013,7 +1013,7 @@ qint64 QextSerialPort::writeData(const char *data, qint64 maxSize)
 qintptr QextSerialPort::nativeHandle291() const {
 #ifdef Q_OS_WIN
  Q_D(const QextSerialPort);return isOpen()?reinterpret_cast<qintptr>(d->handle):qintptr(-1);
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_LINUX) || defined(Q_OS_MAC)
  Q_D(const QextSerialPort);return isOpen()?qintptr(d->fd):qintptr(-1);
 #else
  return qintptr(-1);

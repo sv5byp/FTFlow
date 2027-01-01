@@ -38,6 +38,21 @@
       "sha256": "ffdad1b8f98c69a2885776d01af224661ba45c6cabcd447fbaacd6580f5247a3"
     },
     {
+      "path": "src/CpuWidget/cpusensorhv.cpp",
+      "base_sha256": "bf3b57ee2ab99bb1babec8d151692c01e2631cd488972461d20ad86a6d86d17a",
+      "sha256": "f30222aa4d1a5119c2fa5053dacee879308a12853fe1cf66217fbdd50b61ea53"
+    },
+    {
+      "path": "src/CpuWidget/cpusensorhv.h",
+      "base_sha256": "2fb18e007d25070866aeec5fff57a3d03ddebc975e2f0ed1b9465052dac51066",
+      "sha256": "f38a6884513a1331e57527df3fe952c83afdba5223cee569fa7b7ba35f1d7d51"
+    },
+    {
+      "path": "src/CpuWidget/cpuwudget.cpp",
+      "base_sha256": "43d6960fcf5e83bb18e45846cdad41032d5a60fef2389bc3271f8f3f5917c762",
+      "sha256": "a9e4f852a3f6679d6bb50707ca28854c434b1a9e01f370a0387288b5a12bacbb"
+    },
+    {
       "path": "src/feature_access165.h",
       "base_sha256": "61afea7f9ff407c74ea50bc640bec0b999710075ab0a6e4c4d89d736207f70da",
       "sha256": "ce0664ca2505a79efaa47f23b9ed0c185196c50c5eb8164327f285cfd3969a25"
@@ -88,6 +103,11 @@
       "sha256": "14a065e5c8c10d3bf7f8270904d9a7e29019b83b984f95e6b2da6192bafbda5a"
     },
     {
+      "path": "src/HvMsPlayer/libsound/wavetoraw.cpp",
+      "base_sha256": "0b64b9c878e7b59ad9ba1199a83310940e3491edd891b08c65a0e684c3c1468b",
+      "sha256": "1f6761ec0dba214059fe5786cda2bf62b5174c7f27cb71a757f06324b339d650"
+    },
+    {
       "path": "src/HvRigControl/hvrigcontrol.cpp",
       "base_sha256": "30a60fdbddd7b2863967bf5433bb5b1e12e8721f15f8f9457ae244cdcf7d7ae9",
       "sha256": "7eea787b883166371ca7d10dd4be1d7f2a6543c2eed855c81e0d5699cd3d8f44"
@@ -95,7 +115,7 @@
     {
       "path": "src/HvRigControl/qexsp_1_2rc/qextserialport.cpp",
       "base_sha256": "70c43f5f1f0e478a611989451fa9b8064e4c55db6b06c80b63892abad811de61",
-      "sha256": "6bf9c26966b771ede69ce0df936028909dd282fbba87bc47f2a38352b15254a7"
+      "sha256": "ba0870ccced974b59aefa58f13aaccc20578c8f153b51b3a67b8ac08efb867bf"
     },
     {
       "path": "src/HvRigControl/qexsp_1_2rc/qextserialport.h",
@@ -170,7 +190,7 @@
     {
       "path": "src/main.cpp",
       "base_sha256": "94f2249ea59329786042ab66a6e61ab5b27f629643ff286a78c0f60eb356826b",
-      "sha256": "71fa22275a9fa1a3faafbcedd1c56cd307d2e2264bd1de33ef8b6938952d11d9"
+      "sha256": "83a7f9079a788ad3482ae689d3bcc75d0a0ce87ec70b4d0bb55b73a9c85a198d"
     },
     {
       "path": "src/main_ms.cpp",
@@ -240,7 +260,7 @@
     {
       "path": "src/SettingsMs/settings_ms.cpp",
       "base_sha256": "bc23af1e2c5b99a75cc93a915d4fabec9afe3a6cf87e7732c13fb30b0db92953",
-      "sha256": "91003c842dc9f74f074923df66d4afd74f67e6e3c3af027e9c8b85e36ec9963c"
+      "sha256": "78c08f6eaa434deafe5e3c775b19c84f862727ae72ffdbaf48ea02bbc0d7db87"
     },
     {
       "path": "src/updates_linux.h",
@@ -295,7 +315,7 @@
     {
       "path": "test_support/mac_io_main.cpp",
       "base_sha256": null,
-      "sha256": "7c49923f2dd763a68e93311de68c8edf270f1a4923aa2a819fcfbe32b40756e4"
+      "sha256": "ba4c7cce38ac8a7f16da22b64ef075db35181ef6958144a2dcf8ab6e47d24025"
     },
     {
       "path": "test_support/mac_port_smoke.cpp",

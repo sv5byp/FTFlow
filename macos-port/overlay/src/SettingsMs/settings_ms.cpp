@@ -715,6 +715,11 @@ void SettingsMs::SetDevices_Drv(QString dev_in,QString bpsampl,QString card_late
     no_emit = true;
     //qDebug()<<"Readd="<<dev_alsa<<out_dev;
     //dev_alsa = "Usb Audio CODEC";
+#if defined(_MACOS_)
+    // Keep an unplugged saved radio selected instead of switching to speakers/mic.
+    if(!dev_in.isEmpty()&&DevBoxIn->findText(dev_in)<0)DevBoxIn->addItem(dev_in);
+    if(!out_dev.isEmpty()&&DevBoxOut->findText(out_dev)<0)DevBoxOut->addItem(out_dev);
+#endif
     int index = DevBoxIn->findText(dev_in, Qt::MatchCaseSensitive);
     if (index >= 0) DevBoxIn->setCurrentIndex(index);
 
