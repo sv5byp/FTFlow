@@ -7,6 +7,7 @@
 #include <iostream>
 #include <cstdlib>
 #include "../src/Rtty148/E04/core198.h"
+#include "../src/Rtty148/deepcw167.h"
 #include "../src/Clock161/controller.h"
 #include "../src/Install236/diagnostics236.h"
 #include "../src/ftflow_paths.h"
@@ -25,6 +26,7 @@ int main(int argc,char**argv){
  QFile memory(personal.path()+"/settings/mac_memory_test");require(memory.open(QIODevice::WriteOnly),"personal memory writable");memory.write("PRESERVE USER MEMORY");memory.close();require(FtFlowPaths::initialize(error),"repeat initialization");require(memory.open(QIODevice::ReadOnly)&&memory.readAll()=="PRESERVE USER MEMORY","existing memory preserved");
  QMenu menu;QObject owner;FtClock161::Controller clock(&menu,personal.path(),FtClock161::Hooks(),&owner);require(menu.findChildren<QMenu*>("ftflowClockMenu161").size()==1,"macOS read-only clock menu");
  FtChecks236::Dialog diagnostics(personal.path());require(diagnostics.report->toPlainText().contains("macOS"),"native macOS diagnostics");diagnostics.start();require(diagnostics.run->isEnabled(),"read-only diagnostics complete");
+ std::vector<unsigned char> legacy(16+DeepCw167::Network::Count*4,0);std::memcpy(legacy.data(),"FTDCW167",8);legacy[8]=1;legacy[12]=43;DeepCw167::Network old;require(old.load(legacy.data(),legacy.size()),"legacy CW architecture loads on native CPU");std::array<float,220>zeros{};const auto uniform=old.infer(zeros.data());bool normalized=true;for(float v:uniform)normalized=normalized&&std::abs(v-1.f/43)<1e-6;require(normalized,"portable legacy CW multiplication preserves uniform zero-weight inference");
  const auto signal=cw("CQ TEST SV5BYP CQ TEST",20);auto spectrum=E04::spectrogram(signal);require(spectrum.size()%65==0&&!spectrum.empty(),"unchanged DeepCW front-end dimensions");
  {E04::Model model(root);std::vector<float>a(signal.begin(),signal.begin()+16000);auto input=E04::spectrogram(a);require(!model.run(input).empty(),"native macOS ONNX inference");}
  for(int wpm:{15,20,25,30}){auto audio=cw("CQ TEST SV5BYP CQ TEST",wpm);E04::Decoder decoder(root);decoder.reset(false);std::string decoded;for(std::size_t i=0;i<audio.size();i+=320)decoded+=decoder.push(audio.data()+i,int(std::min(std::size_t(320),audio.size()-i)));decoded+=decoder.finalize();std::cout<<"DeepCW "<<wpm<<" WPM: "<<decoded<<std::endl;require(decoded.find("CQ TEST SV5BYP CQ TEST")!=std::string::npos,"synthetic CW message decoded completely");}

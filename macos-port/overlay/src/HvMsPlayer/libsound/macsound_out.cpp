@@ -8,6 +8,7 @@
 #if defined _MACOS_
 
 #include <portaudio.h>
+#include "../../Mac/mac_pcm.h"
 #include <QString>
 #include <QByteArray>
 
@@ -60,6 +61,7 @@ void Rawplayer::mac_destroy()
     // which CoreAudio handles fine).
 }
 
+void Rawplayer::mac_abort(){if(s_pa_tx){Pa_AbortStream(s_pa_tx);Pa_CloseStream(s_pa_tx);s_pa_tx=nullptr;}s_pa_tx_open_speed=0;}
 bool Rawplayer::mac_initialize(char *device_name, int bpsmpl)
 {
     ensure_pa_init();
@@ -73,11 +75,7 @@ bool Rawplayer::mac_initialize(char *device_name, int bpsmpl)
 
 bool Rawplayer::mac_resetsoundtype()
 {
-    if (s_pa_tx_device == paNoDevice)
-    {
-        s_pa_tx_device = Pa_GetDefaultOutputDevice();
-        if (s_pa_tx_device == paNoDevice) return false;
-    }
+    if (s_pa_tx_device == paNoDevice) return false;
 
     // Skip the open dance if nothing actually changed. MSHV calls
     // setsoundtype/resetsoundtype on every TX message block; closing and
@@ -131,17 +129,17 @@ bool Rawplayer::mac_resetsoundtype()
     params.suggestedLatency          = 0.2;
     params.hostApiSpecificStreamInfo = NULL;
 
-    double rates[3]            = { (double)rawspeed,
-                                   info ? info->defaultSampleRate : 0.0,
-                                   0.0 };
-    PaSampleFormat formats[4]  = { fmt, paFloat32, paInt16, paInt32 };
+    // Preserve the exact modem sample rate and the PCM format written below.
+    // PortAudio/CoreAudio performs the device-format conversion internally.
+    double rates[1] = { double(rawspeed) };
+    PaSampleFormat formats[1] = { MacPcm::format(rawsamplesize) };
 
     bool opened_ok = false;
     PaError last_err = paUnanticipatedHostError;
-    for (int ri = 0; ri < 3 && !opened_ok; ++ri)
+    for (int ri = 0; ri < 1 && !opened_ok; ++ri)
     {
         if (rates[ri] <= 0.0) continue;
-        for (int fi = 0; fi < 4 && !opened_ok; ++fi)
+        for (int fi = 0; fi < 1 && !opened_ok; ++fi)
         {
             params.sampleFormat = formats[fi];
             if (Pa_IsFormatSupported(NULL, &params, rates[ri]) != paFormatIsSupported)
@@ -185,84 +183,9 @@ bool Rawplayer::mac_resetsoundtype()
 
 bool Rawplayer::mac_putblock(void *buffer, int size)
 {
-    if (!s_pa_tx) return false;
-    int bits = 2;
-    if (rawsamplesize == 24) bits = 3;
-    if (rawsamplesize == 32) bits = 4;
-    unsigned long frames = (unsigned long)(size / rawchannels / bits);
-
-    // 24-bit MSHV → Float32 PortAudio conversion path.
-    // We force paFloat32 in mac_resetsoundtype for 24-bit because
-    // PortAudio's own int24→Float32 conversion produces distortion on
-    // CommonRadioAudio. Unpack each MSHV int24 (3 bytes LE, signed) into a
-    // float in [-1, 1] and write to the stream as float32. Downmix to mono
-    // at the same time if the device is mono.
-    if (rawsamplesize == 24 && s_pa_tx_fmt == paFloat32)
-    {
-        static float fbuf[8192];
-        unsigned long out_frames = frames;
-        unsigned long buf_floats = out_frames * (unsigned long)s_pa_tx_chans;
-        if (buf_floats > sizeof(fbuf)/sizeof(fbuf[0]))
-        {
-            buf_floats = sizeof(fbuf)/sizeof(fbuf[0]);
-            out_frames = buf_floats / (unsigned long)s_pa_tx_chans;
-        }
-        const unsigned char *src = (const unsigned char *)buffer;
-        const float scale = 1.0f / 8388608.0f;   // int24 max+1
-        for (unsigned long f = 0; f < out_frames; ++f)
-        {
-            for (int ch = 0; ch < s_pa_tx_chans; ++ch)
-            {
-                int src_ch = ch;
-                if (src_ch >= rawchannels) src_ch = 0;
-                const unsigned char *p = src + (f*rawchannels + src_ch)*3;
-                // 3-byte LE int24, sign-extended into int32.
-                int32_t s = (int32_t)((uint32_t)p[0] |
-                                      ((uint32_t)p[1] << 8) |
-                                      ((uint32_t)p[2] << 16));
-                if (s & 0x800000) s |= 0xFF000000;   // sign extend
-                fbuf[f*s_pa_tx_chans + ch] = (float)s * scale;
-            }
-        }
-        PaError fe = Pa_WriteStream(s_pa_tx, fbuf, out_frames);
-        if (fe != paNoError && fe != paOutputUnderflowed) return false;
-        return true;
-    }
-
-    PaError err;
-    // MSHV always generates stereo TX audio (rawchannels = 2). If the device
-    // we opened is mono (e.g. AetherSDR/FlexRadio CommonRadioAudio In N),
-    // writing stereo data byte-for-byte produces interleaved L/R samples
-    // played as if they were a mono stream — that's the "distorted" sound.
-    // Downmix to the device channel count first.
-    if (s_pa_tx_chans == rawchannels)
-    {
-        err = Pa_WriteStream(s_pa_tx, buffer, frames);
-    }
-    else if (s_pa_tx_chans == 1 && rawchannels == 2)
-    {
-        // Take channel 0 from each stereo frame. MSHV duplicates TX audio
-        // across both channels so dropping the right is lossless.
-        static unsigned char downmix[16384]; // > audiobuffersize=8192
-        unsigned long out_bytes = frames * (unsigned long)bits;
-        if (out_bytes > sizeof(downmix)) out_bytes = sizeof(downmix);
-        const unsigned char *src = (const unsigned char *)buffer;
-        for (unsigned long f = 0; f < frames; ++f)
-            memcpy(downmix + f*bits, src + f*rawchannels*bits, bits);
-        err = Pa_WriteStream(s_pa_tx, downmix, frames);
-    }
-    else
-    {
-        // Unhandled channel mismatch — bail rather than send junk.
-        fprintf(stderr, "[MSHV mac audio out] channel mismatch: stream=%d raw=%d\n",
-                s_pa_tx_chans, rawchannels);
-        return false;
-    }
-
-    // paOutputUnderflowed is non-fatal; we just keep going.
-    if (err != paNoError && err != paOutputUnderflowed)
-        return false;
-    return true;
+    if (!s_pa_tx || s_pa_tx_fmt != MacPcm::format(rawsamplesize)) return false;
+    return MacPcm::write(buffer,size,rawsamplesize,rawchannels,s_pa_tx_chans,
+        [](const void *pcm,unsigned long frames){return Pa_WriteStream(s_pa_tx,pcm,frames);});
 }
 
 #endif // _MACOS_

@@ -136,18 +136,16 @@ void MsCore::rad_open_sound()
         snprintf(rad_sound_state.msg1, SC_SIZE_L, "CoreAudio: %s (%d ch)", info->name, chan_capt);
     }
 
-    // Try the user's requested rate first, then the device's native rate
-    // if that fails (e.g. CommonRadioAudio is locked at 48k, DAX at 24k).
-    double rates[3] = { (double)in_sample_rate,
-                        info ? info->defaultSampleRate : 0.0,
-                        0.0 };
+    // The modem resampler is configured for in_sample_rate. A different
+    // hardware rate without resampling would shift all decoded frequencies.
+    double rates[1] = { double(in_sample_rate) };
     // Try the requested format first, then float32 / int16 / int32 fallbacks
     // (some virtual drivers only expose Float32 internally).
     PaSampleFormat formats[4] = { fmt, paFloat32, paInt16, paInt32 };
 
     bool opened_ok = false;
     PaError last_err = paUnanticipatedHostError;
-    for (int ri = 0; ri < 3 && !opened_ok; ++ri)
+    for (int ri = 0; ri < 1 && !opened_ok; ++ri)
     {
         if (rates[ri] <= 0.0) continue;
         for (int fi = 0; fi < 4 && !opened_ok; ++fi)
@@ -203,7 +201,8 @@ int MsCore::alsa_read_sound()
 {
     if (!s_pa_rx) return 0;
     long avail = Pa_GetStreamReadAvailable(s_pa_rx);
-    if (avail <= 0) return 0;
+    if(avail<0){++rad_sound_state.read_error;snprintf(rad_sound_state.err_msg,SC_SIZE_L,"CoreAudio input stopped: %s",Pa_GetErrorText(PaError(avail)));return 0;}
+    if(avail==0)return 0;
     long max_frames = SAMP_BUFFER_SIZE / chan_capt;
     if (avail > max_frames) avail = max_frames;
 
@@ -221,7 +220,7 @@ int MsCore::alsa_read_sound()
         }
         else if (err != paNoError)
         {
-            rad_sound_state.read_error++;
+            rad_sound_state.read_error++;snprintf(rad_sound_state.err_msg,SC_SIZE_L,"CoreAudio input stopped: %s",Pa_GetErrorText(err));
             return 0;
         }
         for (long i = 0; i < avail; ++i)
@@ -246,7 +245,7 @@ int MsCore::alsa_read_sound()
         }
         else if (err != paNoError)
         {
-            rad_sound_state.read_error++;
+            rad_sound_state.read_error++;snprintf(rad_sound_state.err_msg,SC_SIZE_L,"CoreAudio input stopped: %s",Pa_GetErrorText(err));
             return 0;
         }
         for (long i = 0; i < avail; ++i)
@@ -274,7 +273,7 @@ int MsCore::alsa_read_sound()
         }
         else if (err != paNoError)
         {
-            rad_sound_state.read_error++;
+            rad_sound_state.read_error++;snprintf(rad_sound_state.err_msg,SC_SIZE_L,"CoreAudio input stopped: %s",Pa_GetErrorText(err));
             return 0;
         }
         // If we opened with paFloat32, the buffer holds normalised floats

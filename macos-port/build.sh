@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+trap 'status=$?; if [[ $status != 0 ]]; then for log in probe-logs/smoke-build.log probe-logs/smoke-test.log probe-logs/build.log probe-logs/mac-io-test.log; do if [[ -f "$log" ]]; then echo "Failure context: $log"; tail -n 35 "$log"; fi; done; fi; exit $status' EXIT
 export MACOSX_DEPLOYMENT_TARGET=15.0
 export FTFLOW_MAC_DEPS="$RUNNER_TEMP/ftflow-mac-deps"
 mkdir -p "$FTFLOW_MAC_DEPS" probe-logs source mac-build

@@ -13,6 +13,7 @@
 #include <vector>
 #include <iostream>
 #include <util.h>
+#include "../src/Mac/mac_pcm.h"
 #include <poll.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -87,4 +88,16 @@ static void audioTests(){
  ck(sink.open("default",error),"explicit default reopens after failure");std::vector<short>longTone(96000,111);std::thread cancel([&]{QThread::msleep(30);stop=true;});QElapsedTimer elapsed;elapsed.start();ck(!sink.write(longTone.data(),longTone.size(),stop,error),"cancel interrupts a queued write");sink.close();cancel.join();ck(elapsed.elapsed()<1000,"cancel/close bounded");stop=false;
  for(int mode=0;mode<3;++mode){FtRtty148::Options o;o.sampleRate=48000;o.center=1000;o.cw=mode==2;if(mode==1){o.psk243=31;o.baud=31.25;}FtRtty148::TxPlan plan;std::string why;ck(FtRtty148::encode("TEST",o,plan,why),"actual modem message prepared");FtRtty148::Audio audio(o,plan,"default",.3,[]{return std::unique_ptr<FtRtty148::AudioSink>(new FtRtty148::MacAudioSink(FakePA::api()));});QEventLoop loop;bool finished=false,good=false;QObject::connect(&audio,&FtRtty148::Audio::prepared,&loop,[&]{ck(audio.reserve()&&audio.authorize(),"explicit TX handshake authorizes callback audio");});QObject::connect(&audio,&FtRtty148::Audio::completed,&loop,[&](QString e,bool stopped){if(!e.isEmpty())std::cerr<<e.toStdString()<<std::endl;finished=true;good=e.isEmpty()&&!stopped;loop.quit();});QTimer::singleShot(20000,&loop,[&]{audio.cancel();loop.quit();});audio.start();loop.exec();audio.wait(4000);ck(finished&&good,"complete RTTY PSK or Audio-CW message reaches macOS callback");}
 }
-int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}
+static void pcmTests(){
+ for(int bits:{16,24,32})for(int channels:{1,2}){
+  const int bytes=bits/8,frames=13001;std::vector<unsigned char>source(frames*2*bytes),got;
+  for(int i=0;i<frames;++i)for(int c=0;c<2;++c){std::int32_t v=(i%2?-1:1)*(1234+i+c);for(int b=0;b<bytes;++b)source[(i*2+c)*bytes+b]=std::uint32_t(v)>>(b*8);}
+  unsigned long sent=0;ck(MacPcm::write(source.data(),int(source.size()),bits,2,channels,[&](const void*p,unsigned long n){const int outputBytes=bits==24?4:bytes;const auto first=static_cast<const unsigned char*>(p);got.insert(got.end(),first,first+n*channels*outputBytes);sent+=n;return paNoError;}),"bounded FT PCM converter accepts complete message");
+  ck(sent==unsigned(frames),"FT PCM conversion does not truncate large messages");bool exact=true;
+  for(int i=0;i<frames;++i)for(int c=0;c<channels;++c){if(bits==24){float v=0;std::memcpy(&v,got.data()+(i*channels+c)*4,4);exact=exact&&v==float((i%2?-1:1)*(1234+i+c))/8388608.f;}else exact=exact&&std::memcmp(got.data()+(i*channels+c)*bytes,source.data()+(i*2+c)*bytes,bytes)==0;}
+  ck(exact,"16/24/32-bit mono/stereo FT samples retain value and order");
+ }
+ short one=1;ck(!MacPcm::write(&one,1,16,2,1,[](const void*,unsigned long){return paNoError;}),"partial PCM frame rejected");
+ ck(!MacPcm::write(&one,2,16,1,1,[](const void*,unsigned long){return paUnanticipatedHostError;}),"CoreAudio write failure propagated");
+}
+int main(int argc,char**argv){QApplication app(argc,argv);setbuf(stdout,nullptr);catTests();audioTests();pcmTests();printf("macOS CAT/PTT/audio checks: %d; failures: %d; private PTY and injected PortAudio only\n",checks,failures);return failures?1:0;}
