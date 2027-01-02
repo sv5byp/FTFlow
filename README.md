@@ -1,18 +1,18 @@
 # FTFlow - SV5BYP Edition
 
-## Latest: r301
+## Latest: r302
 
-Saved Features choices control waterfall callsigns, B4 and a compact direction column in FT8, FT4 and FT2. Values from 0 to 360 fit without ellipses. Normal retains the selected station and messages when PTT stops, and failed Radio CW preparation no longer leaves ordinary FT/audio PTT blocked before a mode transition. Existing settings, contacts and previous corrections are retained. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r301).
+Shift + left click now moves TX on the FT8, FT4 and FT2 waterfall even while decoding, in both 2D and 3D. The active decode pass keeps its original parameters; with LTR enabled, RX follows after that pass finishes. Existing saved display choices, the compact direction column, settings, contacts and previous fixes are retained. See the [release notes](https://github.com/sv5byp/FTFlow/releases/tag/r302).
 
 Use Help > Check for updates for the signed automatic update, or download Setup. The existing update format and security protections are unchanged.
 
 Windows x64 amateur-radio software continuing the full FTFlow line, based on MSHV.
 
-## Download r301
+## Download r302
 
-[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r301)
+[Windows Setup, corresponding source and checksums](https://github.com/sv5byp/FTFlow/releases/tag/r302)
 
-Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r301. The installer does not search for or move existing portable folders.
+Close FTFlow and run Windows-x64-Setup.exe into its existing folder. Saved settings and logs are retained. Existing users can use Help > Check for updates; the automatic-update channel now offers r302. The installer does not search for or move existing portable folders.
 
 This version refines RTTY AFC and exchange recognition, and permits idle FT Auto Call sequence changes when Now and Queue are empty. DeepCW v2 remains the default; GR_SV1AZL is also available without an activation code. The full operating-system matrix has not been tested.
 
